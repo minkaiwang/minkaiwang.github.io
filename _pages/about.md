@@ -6,9 +6,8 @@ seo_title: "王珉锴 Minkai Wang · 个人简历 CV"
 description: "王珉锴的个人学术主页与简历（CV），聚焦游戏化学习、人工智能教育应用、数字游戏与电竞教育。"
 stylesheets:
   - /assets/css/home.css?v=20261125c
-  - /assets/css/night-city.css?v=20261125c
-  - /assets/css/day-city.css?v=20261125c
-  - /assets/css/research-motion.css?v=20261113c
+  - /assets/css/egg-pasture.css?v=20261201a
+  - /assets/css/research-motion.css?v=20261201a
 redirect_from:
   - /about/
   - /about.html
@@ -145,18 +144,19 @@ redirect_from:
 </div>
 <div class="project-grid" tabindex="0" aria-label="项目与作品横向列表">
 
-<div class="project-card" id="sanguo-sandtable">
+<div class="project-card" id="waiting-for-an-egg">
   <div class="publication-row">
-    <div class="pub-media-rotator" data-interval="4500">
-      <img src="/images/project-sanguo-overview.webp" alt="《三国推演志》官渡开局的沙盘地图与驻城人物卡" width="1440" height="900" loading="lazy" decoding="async">
-      <img src="/images/project-sanguo-characters.webp" alt="《三国推演志》人物志中的人物搜索、小传与参考四维" width="1405" height="507" loading="lazy" decoding="async">
+    <div class="pub-media-rotator project-media--steam" data-interval="4500">
+      <img src="/images/project-egg-pasture-20261201.webp" alt="《等一个蛋》v2.1 桌面底栏学术牧场、便签与番茄钟实机画面" width="1600" height="900" loading="lazy" decoding="async">
+      <img src="/images/project-egg-companion-20261201.webp" alt="《等一个蛋》v2.1 最小版特写伴打台与连击火焰暴击特效" width="1600" height="900" loading="lazy" decoding="async">
+      <img src="/images/project-egg-handoff-20261201.webp" alt="《等一个蛋》v2.1 原创学术小鸡交接班小剧场" width="1600" height="900" loading="lazy" decoding="async">
+      <img src="/images/project-egg-handbook-20261201.webp" alt="《等一个蛋》v2.1 研究手册 8 大期刊小鸡 40 格学术图鉴" width="1600" height="900" loading="lazy" decoding="async">
     </div>
     <div>
-      <strong>《三国推演志》</strong><br>
-      <i>基于 Godot 的离线单机三国沙盘，源于童年摆三国人物卡、排兵布阵的游戏。</i><br>
-      提供 90 位人物和 6 个开局，由玩家自行决定人物去向、阵营与战斗结局，用命名快照和纪事保留自己的三国故事。<br>
-      <b><i>Open-source Game</i></b> <a href="https://github.com/minkaiwang/sanguo-sandtable" target="_blank" rel="noopener">[GitHub]</a> <a href="https://github.com/minkaiwang/sanguo-sandtable/releases" target="_blank" rel="noopener">[Windows]</a>
-      <small class="project-credit">代码采用 MIT 许可；史料与素材署名见仓库。</small>
+      <strong>《等一个蛋》</strong><br>
+      <i>Steam 平台像素风桌面学术牧场，2026.05.27 发行（现已更新至 v2.1）。</i><br>
+      8 家出版社像素小鸡实时同步敲键与鼠标，支持底栏牧场与紧凑伴打台一键切换、小鸡交接班小剧场、连击火焰特效、赛博木鱼、40 格学术图鉴与番茄钟便签，纯本地零记录。<br>
+      <b><i>Game Project</i></b> <a href="https://store.steampowered.com/app/4145110/__Waiting_for_an_Egg/" target="_blank" rel="noopener">[Steam]</a>
     </div>
   </div>
 </div>
@@ -164,14 +164,14 @@ redirect_from:
 <div class="project-card">
   <div class="publication-row">
     <div class="pub-media-rotator" data-interval="4500">
-      <img src="/images/project-radar-home.webp" alt="教育技术情报雷达首页检索与游戏化学习学者共著关系预览" width="1440" height="900" loading="lazy" decoding="async">
-      <img src="/images/project-radar-kg.webp" alt="教育技术情报雷达《远程教育杂志》知识图谱概念聚类与文献面板" width="1440" height="900" loading="lazy" decoding="async">
-      <img src="/images/project-radar-twin.webp" alt="教育技术情报雷达数字孪生大屏知识星图视图" width="1440" height="900" loading="lazy" decoding="async">
+      <img src="/images/project-prism-home-20261201.webp" alt="未来教育棱镜首页检索与 18 个官方源 LIVE 未来教育热点雷达" width="1440" height="900" loading="lazy" decoding="async">
+      <img src="/images/project-prism-kg-20261201.webp" alt="未来教育棱镜《远程教育杂志》知识图谱 8 大主题谱系与文献面板" width="1440" height="900" loading="lazy" decoding="async">
+      <img src="/images/project-prism-twin-20261201.webp" alt="未来教育棱镜数字孪生大屏知识星图视图" width="1440" height="900" loading="lazy" decoding="async">
     </div>
     <div>
-      <strong>教育技术情报雷达</strong><br>
-      <i>参与设计 / 开发的教育技术学术检索与知识图谱平台。</i><br>
-      整合学者档案、C 刊文献、科研课题与《远程教育杂志》专题知识图谱，支持共著关系网络、概念聚类、数字孪生大屏与研究资源发现。<br>
+      <strong>未来教育棱镜（原教育技术情报雷达）</strong><br>
+      <i>参与设计 / 开发的未来教育学术情报与知识图谱平台。</i><br>
+      聚合 18 个国内外官方源实时热点雷达与 7 日周报，整合 2.1 万+ 学者档案、4,100+ 篇 C 刊文献、学者课题及《远程教育杂志》专题知识图谱与数字孪生大屏。<br>
       <b><i>Web Project</i></b> <a href="https://radar.science-hub.cn/" target="_blank" rel="noopener">[Website]</a>
     </div>
   </div>
@@ -180,14 +180,14 @@ redirect_from:
 <div class="project-card">
   <div class="publication-row">
     <div class="pub-media-rotator" data-interval="4500">
-      <img src="/images/project-science-hub-home.webp" alt="STEM 科学枢纽首页热门科学互动作品社区与每日签到" width="1440" height="900" loading="lazy" decoding="async">
+      <img src="/images/project-science-hub-home-20261201.webp" alt="STEM 科学枢纽新版首页可二创互动作品社区与每日签到" width="1440" height="900" loading="lazy" decoding="async">
       <img src="/images/project-science-hub-work.webp" alt="STEM 科学枢纽交互式模拟作品《地球自转与公转模拟器》运行画面" width="1440" height="900" loading="lazy" decoding="async">
-      <img src="/images/project-science-hub-studio.webp" alt="STEM 科学枢纽对话式创作空间与实时作品预览界面" width="1440" height="900" loading="lazy" decoding="async">
+      <img src="/images/project-science-hub-studio-20261201.webp" alt="STEM 科学枢纽新版对话式创作空间与实时预览界面" width="1440" height="900" loading="lazy" decoding="async">
     </div>
     <div>
       <strong>STEM 科学枢纽（Science Hub）</strong><br>
       <i>参与设计 / 开发的面向基础教育的科学学习开源社区与创作平台。</i><br>
-      面向中小学师生提供游戏化科学实验与数学互动体验，支持具身交互、社区作品探索、对话式创作与班级分享。<br>
+      面向中小学师生提供游戏化科学实验与数学互动体验，支持具身交互、社区作品探索与一键二创、对话式创作及班级分享。<br>
       <b><i>Web Project</i></b> <a href="https://science-hub.cn/" target="_blank" rel="noopener">[Website]</a>
     </div>
   </div>
@@ -210,18 +210,18 @@ redirect_from:
   </div>
 </div>
 
-<div class="project-card">
+<div class="project-card" id="sanguo-sandtable">
   <div class="publication-row">
-    <div class="pub-media-rotator project-media--steam" data-interval="4500">
-      <img src="/images/project-egg-garden.webp" alt="《等一个蛋》养成场景与番茄钟实机画面" width="1600" height="900" loading="lazy" decoding="async">
-      <img src="/images/project-egg-inspiration.webp" alt="《等一个蛋》灵感蛋收集与成就界面" width="1600" height="900" loading="lazy" decoding="async">
-      <img src="/images/game1.png" alt="《等一个蛋》Steam 商店主视觉" width="460" height="215" loading="lazy" decoding="async">
+    <div class="pub-media-rotator" data-interval="4500">
+      <img src="/images/project-sanguo-overview.webp" alt="《三国推演志》官渡开局的沙盘地图与驻城人物卡" width="1440" height="900" loading="lazy" decoding="async">
+      <img src="/images/project-sanguo-characters.webp" alt="《三国推演志》人物志中的人物搜索、小传与参考四维" width="1405" height="507" loading="lazy" decoding="async">
     </div>
     <div>
-      <strong>《等一个蛋》</strong><br>
-      <i>Steam 平台像素风放置桌宠，2026.05.27 发行。</i><br>
-      围绕专注与等待展开：培养 8 种小鸡，经历“审稿周期”收集五档灵感蛋，并结合番茄钟、便签和可调整桌面窗口。<br>
-      <b><i>Game Project</i></b> <a href="https://store.steampowered.com/app/4145110/__Waiting_for_an_Egg/" target="_blank" rel="noopener">[Steam]</a>
+      <strong>《三国推演志》</strong><br>
+      <i>基于 Godot 的离线单机三国沙盘，源于童年摆三国人物卡、排兵布阵的游戏。</i><br>
+      提供 90 位人物和 6 个开局，由玩家自行决定人物去向、阵营与战斗结局，用命名快照和纪事保留自己的三国故事。<br>
+      <b><i>Open-source Game</i></b> <a href="https://github.com/minkaiwang/sanguo-sandtable" target="_blank" rel="noopener">[GitHub]</a> <a href="https://github.com/minkaiwang/sanguo-sandtable/releases" target="_blank" rel="noopener">[Windows]</a>
+      <small class="project-credit">代码采用 MIT 许可；史料与素材署名见仓库。</small>
     </div>
   </div>
 </div>
@@ -278,13 +278,14 @@ redirect_from:
 <div class="project-card">
   <div class="publication-row">
     <div class="pub-media-rotator project-media--wedding" data-interval="4500">
-      <img src="/images/project-wedding-seating.png" alt="WeddingSeats 婚礼排座工作台界面" loading="lazy" decoding="async">
-      <img src="/images/project-wedding-lottery.png" alt="WeddingSeats 婚礼抽奖界面" loading="lazy" decoding="async">
+      <img src="/images/project-wedding-home-20261201.webp" alt="WeddingSeats 婚礼座位排布首页界面" width="1440" height="855" loading="lazy" decoding="async">
+      <img src="/images/project-wedding-seating-20261201.webp" alt="WeddingSeats 智能自动排座与拖拽分桌工作台界面" width="1440" height="855" loading="lazy" decoding="async">
+      <img src="/images/project-wedding-lottery-20261201.webp" alt="WeddingSeats 3D 球体大屏婚礼抽奖与婚礼中文字体界面" width="1440" height="855" loading="lazy" decoding="async">
     </div>
     <div>
       <strong>WeddingSeats 婚礼排座与抽奖工具</strong><br>
-      <i>婚礼排座、名单导出与现场抽奖联动项目。</i><br>
-      在开源排座与抽奖项目基础上完成整合和现场定制，支持拖拽排桌、Excel 导出、一键导入、实时同步及可选云端备份。<br>
+      <i>Local-First 婚礼宾客排座与 3D 大屏抽奖开源整合工具链。</i><br>
+      在开源排座与 3D 抽奖项目基础上整合定制，支持智能自动排座与拖拽分桌、内置免费商用婚礼中文字体、Excel / 一键桥接 / 实时同步三种联动及可选云端备份。<br>
       <b><i>Open-source Integration</i></b> <a href="https://github.com/minkaiwang/wedding-seating-lottery" target="_blank" rel="noopener">[GitHub]</a>
       <small class="project-credit">排座基于 Ajdin Catic / wedding-seats，抽奖基于 LOG1997 / log-lottery；完整署名见仓库。</small>
     </div>
@@ -297,6 +298,7 @@ redirect_from:
 <h2 id="grants">科研项目</h2>
 
 <ol class="compact-list">
+  <li><strong>参与</strong> | 2027年度“尖兵领雁+X”科技计划：沉浸式科普场景受众认知机理与自适应交互关键技术研究（2027-2028）</li>
   <li><strong>主持</strong> | 浙江工业大学“运河杯”重点项目：LLM 虚拟代理替代现实游戏在 STEAM 教育中的应用研究（2024-2025）</li>
   <li><strong>主持</strong> | 浙江工业大学“运河杯”重点项目：大语言模型驱动的自适应科学教育情境游戏设计与实践（2024-2025）</li>
   <li><strong>参与</strong> | 浙江省教育技术中心课题：主题科学馆——数智时代下小学实践教育（2023-2024）</li>
@@ -306,16 +308,16 @@ redirect_from:
 
 <div class="text-card">
   <strong>其他参与课题 / 项目</strong>
-  <ul class="two-column-list">
-    <li>洞头 PBL 游戏化实践教育课程开发</li>
-    <li>浙江大学数字竞技体验 / 练习 / 测评系统</li>
-    <li>中小学人工智能教育优秀教学案例研究</li>
-    <li>吉利汽车工业科创实践教育基地</li>
-    <li>动作技能智能学习空间项目</li>
-    <li>新型综合实践教育场所培育工作</li>
-    <li>吴中区项目式学习活动理论研究与技术服务</li>
-    <li>“学科课程中的德育”课堂教学案</li>
-    <li>数智园林耕读学习空间</li>
+  <ul class="compact-list">
+    <li>洞头PBL游戏化实践教育课程开发<span class="grant-meta">｜浙江工业大学、温州市海霞文化发展中心（2026）</span></li>
+    <li>人工智能赋能实践教育高质量发展暨新型实践教育场所创新设计与提升项目<span class="grant-meta">（2025-2026）</span></li>
+    <li>余杭区中小学教师人工智能素养提升项目技术服务<span class="grant-meta">（2025-2026）</span></li>
+    <li>中小学生校外研学实践活动项目申报优化指导与实践课程开发<span class="grant-meta">（2025-2026）</span></li>
+    <li>吉利汽车工业科创实践教育基地<span class="grant-meta">｜临海市豪情汽车工业学校（2024-2025）</span></li>
+    <li>动作技能智能学习空间项目<span class="grant-meta">｜杭州市人民职业学校（2024-2025）</span></li>
+    <li>数智园林耕读学习空间<span class="grant-meta">｜杭州市旅游职业学校（2023-2024）</span></li>
+    <li>“学科课程中的德育”课堂教学案例资源<span class="grant-meta">｜中央电教馆、杭州市上城区教育学院（2022-2024）</span></li>
+    <li>成长博物馆：虚实融合的四美育人空间研究<span class="grant-meta">（2022-2024）</span></li>
   </ul>
 </div>
 
@@ -329,7 +331,7 @@ redirect_from:
     <li>第十届 NCDA 全国高校数字艺术设计大赛浙江赛区三等奖</li>
     <li>第二十届浙江省大学生多媒体作品设计竞赛二等奖</li>
     <li>第十七届中国国际动漫节“梦梦杯”游戏创意大赛入围奖</li>
-    <li>全国大学生反走私创作大赛入围奖</li>
+    <li>首届全国大学生反走私创作大赛入围奖</li>
   </ul>
 </div>
 
@@ -423,10 +425,10 @@ redirect_from:
       <ul class="compact-list">
         <li><strong>2025.11</strong> | 助教 | 余杭区中小学教师人工智能素养提升高级研修班</li>
         <li><strong>2025.04 - 11</strong> | 初中实习老师 | 嘉兴市实验初级中学（信息科技）</li>
-        <li><strong>2024.03 - 06</strong> | 编程教师 | 杭州市文新小学、中泰中心小学</li>
+        <li><strong>2024.03 - 06</strong> | 兼职乐高编程教师 | 杭州市文新小学、中泰中心小学</li>
         <li><strong>2024.03 - 05</strong> | 竞赛指导 | 杭州市多所中小学机械臂竞赛培训</li>
         <li><strong>2023.03 - 2024.12</strong> | 兼职教师 | 杭州市翠苑第二小学及编程机构</li>
-        <li><strong>2020.07</strong> | 编程教师 | 嘉善实验小学</li>
+        <li><strong>2020.07</strong> | 兼职乐高编程教师 | 嘉善实验小学</li>
       </ul>
     </section>
 
@@ -457,6 +459,6 @@ redirect_from:
   </div>
 </div>
 </section>
-<script src="/assets/js/research-home.js?v=20261125c" defer></script>
+<script src="/assets/js/research-home.js?v=20261201a" defer></script>
 <script src="/assets/js/research-controls.js?v=20261106a" defer></script>
-<script src="/assets/js/research-gallery.js?v=20261106a" defer></script>
+<script src="/assets/js/research-gallery.js?v=20261201a" defer></script>

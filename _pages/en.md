@@ -8,9 +8,8 @@ seo_title: "Minkai Wang · Academic Homepage & CV"
 description: "Minkai Wang's academic homepage and CV, featuring research on game-based learning, AI in education, digital games, and esports education."
 stylesheets:
   - /assets/css/home.css?v=20261125c
-  - /assets/css/night-city.css?v=20261125c
-  - /assets/css/day-city.css?v=20261125c
-  - /assets/css/research-motion.css?v=20261113c
+  - /assets/css/egg-pasture.css?v=20261201a
+  - /assets/css/research-motion.css?v=20261201a
 ---
 
 {% include home-enhancements.html %}
@@ -144,18 +143,19 @@ stylesheets:
 </div>
 <div class="project-grid" tabindex="0" aria-label="Horizontal project gallery">
 
-<div class="project-card" id="sanguo-sandtable">
+<div class="project-card" id="waiting-for-an-egg">
   <div class="publication-row">
-    <div class="pub-media-rotator" data-interval="4500">
-      <img src="/images/project-sanguo-overview.webp" alt="Three Kingdoms Sandtable: Guandu scenario map with stationed character cards" width="1440" height="900" loading="lazy" decoding="async">
-      <img src="/images/project-sanguo-characters.webp" alt="Three Kingdoms Sandtable: character search, biographies, and reference attributes" width="1405" height="507" loading="lazy" decoding="async">
+    <div class="pub-media-rotator project-media--steam" data-interval="4500">
+      <img src="/images/project-egg-pasture-20261201.webp" alt="Waiting for an Egg v2.1: desktop bottom-bar academic pasture, notes, and focus timer" width="1600" height="900" loading="lazy" decoding="async">
+      <img src="/images/project-egg-companion-20261201.webp" alt="Waiting for an Egg v2.1: compact typing companion deck with keystroke combo flame effects" width="1600" height="900" loading="lazy" decoding="async">
+      <img src="/images/project-egg-handoff-20261201.webp" alt="Waiting for an Egg v2.1: academic chick shift-handoff skit" width="1600" height="900" loading="lazy" decoding="async">
+      <img src="/images/project-egg-handbook-20261201.webp" alt="Waiting for an Egg v2.1: 40-slot academic compendium across eight scholarly chicks" width="1600" height="900" loading="lazy" decoding="async">
     </div>
     <div>
-      <strong>Three Kingdoms Sandtable</strong><br>
-      <i>An offline, single-player Godot sandbox inspired by childhood games with Three Kingdoms character cards.</i><br>
-      Arrange 90 characters across six starting scenarios, decide their movements, factions, and battle outcomes, and preserve your own Three Kingdoms story through named snapshots and chronicles.<br>
-      <b><i>Open-source Game</i></b> <a href="https://github.com/minkaiwang/sanguo-sandtable" target="_blank" rel="noopener">[GitHub]</a> <a href="https://github.com/minkaiwang/sanguo-sandtable/releases" target="_blank" rel="noopener">[Windows]</a>
-      <small class="project-credit">Code licensed under MIT; see the repository for historical-source and asset credits.</small>
+      <strong>Waiting for an Egg</strong><br>
+      <i>Pixel-art desktop academic pasture on Steam, released 27 May 2026 (now v2.1).</i><br>
+      Eight scholarly pixel chicks mirror your typing and mouse clicks in real time, featuring a bottom-bar pasture and compact typing deck, shift-handoff skits, combo flame effects, digital wooden fish, a 40-slot academic compendium, focus timer, and notes—100% local.<br>
+      <b><i>Game Project</i></b> <a href="https://store.steampowered.com/app/4145110/__Waiting_for_an_Egg/" target="_blank" rel="noopener">[Steam]</a>
     </div>
   </div>
 </div>
@@ -163,14 +163,14 @@ stylesheets:
 <div class="project-card">
   <div class="publication-row">
     <div class="pub-media-rotator" data-interval="4500">
-      <img src="/images/project-radar-home.webp" alt="EdTech Radar homepage search and gamification co-authorship network preview" width="1440" height="900" loading="lazy" decoding="async">
-      <img src="/images/project-radar-kg.webp" alt="EdTech Radar knowledge graph showing concept clusters and partner journal evidence" width="1440" height="900" loading="lazy" decoding="async">
-      <img src="/images/project-radar-twin.webp" alt="EdTech Radar digital-twin knowledge constellation display" width="1440" height="900" loading="lazy" decoding="async">
+      <img src="/images/project-prism-home-20261201.webp" alt="FutureEd Prism homepage search and live hotspot radar across 18 official sources" width="1440" height="900" loading="lazy" decoding="async">
+      <img src="/images/project-prism-kg-20261201.webp" alt="FutureEd Prism knowledge graph showing 8 thematic clusters and partner journal evidence" width="1440" height="900" loading="lazy" decoding="async">
+      <img src="/images/project-prism-twin-20261201.webp" alt="FutureEd Prism digital-twin knowledge constellation display" width="1440" height="900" loading="lazy" decoding="async">
     </div>
     <div>
-      <strong>EdTech Radar</strong><br>
-      <i>A web platform co-designed / co-developed for educational technology research discovery and knowledge graphs.</i><br>
-      Integrates scholar profiles, CSSCI journal articles, research projects, and a featured <em>Journal of Distance Education</em> knowledge graph, supporting co-authorship networks, concept clustering, digital-twin visualization, and academic resource discovery.<br>
+      <strong>FutureEd Prism</strong><br>
+      <i>A web platform co-designed / co-developed for future education research intelligence and knowledge graphs.</i><br>
+      Aggregates a live hotspot radar from 18 official global sources alongside 21k+ scholar profiles, 4.1k+ CSSCI journal articles, linked research projects, and a featured <em>Journal of Distance Education</em> knowledge graph &amp; digital-twin display.<br>
       <b><i>Web Project</i></b> <a href="https://radar.science-hub.cn/" target="_blank" rel="noopener">[Website]</a>
     </div>
   </div>
@@ -179,14 +179,14 @@ stylesheets:
 <div class="project-card">
   <div class="publication-row">
     <div class="pub-media-rotator" data-interval="4500">
-      <img src="/images/project-science-hub-home.webp" alt="STEM Science Hub community showcase featuring interactive science and math works" width="1440" height="900" loading="lazy" decoding="async">
+      <img src="/images/project-science-hub-home-20261201.webp" alt="STEM Science Hub updated community showcase featuring remixable interactive works" width="1440" height="900" loading="lazy" decoding="async">
       <img src="/images/project-science-hub-work.webp" alt="STEM Science Hub interactive Earth rotation and revolution simulator" width="1440" height="900" loading="lazy" decoding="async">
-      <img src="/images/project-science-hub-studio.webp" alt="STEM Science Hub conversational creation studio with live preview" width="1440" height="900" loading="lazy" decoding="async">
+      <img src="/images/project-science-hub-studio-20261201.webp" alt="STEM Science Hub updated conversational creation studio with live preview" width="1440" height="900" loading="lazy" decoding="async">
     </div>
     <div>
       <strong>STEM Science Hub</strong><br>
       <i>An open K-12 gamified science learning community and creation platform co-designed / co-developed for teachers and students.</i><br>
-      Provides interactive science experiments and math exploration with embodied interaction, community showcase browsing, conversational creation, and classroom sharing.<br>
+      Provides interactive science experiments and math exploration with embodied interaction, community showcase browsing and remixing, conversational creation, and classroom sharing.<br>
       <b><i>Web Project</i></b> <a href="https://science-hub.cn/" target="_blank" rel="noopener">[Website]</a>
     </div>
   </div>
@@ -209,18 +209,18 @@ stylesheets:
   </div>
 </div>
 
-<div class="project-card">
+<div class="project-card" id="sanguo-sandtable">
   <div class="publication-row">
-    <div class="pub-media-rotator project-media--steam" data-interval="4500">
-      <img src="/images/project-egg-garden.webp" alt="Waiting for an Egg: gameplay and focus timer" width="1600" height="900" loading="lazy" decoding="async">
-      <img src="/images/project-egg-inspiration.webp" alt="Waiting for an Egg: Inspiration Egg collection and achievements" width="1600" height="900" loading="lazy" decoding="async">
-      <img src="/images/game1.png" alt="Waiting for an Egg Steam key art" width="460" height="215" loading="lazy" decoding="async">
+    <div class="pub-media-rotator" data-interval="4500">
+      <img src="/images/project-sanguo-overview.webp" alt="Three Kingdoms Sandtable: Guandu scenario map with stationed character cards" width="1440" height="900" loading="lazy" decoding="async">
+      <img src="/images/project-sanguo-characters.webp" alt="Three Kingdoms Sandtable: character search, biographies, and reference attributes" width="1405" height="507" loading="lazy" decoding="async">
     </div>
     <div>
-      <strong>Waiting for an Egg</strong><br>
-      <i>Pixel-art idle desktop companion released on Steam on 27 May 2026.</i><br>
-      Built around focus and patience: raise eight chicken breeds, wait through review cycles, collect five tiers of Inspiration Eggs, and use a focus timer, saved notes, and an adjustable desktop window.<br>
-      <b><i>Game Project</i></b> <a href="https://store.steampowered.com/app/4145110/__Waiting_for_an_Egg/" target="_blank" rel="noopener">[Steam]</a>
+      <strong>Three Kingdoms Sandtable</strong><br>
+      <i>An offline, single-player Godot sandbox inspired by childhood games with Three Kingdoms character cards.</i><br>
+      Arrange 90 characters across six starting scenarios, decide their movements, factions, and battle outcomes, and preserve your own Three Kingdoms story through named snapshots and chronicles.<br>
+      <b><i>Open-source Game</i></b> <a href="https://github.com/minkaiwang/sanguo-sandtable" target="_blank" rel="noopener">[GitHub]</a> <a href="https://github.com/minkaiwang/sanguo-sandtable/releases" target="_blank" rel="noopener">[Windows]</a>
+      <small class="project-credit">Code licensed under MIT; see the repository for historical-source and asset credits.</small>
     </div>
   </div>
 </div>
@@ -277,13 +277,14 @@ stylesheets:
 <div class="project-card">
   <div class="publication-row">
     <div class="pub-media-rotator project-media--wedding" data-interval="4500">
-      <img src="/images/project-wedding-seating.png" alt="WeddingSeats seating workspace" loading="lazy" decoding="async">
-      <img src="/images/project-wedding-lottery.png" alt="WeddingSeats live lottery interface" loading="lazy" decoding="async">
+      <img src="/images/project-wedding-home-20261201.webp" alt="WeddingSeats landing workspace for wedding table planning" width="1440" height="855" loading="lazy" decoding="async">
+      <img src="/images/project-wedding-seating-20261201.webp" alt="WeddingSeats smart auto-seating and drag-and-drop table workspace" width="1440" height="855" loading="lazy" decoding="async">
+      <img src="/images/project-wedding-lottery-20261201.webp" alt="WeddingSeats 3D sphere live wedding lottery with open-license Chinese wedding fonts" width="1440" height="855" loading="lazy" decoding="async">
     </div>
     <div>
       <strong>WeddingSeats: Seating &amp; Lottery Integration</strong><br>
-      <i>A connected workflow for wedding seating, guest export, and live lottery.</i><br>
-      An integration and event customization project supporting drag-and-drop seating, Excel export, one-click import, live list synchronization, and optional cloud backup.<br>
+      <i>A local-first open-source toolchain connecting wedding seating planning and 3D live lottery.</i><br>
+      Integrates smart auto-seating and drag-and-drop table planning with built-in open-license Chinese wedding fonts, three sync modes (Excel, one-click bridge, and live sync), and optional cloud backup.<br>
       <b><i>Open-source Integration</i></b> <a href="https://github.com/minkaiwang/wedding-seating-lottery" target="_blank" rel="noopener">[GitHub]</a>
       <small class="project-credit">Seating is based on Ajdin Catic / wedding-seats and lottery on LOG1997 / log-lottery; see the repository for full credits.</small>
     </div>
@@ -296,6 +297,7 @@ stylesheets:
 <h2 id="grants">Research Grants</h2>
 
 <ol class="compact-list">
+  <li><strong>Participant</strong> | 2027 "Pioneer &amp; Leading Goose + X" Science &amp; Technology Program: Research on Audience Cognitive Mechanisms and Key Technologies for Adaptive Interaction in Immersive Science Popularization Scenarios (2027-2028)</li>
   <li><strong>Host</strong> | Zhejiang University of Technology "Canal Cup" Key Project: Research on the Application of LLM Virtual Agents in Alternate Reality Games for STEAM Education (2024-2025)</li>
   <li><strong>Host</strong> | Zhejiang University of Technology "Canal Cup" Key Project: Design and Practice of LLM-Driven Adaptive Science Education Contextual Games (2024-2025)</li>
   <li><strong>Participant</strong> | Zhejiang Educational Technology Center Project: Theme Science Museum - Primary School Practical Education in the Digital Intelligence Era (2023-2024)</li>
@@ -305,16 +307,16 @@ stylesheets:
 
 <div class="text-card">
   <strong>Other Participated Projects / Programs</strong>
-  <ul class="two-column-list">
-    <li>Dongtou PBL Gamified Practice Education Curriculum Development</li>
-    <li>Zhejiang University Digital Esports Experience / Practice / Assessment System</li>
-    <li>Research on Excellent AI Education Teaching Cases for Primary and Secondary Schools</li>
-    <li>Geely Automobile Industry Sci-Tech Innovation Practice Education Base</li>
-    <li>Intelligent Learning Space for Motor Skills</li>
-    <li>Cultivation of New Comprehensive Practical Education Venues</li>
-    <li>Theoretical Research and Technical Service for Project-Based Learning Activities in Wuzhong District</li>
-    <li>"Moral Education in Subject Courses" Classroom Teaching Cases</li>
-    <li>Digital-Intelligence Garden Reading-and-Farming Learning Space</li>
+  <ul class="compact-list">
+    <li>Dongtou PBL Gamified Practice Education Curriculum Development <span class="grant-meta">| Zhejiang University of Technology &amp; Wenzhou Haixia Cultural Development Center (2026)</span></li>
+    <li>AI-Empowered High-Quality Development of Practical Education and Innovative Design &amp; Upgrading of New Practical Education Venues <span class="grant-meta">(2025-2026)</span></li>
+    <li>Technical Service for the Yuhang District Primary and Secondary School Teachers' AI Literacy Enhancement Program <span class="grant-meta">(2025-2026)</span></li>
+    <li>Application Optimization Guidance and Practical Curriculum Development for Primary and Secondary Out-of-School Study Tours <span class="grant-meta">(2025-2026)</span></li>
+    <li>Geely Automobile Industry Sci-Tech Innovation Practice Education Base <span class="grant-meta">| Linhai Haoqing Automobile Industry School (2024-2025)</span></li>
+    <li>Intelligent Learning Space for Motor Skills <span class="grant-meta">| Hangzhou People's Vocational School (2024-2025)</span></li>
+    <li>Digital-Intelligence Garden Reading-and-Farming Learning Space <span class="grant-meta">| Hangzhou Tourism Vocational School (2023-2024)</span></li>
+    <li>"Moral Education in Subject Courses" Classroom Teaching Case Resources <span class="grant-meta">| NCET &amp; Hangzhou Shangcheng District Institute of Education (2022-2024)</span></li>
+    <li>Growth Museum: Research on a Phygital "Four Beauties" Educational Space <span class="grant-meta">(2022-2024)</span></li>
   </ul>
 </div>
 
@@ -412,10 +414,10 @@ stylesheets:
       <ul class="compact-list">
         <li><strong>Nov 2025</strong> | Teaching Assistant | Advanced Workshop on AI Literacy for Primary and Secondary School Teachers in Yuhang District</li>
         <li><strong>Apr - Nov 2025</strong> | Intern Teacher | Jiaxing Experimental Junior High School, Information Technology</li>
-        <li><strong>Mar - Jun 2024</strong> | Programming Teacher | Hangzhou Wenxin Primary School and Zhongtai Center Primary School</li>
+        <li><strong>Mar - Jun 2024</strong> | Part-time LEGO Programming Teacher | Hangzhou Wenxin Primary School and Zhongtai Center Primary School</li>
         <li><strong>Mar - May 2024</strong> | Competition Instructor | Robotic Arm Competition Training for schools in Hangzhou</li>
         <li><strong>Mar 2023 - Dec 2024</strong> | Part-time Teacher | Hangzhou Cuiyuan No. 2 Primary School and programming institutions</li>
-        <li><strong>Jul 2020</strong> | Programming Teacher | Jiashan Experimental Primary School</li>
+        <li><strong>Jul 2020</strong> | Part-time LEGO Programming Teacher | Jiashan Experimental Primary School</li>
       </ul>
     </section>
 
@@ -446,6 +448,6 @@ stylesheets:
   </div>
 </div>
 </section>
-<script src="/assets/js/research-home.js?v=20261125c" defer></script>
+<script src="/assets/js/research-home.js?v=20261201a" defer></script>
 <script src="/assets/js/research-controls.js?v=20261106a" defer></script>
-<script src="/assets/js/research-gallery.js?v=20261106a" defer></script>
+<script src="/assets/js/research-gallery.js?v=20261201a" defer></script>

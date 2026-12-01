@@ -2,28 +2,27 @@
 {% if page.locale == 'en-US' %}{% assign home_is_english = true %}{% endif %}
 <header class="research-hero">
   <picture class="research-hero__landscape" aria-hidden="true">
-    <source media="(max-width: 640px)" srcset="{{ base_path }}/images/night-city-parade-mobile.webp">
-    <img src="{{ base_path }}/images/night-city-parade.webp" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+    <source media="(max-width: 640px)" srcset="{{ base_path }}/images/egg-hero-mobile.webp">
+    <img src="{{ base_path }}/images/egg-hero-desktop.webp" alt="" width="1376" height="768" fetchpriority="high" decoding="async">
   </picture>
-  <div class="scene-scan" aria-hidden="true"></div>
   <div class="scene-atmosphere" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-  <div class="scene-focus" aria-hidden="true"><span></span></div>
   <div class="research-hero__copy">
-    <h1 class="main-heading">{% if home_is_english %}Minkai Wang{% else %}王珉锴{% endif %}<span class="hero-glitch" aria-hidden="true" data-copy="{% if home_is_english %}Minkai Wang{% else %}王珉锴{% endif %}"></span><span class="hero-arrival" aria-hidden="true"></span></h1>
+    <p class="hero-pasture-tag"><span class="hero-pasture-tag__dot" aria-hidden="true"></span>{% if home_is_english %}Waiting for an Egg · Academic Pasture{% else %}等一个蛋 · 学术牧场{% endif %}</p>
+    <h1 class="main-heading">{% if home_is_english %}Minkai Wang{% else %}王珉锴{% endif %}</h1>
     <p class="research-hero__name" aria-hidden="true">{% if home_is_english %}王珉锴{% else %}Minkai Wang{% endif %}</p>
-    <div class="welcome-banner">{% if home_is_english %}Good morning, Night City!{% else %}早上好，夜之城！{% endif %}</div>
+    <div class="welcome-banner">{% if home_is_english %}Welcome to the Academic Pasture — Waiting for an Egg!{% else %}欢迎来到学术牧场，一起等一个蛋！{% endif %}</div>
     <div class="top-actions">
       {%- if home_is_english %}
       <a class="language-pill" href="/" hreflang="zh-CN" lang="zh-CN"><i class="fas fa-language" aria-hidden="true"></i>中文</a>
-      <a class="resume-download" href="/files/Minkai_Wang_Resume_CN.pdf?v=20261125c" download><i class="fas fa-download" aria-hidden="true"></i>Download PDF Resume</a>
+      <a class="resume-download" href="/files/Minkai_Wang_Resume_CN.pdf?v=20261201a" download><i class="fas fa-download" aria-hidden="true"></i>Download PDF Resume</a>
       {%- else %}
       <a class="language-pill" href="/en/" hreflang="en" lang="en"><i class="fas fa-language" aria-hidden="true"></i>English</a>
-      <a class="resume-download" href="/files/Minkai_Wang_Resume_CN.pdf?v=20261125c" download><i class="fas fa-download" aria-hidden="true"></i>导出 PDF 简历</a>
+      <a class="resume-download" href="/files/Minkai_Wang_Resume_CN.pdf?v=20261201a" download><i class="fas fa-download" aria-hidden="true"></i>导出 PDF 简历</a>
       {%- endif %}
     </div>
   </div>
   <a class="research-hero__next" href="#profile" aria-label="{% if home_is_english %}About Minkai Wang{% else %}了解王珉锴{% endif %}" title="{% if home_is_english %}About Minkai Wang{% else %}了解王珉锴{% endif %}"><i class="fas fa-arrow-down" aria-hidden="true"></i></a>
-  <a class="scene-original-link" href="{{ base_path }}/images/night-city-parade.webp" target="_blank" rel="noopener" aria-label="{% if home_is_english %}View the full background image{% else %}查看完整背景图{% endif %}" title="{% if home_is_english %}View the full background image{% else %}查看完整背景图{% endif %}"><i class="fas fa-expand" aria-hidden="true"></i></a>
+  <a class="scene-original-link" href="{{ base_path }}/images/egg-hero-desktop.webp" target="_blank" rel="noopener" aria-label="{% if home_is_english %}View the full background illustration{% else %}查看完整牧场插画{% endif %}" title="{% if home_is_english %}View the full background illustration{% else %}查看完整牧场插画{% endif %}"><i class="fas fa-expand" aria-hidden="true"></i></a>
   <button class="scene-effects-toggle" type="button" aria-pressed="true" aria-label="{% if home_is_english %}Pause visual effects{% else %}暂停视觉动效{% endif %}" title="{% if home_is_english %}Pause visual effects{% else %}暂停视觉动效{% endif %}" data-on="{% if home_is_english %}Pause visual effects{% else %}暂停视觉动效{% endif %}" data-off="{% if home_is_english %}Enable visual effects{% else %}开启视觉动效{% endif %}" data-system="{% if home_is_english %}Reduced motion is enabled in system settings{% else %}系统已启用减少动态效果{% endif %}"><i class="fas fa-pause" aria-hidden="true"></i></button>
 </header>
 

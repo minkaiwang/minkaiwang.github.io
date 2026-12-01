@@ -102,6 +102,23 @@
 - `project-science-hub-home.webp`、`project-science-hub-work.webp`、`project-science-hub-studio.webp`：2026-11-25 经用户提供公开体验账号登录后从 `https://science-hub.cn/` 实机截取（1440×900），展示首页热门科学互动作品社区、交互式《地球自转与公转模拟器》运行画面与对话式创作空间；体验凭据不写入站点或文档。
 - 2026-11-25 验收材料、旧 PDF 备份及三页 PDF 渲染位于 `output/update-20261125/`，由 Git 与 Jekyll 排除。
 
+## 2026-12-01 主题转型（《等一个蛋》学术牧场）
+
+- **核心视觉方向**：由原先的赛博朋克夜之城视觉正式转型为个人自研 Steam 像素风游戏《等一个蛋 / Waiting for an Egg》的学术牧场主题，通过独立样式表 `assets/css/egg-pasture.css` 实现（保留 `night-city.css` / `day-city.css` 历史文件，不再由首页加载）。
+- **昼夜双配色**：
+  - 日间「落日麦浪」（默认首访）：羊皮纸主底 `#fbf7ec`、浅亚麻交替区 `#f2ead7`、深棕墨正文 `#2c241b`、暖灰褐次级字 `#665645`、森林绿主强调 `#2d6a4f`、麦穗/金蛋暖金 `#d98a1f`；
+  - 夜间「星空萤火」：星夜靛蓝主底 `#171c28`、暮色交替区 `#1f2636`、暖米白正文 `#f1eadc`、柔和灰蓝次级字 `#aeb9c7`、萤火青主强调 `#6ec492`、提灯金 `#f2be54`。
+- **首屏与品牌元素**：
+  - 首屏桌面采用 `images/egg-hero-desktop.webp`（源自项目原画 `master_hero_wide_1796053185010.jpg`，左侧开阔草地承接姓名与按钮，右侧呈现木屋、果树、4 只像素学术小鸡与皇冠金蛋），手机采用 `images/egg-hero-mobile.webp`（源自 `master_portrait_v3_1796053284506.jpg`，上方天空放标题按钮，下方完整呈现牧场与小鸡）。
+  - 导航栏左侧图标替换为像素风皇冠金蛋内联 SVG（`.brand-egg-badge`），导航区与按钮采用牧场圆角胶囊风格，移除赛博切角、锯齿边、扫描线与标题故障错位。
+  - 粒子画布（`research-home.js`）改用暖金（`#f5cb5c` / `#e8ad3a`）与草木萤火绿（`#8ed69b` / `#2d6a4f`）浮点微光，保留全部文字遮罩保护与轻量档节流机制；`V.mp3` 音乐播放、灯箱预览与昼夜跨语言记忆完整保留。
+- **作品排序与 2026-12-01 截图来源**：
+  - `《等一个蛋》` 移至项目区首位（v2.1，Steam App 4145110 官方新截图 4 张：`project-egg-{pasture,companion,handoff,handbook}-20261201.webp`）；
+  - `未来教育棱镜（原教育技术情报雷达）` 3 张新版实机截图（`project-prism-{home,kg,twin}-20261201.webp`，取自 `https://radar.science-hub.cn/`）；
+  - `STEM 科学枢纽（Science Hub）` 更新首页与对话创作空间 2 张截图（`project-science-hub-{home,studio}-20261201.webp`，复用既有 `project-science-hub-work.webp`；体验凭据不入库）；
+  - `WeddingSeats 婚礼排座与抽奖工具` 3 张新版截图（`project-wedding-{home,seating,lottery}-20261201.webp`，取自 `minkaiwang/wedding-seating-lottery` 仓库文档截图）。
+  - 全站当前 9 项作品、28 张作品图；验收截图与 PDF 渲染位于 `output/update-20261201/`，由 Git 与 Jekyll 排除。
+
 ## 验证入口
 
 当前进展与验收边界见 `STATUS.md`。原始内容对照保存在 `output/design-b/content-baseline.json`；昼夜版截图位于 `output/design-g/`，动效版检查在 `output/motion-20261106/`，新项目材料在 `output/project-sanguo-20261107/`；性能与服务更新在 `output/motion-fix-20261107/`，补充作品画面、正文对照与自适应检查在 `output/project-media-20261107/`。这些目录均不参与站点发布。

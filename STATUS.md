@@ -1,10 +1,27 @@
 # 当前状态
 
 - 项目：`D:\learning\minkaiwang\minkaiwang.github.io`，Jekyll 个人学术主页。
-- 当前任务（2026-11-25）：第四轮整页设计精修完成并推送发布（版心中轴对齐、日间正文粒子柔化、教学区浅底交替与极简页脚、资料栏精修、4 张趣味图统一 4:3 画框、论文轻量筛选标签）。
+- 当前任务（2026-12-01）：全站视觉风格由赛博朋克切换为自研游戏《等一个蛋 / Waiting for an Egg》学术牧场主题，并同步更新科研项目、其他参与课题（含核实单位与时间）、荣誉奖项、教学经历、4 项作品截图与文案及 3 页 PDF 简历。
+- 当前阶段：已获用户确认，提交并推送至 `main` 触发 GitHub Pages 部署。
 - 编辑者：Antigravity；本轮为单人编辑，未调用子智能体。
 - 权威内容：`_pages/about.md`、`_pages/en.md`；PDF 内容以 `_pages/resume.html` 为准。
-- 当前线上界面：上一提交为 `7f3f4f5`，现推送第四轮设计精修版至 `main`。
+- 当前线上界面：基线提交 `4d072fb`（2026-11-25 第四轮设计精修版）。
+- 本轮完成（2026-12-01，资源版本 `20261201a`，PDF 版本 `20261201a`）：
+  - ① **整体主题重构（《等一个蛋》学术牧场风）**：新增 `assets/css/egg-pasture.css` 替代旧赛博朋克主题（保留 `night-city.css` / `day-city.css` 历史文件不删），提供「落日麦浪」日间配色（羊皮纸底 `#fbf7ec` / 浅亚麻 `#f2ead7` / 森林绿 `#2d6a4f` / 麦穗金 `#d98a1f` / 深棕墨 `#2c241b`）与「星空萤火」夜间配色（星夜靛蓝 `#171c28` / 暮色 `#1f2636` / 萤火青 `#6ec492` / 提灯金 `#f2be54`）；移除切角、锯齿、扫描线与故障错位；首屏切换为《等一个蛋》宽屏（`egg-hero-desktop.webp`）与竖屏（`egg-hero-mobile.webp`）原画，导航左上角换为像素皇冠金蛋徽章，保留 `V.mp3` 音乐控件、昼夜切换、萤火微粒与灯箱预览。
+  - ② **新增科研项目**：科研项目首位新增「参与 | 2027年度“尖兵领雁+X”科技计划：沉浸式科普场景受众认知机理与自适应交互关键技术研究（2027-2028）」（中英文与 PDF 同步，现共 6 项主课题）。
+  - ③ **其他参与课题 / 项目调整（共 9 项）**：按用户清单更新名称与年份，并对照 `王珉锴简历.docx` 核实补充 5 项委托/合作单位（洞头PBL、吉利汽车、动作技能、数智园林、学科德育）；其余 4 项新命名项目在简历原稿中无明确对应单位，按不编造原则暂仅保留名称与年份，待用户确认补充。
+  - ④ **荣誉奖项与教学经历修正**：荣誉竞赛「全国大学生反走私创作大赛入围奖」调整为「首届全国大学生反走私创作大赛入围奖」；教学经历 2020.07 与 2024.03-06 两项「编程教师」均调整为「兼职乐高编程教师」（英文 `Part-time LEGO Programming Teacher`），中英文与 PDF 同步。
+  - ⑤ **4 项更新作品截图与文案同步**：
+    - `《等一个蛋》` 移至项目区首位，更新至 Steam v2.1 实机画面（4 张：`project-egg-{pasture,companion,handoff,handbook}-20261201.webp`）与文案（8 家出版社小鸡、紧凑伴打台、交接班小剧场、连击火焰、赛博木鱼、40 格学术图鉴）；
+    - `未来教育棱镜（原教育技术情报雷达）` / `FutureEd Prism` 更新 3 张新版实机截图（`project-prism-{home,kg,twin}-20261201.webp`）与 18 源 LIVE 热点雷达/学者档案/C 刊文献文案；
+    - `STEM 科学枢纽（Science Hub）` 更新首页与对话创作空间截图（`project-science-hub-{home,studio}-20261201.webp`，沿用既有 `project-science-hub-work.webp`），补充社区二创特性；
+    - `WeddingSeats 婚礼排座与抽奖工具` 更新为 Local-First 开源整合工具链文案与 3 张新版截图（`project-wedding-{home,seating,lottery}-20261201.webp`）。现共 9 项作品、28 张作品图。
+  - ⑥ **PDF 简历重生成与同步**：`files/Minkai_Wang_Resume_CN.pdf` 与 `docs/files/Minkai_Wang_Resume_CN.pdf` 均已更新并字节一致（461,330 字节，仍保持 3 页 A4），旧版备份在 `output/update-20261201/Minkai_Wang_Resume_CN_before.pdf`。
+- 本轮验证（2026-12-01）：`node --check` 语法检查通过；双轮 `bundle exec jekyll build` 通过，`docs/index.html`、`docs/en/index.html`、`docs/sitemap.xml` 无 `localhost`/`127.0.0.1` 残留；Playwright 本地实测中文桌面昼/夜（1440×900）、英文桌面日间（1440×900）与中文手机昼/夜触控（390×844）：脚本错误 0、本地请求错误 0、破图 0、页面横向溢出为 False，12 篇论文（筛选标签 `lead=5`/`all=12`）、9 项作品、28 张作品图、灯箱打开与 Esc 关闭通过；已逐张人工查看全套桌面/手机昼夜截图及 PDF 全部 3 页渲染图（存放在 `output/update-20261201/`，由 Git 与 Jekyll 排除）。
+- 本轮交接：Antigravity → 用户及后续维护工具；改动源文件为 `assets/css/egg-pasture.css`（新增）、`assets/css/research-motion.css`、`assets/js/research-home.js`、`assets/js/research-gallery.js`、`_includes/research-masthead.html`、`_includes/research-hero.html`、`_pages/about.md`、`_pages/en.md`、`_pages/resume.html`、`files/Minkai_Wang_Resume_CN.pdf` 及 14 张 `images/*20261201*.webp` / `images/egg-hero-*.webp`，并同步生成 `docs/`。已推送至 `main`。
+
+## 2026-11-25 线上发布记录（4d072fb）
+
 - 第四轮完成（2026-11-25，资源版本 `20261125c`，PDF 内容未变）：
   - ① 导语段落 `.home-intro p` 改为左对齐 1060px 版心（`margin: 0 0 14px; max-width: 960px`），与趣味图与正文标题左轴精确对齐（180px）。
   - ② 日间正文区悬浮粒子强度柔化（`intensity` 0.65→0.22，浅灰青/柔金），首屏与夜间模式保持原有表现。

@@ -1,13 +1,13 @@
 html {
-  --scroll-thumb: #91bec3;
-  --scroll-track: #202a2e;
-  --scroll-hover: #d4b77b;
+  --scroll-thumb: #6ec492;
+  --scroll-track: #1f2636;
+  --scroll-hover: #f2be54;
   scrollbar-gutter: stable;
   scrollbar-width: auto;
   scrollbar-color: var(--scroll-thumb) var(--scroll-track);
   overflow-x: clip;
 }
-html[data-theme="day"] { --scroll-thumb: #3c7280; --scroll-track: #dce6e7; --scroll-hover: #2f626d; }
+html[data-theme="day"] { --scroll-thumb: #2d6a4f; --scroll-track: #ebe2cc; --scroll-hover: #d98a1f; }
 @media (hover: hover) and (pointer: fine) {
   @supports selector(::-webkit-scrollbar) {
     html { scrollbar-color: auto; }

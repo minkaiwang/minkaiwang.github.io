@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded', function () {
   backgroundLink.addEventListener('click', function (event) {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
-    const name = english ? 'Night City' : '夜之城';
+    const name = english ? 'Waiting for an Egg — Academic Pasture' : '《等一个蛋》学术牧场';
     openPreview([{ src: backgroundLink.href, source: document.querySelector('.research-hero__landscape img'), alt: name, title: name }], 0, backgroundLink);
   });
   viewer.querySelector('.image-viewer__close').addEventListener('click', closePreview);
