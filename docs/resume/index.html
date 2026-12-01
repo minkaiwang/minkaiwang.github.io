@@ -6,6 +6,42 @@
   <title>王珉锴 - 简历</title>
   <link rel="icon" href="/images/site-logo.png">
   <style>
+    @font-face {
+      font-family: "Egg Display EN";
+      src: url("/assets/fonts/egg-display-en.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Egg Display CN";
+      src: url("/assets/fonts/egg-display-cn.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Egg Body";
+      src: url("/assets/fonts/egg-body-regular.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Egg Body";
+      src: url("/assets/fonts/egg-body-medium.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 500 600;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Egg Body";
+      src: url("/assets/fonts/egg-body-bold.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 700 800;
+      font-display: swap;
+    }
+
     @page {
       size: A4;
       margin: 8mm 9mm 10mm;
@@ -18,10 +54,11 @@
     body {
       margin: 0;
       background: #eef0f2;
-      color: #1f2933;
-      font-family: "Microsoft YaHei", "Noto Sans CJK SC", "SimSun", Arial, sans-serif;
+      color: #24211c;
+      font-family: "Egg Body", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
       font-size: 8.55pt;
       line-height: 1.38;
+      -webkit-font-smoothing: antialiased;
     }
 
     .toolbar {
@@ -91,18 +128,21 @@
 
     h1 {
       margin: 0;
+      font-family: "Egg Display CN", "Egg Body", sans-serif;
       font-size: 24pt;
-      line-height: 1;
-      letter-spacing: 0;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: 0.03em;
     }
 
     h1 span {
       display: inline-block;
-      margin-left: 5px;
-      color: #66717c;
-      font-size: 10.2pt;
-      font-weight: 600;
-      vertical-align: 4px;
+      margin-left: 6px;
+      color: #2d6a4f;
+      font-family: "Egg Display EN", "Egg Body", Georgia, serif;
+      font-size: 11.5pt;
+      font-weight: 700;
+      vertical-align: 3px;
     }
 
     .subtitle {
@@ -158,11 +198,13 @@
       gap: 8px;
       margin: 0 0 2mm;
       padding-bottom: 1.1mm;
-      color: #1f2933;
+      color: #24211c;
       border-bottom: 1px solid #dfe3e6;
-      font-size: 10pt;
-      line-height: 1.2;
-      letter-spacing: 0;
+      font-family: "Egg Display CN", "Egg Body", sans-serif;
+      font-size: 10.2pt;
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: 0.02em;
     }
 
     h2::before {

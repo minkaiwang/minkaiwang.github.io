@@ -8,7 +8,7 @@ seo_title: "Minkai Wang · Academic Homepage & CV"
 description: "Minkai Wang's academic homepage and CV, featuring research on game-based learning, AI in education, digital games, and esports education."
 stylesheets:
   - /assets/css/home.css?v=20261125c
-  - /assets/css/egg-pasture.css?v=20261201a
+  - /assets/css/egg-pasture.css?v=20261201b
   - /assets/css/research-motion.css?v=20261201a
 ---
 

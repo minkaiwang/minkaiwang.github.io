@@ -108,6 +108,10 @@
 - **昼夜双配色**：
   - 日间「落日麦浪」（默认首访）：羊皮纸主底 `#fbf7ec`、浅亚麻交替区 `#f2ead7`、深棕墨正文 `#2c241b`、暖灰褐次级字 `#665645`、森林绿主强调 `#2d6a4f`、麦穗/金蛋暖金 `#d98a1f`；
   - 夜间「星空萤火」：星夜靛蓝主底 `#171c28`、暮色交替区 `#1f2636`、暖米白正文 `#f1eadc`、柔和灰蓝次级字 `#aeb9c7`、萤火青主强调 `#6ec492`、提灯金 `#f2be54`。
+- **字体体系（2026-12-01 精修，源自 `E:\免费字体` 免费商用字库，自托管 WOFF2 精准子集）**：
+  - 中文展示标题：`仓耳舒圆体 W04`（`assets/fonts/egg-display-cn.woff2`，70.7 KB），温润圆融兼具学术端庄，用于 `h1`/`h2`/`h3`、品牌名、首屏徽章与作品卡片标题；
+  - 英文展示标题：`Fraunces` 可变软衬线（实例化 `wght=650, SOFT=100, WONK=0, opsz=48` -> `assets/fonts/egg-display-en.woff2`，22.5 KB），呈现温暖牧场手账与学术典籍气质；
+  - 全站正文与 PDF：`HarmonyOS Sans SC`（Regular / Medium / Bold -> `assets/fonts/egg-body-{regular,medium,bold}.woff2`，覆盖中英文网页与 PDF 全部字符），彻底替代旧子集缺字回退与系统微软雅黑，同步嵌入 3 页 A4 PDF 简历。
 - **首屏与品牌元素**：
   - 首屏桌面采用 `images/egg-hero-desktop.webp`（源自项目原画 `master_hero_wide_1796053185010.jpg`，左侧开阔草地承接姓名与按钮，右侧呈现木屋、果树、4 只像素学术小鸡与皇冠金蛋），手机采用 `images/egg-hero-mobile.webp`（源自 `master_portrait_v3_1796053284506.jpg`，上方天空放标题按钮，下方完整呈现牧场与小鸡）。
   - 导航栏左侧图标替换为像素风皇冠金蛋内联 SVG（`.brand-egg-badge`），导航区与按钮采用牧场圆角胶囊风格，移除赛博切角、锯齿边、扫描线与标题故障错位。
