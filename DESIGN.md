@@ -112,10 +112,11 @@
   - 中文展示标题：`仓耳舒圆体 W04`（`assets/fonts/egg-display-cn.woff2`，70.7 KB），温润圆融兼具学术端庄，用于 `h1`/`h2`/`h3`、品牌名、首屏徽章与作品卡片标题；
   - 英文展示标题：`Fraunces` 可变软衬线（实例化 `wght=650, SOFT=100, WONK=0, opsz=48` -> `assets/fonts/egg-display-en.woff2`，22.5 KB），呈现温暖牧场手账与学术典籍气质；
   - 全站正文与 PDF：`HarmonyOS Sans SC`（Regular / Medium / Bold -> `assets/fonts/egg-body-{regular,medium,bold}.woff2`，覆盖中英文网页与 PDF 全部字符），彻底替代旧子集缺字回退与系统微软雅黑，同步嵌入 3 页 A4 PDF 简历。
-- **首屏与品牌元素**：
-  - 首屏桌面采用 `images/egg-hero-desktop.webp`（源自项目原画 `master_hero_wide_1796053185010.jpg`，左侧开阔草地承接姓名与按钮，右侧呈现木屋、果树、4 只像素学术小鸡与皇冠金蛋），手机采用 `images/egg-hero-mobile.webp`（源自 `master_portrait_v3_1796053284506.jpg`，上方天空放标题按钮，下方完整呈现牧场与小鸡）。
-  - 导航栏左侧图标替换为像素风皇冠金蛋内联 SVG（`.brand-egg-badge`），导航区与按钮采用牧场圆角胶囊风格，移除赛博切角、锯齿边、扫描线与标题故障错位。
-  - 粒子画布（`research-home.js`）改用暖金（`#f5cb5c` / `#e8ad3a`）与草木萤火绿（`#8ed69b` / `#2d6a4f`）浮点微光，保留全部文字遮罩保护与轻量档节流机制；`V.mp3` 音乐播放、灯箱预览与昼夜跨语言记忆完整保留。
+- **首屏与品牌元素（2026-12-02 升级至 V2.3 逐格精修真像素）**：
+  - 全部真像素原画源自 `E:\waiting-for-an-egg-tauri\dist-steam\Store_Assets_V2_Layered`（无损 WebP）：桌面日间用 `images/egg-hero-desktop-v23.webp`（27.3 KB，源自 `library_hero_3840x1240.png`），桌面夜间用真·星夜三窗暖灯版 `images/egg-hero-night-v23.webp`（17.0 KB，源自 `page_background_1438x810` 分层），手机日间用 `images/egg-hero-mobile-v23.webp`（22.9 KB，源自 `library_capsule_600x900` 无 Logo 三层），手机夜间用 `images/egg-hero-mobile-night-v23.webp`（15.7 KB）。昼夜切换时平滑交叉淡入淡出，点击展开图标自动预览当前昼/夜对应大图。
+  - 顶栏左侧图标与网页/简历 Favicon 升级为 37 色手修 1:1 像素图标 `images/egg-icon-v23.png`（224×224，4.1 KB，「博士帽小鸡抱金蛋」，`image-rendering: pixelated`）；`_includes/head/custom.html` 同步预加载新版首屏与 WOFF2 字体。
+  - `《等一个蛋》` 作品卡片更新至 V2.3，展示 5 张新版实机宣传图（`project-egg-{meadow,combo,handover,gacha,seasons}-v23.webp`），全站共 9 项作品、29 张作品图。
+  - 粒子画布（`research-home.js`）保持暖金（`#f5cb5c` / `#e8ad3a`）与草木萤火绿（`#8ed69b` / `#2d6a4f`）浮点微光，保留文字遮罩保护、轻量档节流、`V.mp3` 音乐与跨语言昼夜记忆。
 - **作品排序与 2026-12-01 截图来源**：
   - `《等一个蛋》` 移至项目区首位（v2.1，Steam App 4145110 官方新截图 4 张：`project-egg-{pasture,companion,handoff,handbook}-20261201.webp`）；
   - `未来教育棱镜（原教育技术情报雷达）` 3 张新版实机截图（`project-prism-{home,kg,twin}-20261201.webp`，取自 `https://radar.science-hub.cn/`）；

@@ -144,22 +144,27 @@ html[data-theme="night"] .masthead {
   opacity: .88;
 }
 .brand-egg-badge {
-  display: grid;
-  place-items: center;
+  display: block;
   width: 34px;
   height: 34px;
   flex-shrink: 0;
+  overflow: hidden;
   border-radius: 9px;
   border: 1.5px solid #d5bd8a;
-  background: linear-gradient(180deg, #fff8e2 0%, #f3e4bd 100%);
+  background: #8fd0f2;
   box-shadow: 0 2px 0 rgba(166, 120, 40, 0.16);
 }
 html[data-theme="night"] .brand-egg-badge {
   border-color: #5b5239;
-  background: linear-gradient(180deg, #2b3246 0%, #202638 100%);
   box-shadow: 0 2px 0 rgba(0, 0, 0, 0.28);
 }
-.brand-egg-badge svg { display: block; width: 20px; height: 20px; image-rendering: pixelated; }
+.brand-egg-badge img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
 
 .research-nav__links {
   order: 2;
@@ -268,34 +273,34 @@ html[data-theme="night"] .research-hero { background: #161b28; }
 .research-hero__landscape {
   inset: -12px;
   transform: translate3d(var(--scene-x, 0px), var(--scene-y, 0px), 0) scale(1.015);
+  transition: opacity 360ms ease;
 }
+.research-hero__landscape--day { opacity: 1; }
+.research-hero__landscape--night { opacity: 0; pointer-events: none; }
+html[data-theme="night"] .research-hero__landscape--day { opacity: 0; pointer-events: none; }
+html[data-theme="night"] .research-hero__landscape--night { opacity: 1; }
 .research-hero__landscape img {
-  object-position: right center;
-  transition: filter 320ms ease;
-}
-html[data-theme="night"] .research-hero__landscape img {
-  filter: brightness(0.68) contrast(1.06) saturate(0.92) hue-rotate(-8deg);
+  object-position: right bottom;
 }
 .research-hero__landscape::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(
-    90deg,
+  background: radial-gradient(
+    ellipse 54% 78% at 14% 34%,
     rgba(251, 247, 236, 0.90) 0%,
-    rgba(251, 247, 236, 0.74) 31%,
-    rgba(251, 247, 236, 0.22) 50%,
-    rgba(251, 247, 236, 0.0) 64%
+    rgba(251, 247, 236, 0.68) 46%,
+    rgba(251, 247, 236, 0.0) 100%
   );
 }
 html[data-theme="night"] .research-hero__landscape::after {
   background: linear-gradient(
     90deg,
-    rgba(20, 25, 38, 0.88) 0%,
-    rgba(20, 25, 38, 0.64) 36%,
-    rgba(20, 25, 38, 0.22) 58%,
-    rgba(20, 25, 38, 0.28) 100%
+    rgba(18, 24, 38, 0.78) 0%,
+    rgba(18, 24, 38, 0.48) 32%,
+    rgba(18, 24, 38, 0.12) 52%,
+    rgba(18, 24, 38, 0.0) 68%
   );
 }
 
@@ -883,7 +888,6 @@ html[data-theme="night"] .back-to-top:hover { color: #141c24; }
   .research-nav__brand { gap: 8px; font-size: 13px; }
   .research-nav__brand span { max-width: 112px; white-space: normal; line-height: 1.2; }
   .brand-egg-badge { width: 28px; height: 28px; border-radius: 7px; }
-  .brand-egg-badge svg { width: 16px; height: 16px; }
   .site-controls { gap: 4px; }
   .site-controls > button, .music-widget > button { width: 36px; height: 36px; }
   .music-settings > summary { width: 28px; height: 36px; }
@@ -905,10 +909,10 @@ html[data-theme="night"] .back-to-top:hover { color: #141c24; }
   html[data-theme="night"] .research-hero__landscape::after {
     background: linear-gradient(
       180deg,
-      rgba(20, 25, 38, 0.90) 0%,
-      rgba(20, 25, 38, 0.68) 42%,
-      rgba(20, 25, 38, 0.16) 66%,
-      rgba(20, 25, 38, 0.28) 100%
+      rgba(18, 24, 38, 0.76) 0%,
+      rgba(18, 24, 38, 0.42) 38%,
+      rgba(18, 24, 38, 0.06) 56%,
+      transparent 72%
     );
   }
   .research-hero__copy { width: auto; margin: 0; padding: 28px 22px 0; }

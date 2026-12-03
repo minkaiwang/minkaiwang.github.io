@@ -6,7 +6,7 @@ seo_title: "王珉锴 Minkai Wang · 个人简历 CV"
 description: "王珉锴的个人学术主页与简历（CV），聚焦游戏化学习、人工智能教育应用、数字游戏与电竞教育。"
 stylesheets:
   - /assets/css/home.css?v=20261125c
-  - /assets/css/egg-pasture.css?v=20261201b
+  - /assets/css/egg-pasture.css?v=20261202a
   - /assets/css/research-motion.css?v=20261201a
 redirect_from:
   - /about/
@@ -22,7 +22,7 @@ redirect_from:
 </p>
 
 <p>
-  他的研究关注大语言模型、虚拟代理、自适应机制与数字游戏如何重塑学习体验、学习投入、认知负荷与行为模式。相关成果发表于 <em>npj Digital Medicine</em>、<em>Journal of Computer Assisted Learning</em>、<em>Journal of Educational Computing Research</em>、<em>Education and Information Technologies</em>、<em>Entertainment Computing</em> 等期刊。
+  他的研究聚焦游戏化学习、自适应游戏与玩家体验，已在 <em>npj Digital Medicine</em>、<em>Journal of Computer Assisted Learning</em>、<em>Journal of Educational Computing Research</em> 等期刊发表论文十余篇；担任 <em>Journal of Games, Technology &amp; Interaction</em> 编委，并为二十余本 SCI/SSCI 期刊承担同行评审工作。同时负责运营微信公众号“数字游戏学习研究”，持续传播游戏化学习相关知识。
 </p>
 
 </section>
@@ -147,15 +147,16 @@ redirect_from:
 <div class="project-card" id="waiting-for-an-egg">
   <div class="publication-row">
     <div class="pub-media-rotator project-media--steam" data-interval="4500">
-      <img src="/images/project-egg-pasture-20261201.webp" alt="《等一个蛋》v2.1 桌面底栏学术牧场、便签与番茄钟实机画面" width="1600" height="900" loading="lazy" decoding="async">
-      <img src="/images/project-egg-companion-20261201.webp" alt="《等一个蛋》v2.1 最小版特写伴打台与连击火焰暴击特效" width="1600" height="900" loading="lazy" decoding="async">
-      <img src="/images/project-egg-handoff-20261201.webp" alt="《等一个蛋》v2.1 原创学术小鸡交接班小剧场" width="1600" height="900" loading="lazy" decoding="async">
-      <img src="/images/project-egg-handbook-20261201.webp" alt="《等一个蛋》v2.1 研究手册 8 大期刊小鸡 40 格学术图鉴" width="1600" height="900" loading="lazy" decoding="async">
+      <img src="/images/project-egg-meadow-v23.webp" alt="《等一个蛋》v2.3 桌面底栏学术牧场、便签与番茄钟实机画面" width="1600" height="900" loading="lazy" decoding="async">
+      <img src="/images/project-egg-combo-v23.webp" alt="《等一个蛋》v2.3 最小版特写伴打台与连击火焰暴击特效" width="1600" height="900" loading="lazy" decoding="async">
+      <img src="/images/project-egg-handover-v23.webp" alt="《等一个蛋》v2.3 原创学术小鸡交接班小剧场" width="1600" height="900" loading="lazy" decoding="async">
+      <img src="/images/project-egg-gacha-v23.webp" alt="《等一个蛋》v2.3 四台学术盲盒扭蛋机与 40 件像素藏品展台" width="1600" height="900" loading="lazy" decoding="async">
+      <img src="/images/project-egg-seasons-v23.webp" alt="《等一个蛋》v2.3 四季昼夜自动轮转与落日麦浪、樱风花田、星空萤火、雪夜暖炉天色" width="1600" height="900" loading="lazy" decoding="async">
     </div>
     <div>
       <strong>《等一个蛋》</strong><br>
-      <i>Steam 平台像素风桌面学术牧场，2026.05.27 发行（现已更新至 v2.1）。</i><br>
-      8 家出版社像素小鸡实时同步敲键与鼠标，支持底栏牧场与紧凑伴打台一键切换、小鸡交接班小剧场、连击火焰特效、赛博木鱼、40 格学术图鉴与番茄钟便签，纯本地零记录。<br>
+      <i>Steam 平台像素风桌面学术牧场，2026.05.27 发行（现已更新至 v2.3）。</i><br>
+      8 家出版社像素小鸡实时同步敲键与鼠标，支持底栏牧场与紧凑伴打台一键切换、小鸡交接班小剧场、4 台盲盒扭蛋机与 40 件像素藏品展台、四季昼夜天色（含雪夜暖炉）、40 格学术图鉴与番茄钟便签，纯本地零记录。<br>
       <b><i>Game Project</i></b> <a href="https://store.steampowered.com/app/4145110/__Waiting_for_an_Egg/" target="_blank" rel="noopener">[Steam]</a>
     </div>
   </div>
@@ -461,4 +462,4 @@ redirect_from:
 </section>
 <script src="/assets/js/research-home.js?v=20261201a" defer></script>
 <script src="/assets/js/research-controls.js?v=20261106a" defer></script>
-<script src="/assets/js/research-gallery.js?v=20261201a" defer></script>
+<script src="/assets/js/research-gallery.js?v=20261202a" defer></script>

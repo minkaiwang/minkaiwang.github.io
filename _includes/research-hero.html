@@ -1,9 +1,13 @@
 {% assign home_is_english = false %}
 {% if page.locale == 'en-US' %}{% assign home_is_english = true %}{% endif %}
 <header class="research-hero">
-  <picture class="research-hero__landscape" aria-hidden="true">
-    <source media="(max-width: 640px)" srcset="{{ base_path }}/images/egg-hero-mobile.webp">
-    <img src="{{ base_path }}/images/egg-hero-desktop.webp" alt="" width="1376" height="768" fetchpriority="high" decoding="async">
+  <picture class="research-hero__landscape research-hero__landscape--day" aria-hidden="true">
+    <source media="(max-width: 640px)" srcset="{{ base_path }}/images/egg-hero-mobile-v23.webp">
+    <img src="{{ base_path }}/images/egg-hero-desktop-v23.webp" alt="" width="1780" height="830" fetchpriority="high" decoding="async">
+  </picture>
+  <picture class="research-hero__landscape research-hero__landscape--night" aria-hidden="true">
+    <source media="(max-width: 640px)" srcset="{{ base_path }}/images/egg-hero-mobile-night-v23.webp">
+    <img src="{{ base_path }}/images/egg-hero-night-v23.webp" alt="" width="1438" height="810" loading="lazy" decoding="async">
   </picture>
   <div class="scene-atmosphere" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <div class="research-hero__copy">
@@ -14,15 +18,15 @@
     <div class="top-actions">
       {%- if home_is_english %}
       <a class="language-pill" href="/" hreflang="zh-CN" lang="zh-CN"><i class="fas fa-language" aria-hidden="true"></i>中文</a>
-      <a class="resume-download" href="/files/Minkai_Wang_Resume_CN.pdf?v=20261201b" download><i class="fas fa-download" aria-hidden="true"></i>Download PDF Resume</a>
+      <a class="resume-download" href="/files/Minkai_Wang_Resume_CN.pdf?v=20261202a" download><i class="fas fa-download" aria-hidden="true"></i>Download PDF Resume</a>
       {%- else %}
       <a class="language-pill" href="/en/" hreflang="en" lang="en"><i class="fas fa-language" aria-hidden="true"></i>English</a>
-      <a class="resume-download" href="/files/Minkai_Wang_Resume_CN.pdf?v=20261201b" download><i class="fas fa-download" aria-hidden="true"></i>导出 PDF 简历</a>
+      <a class="resume-download" href="/files/Minkai_Wang_Resume_CN.pdf?v=20261202a" download><i class="fas fa-download" aria-hidden="true"></i>导出 PDF 简历</a>
       {%- endif %}
     </div>
   </div>
   <a class="research-hero__next" href="#profile" aria-label="{% if home_is_english %}About Minkai Wang{% else %}了解王珉锴{% endif %}" title="{% if home_is_english %}About Minkai Wang{% else %}了解王珉锴{% endif %}"><i class="fas fa-arrow-down" aria-hidden="true"></i></a>
-  <a class="scene-original-link" href="{{ base_path }}/images/egg-hero-desktop.webp" target="_blank" rel="noopener" aria-label="{% if home_is_english %}View the full background illustration{% else %}查看完整牧场插画{% endif %}" title="{% if home_is_english %}View the full background illustration{% else %}查看完整牧场插画{% endif %}"><i class="fas fa-expand" aria-hidden="true"></i></a>
+  <a class="scene-original-link" href="{{ base_path }}/images/egg-hero-desktop-v23.webp" data-night-href="{{ base_path }}/images/egg-hero-night-v23.webp" target="_blank" rel="noopener" aria-label="{% if home_is_english %}View the full background illustration{% else %}查看完整牧场插画{% endif %}" title="{% if home_is_english %}View the full background illustration{% else %}查看完整牧场插画{% endif %}"><i class="fas fa-expand" aria-hidden="true"></i></a>
   <button class="scene-effects-toggle" type="button" aria-pressed="true" aria-label="{% if home_is_english %}Pause visual effects{% else %}暂停视觉动效{% endif %}" title="{% if home_is_english %}Pause visual effects{% else %}暂停视觉动效{% endif %}" data-on="{% if home_is_english %}Pause visual effects{% else %}暂停视觉动效{% endif %}" data-off="{% if home_is_english %}Enable visual effects{% else %}开启视觉动效{% endif %}" data-system="{% if home_is_english %}Reduced motion is enabled in system settings{% else %}系统已启用减少动态效果{% endif %}"><i class="fas fa-pause" aria-hidden="true"></i></button>
 </header>
 

@@ -8,7 +8,7 @@ seo_title: "Minkai Wang · Academic Homepage & CV"
 description: "Minkai Wang's academic homepage and CV, featuring research on game-based learning, AI in education, digital games, and esports education."
 stylesheets:
   - /assets/css/home.css?v=20261125c
-  - /assets/css/egg-pasture.css?v=20261201b
+  - /assets/css/egg-pasture.css?v=20261202a
   - /assets/css/research-motion.css?v=20261201a
 ---
 
@@ -21,7 +21,7 @@ stylesheets:
 </p>
 
 <p>
-  His research examines how large language models, virtual agents, adaptive mechanisms, and digital games can reshape learning experience, engagement, cognitive load, and behavioral patterns. His academic work has appeared in <em>npj Digital Medicine</em>, <em>Journal of Computer Assisted Learning</em>, <em>Journal of Educational Computing Research</em>, <em>Education and Information Technologies</em>, and <em>Entertainment Computing</em>.
+  His research focuses on game-based learning, adaptive games, and player experience. He has published over ten papers in journals such as <em>npj Digital Medicine</em>, <em>Journal of Computer Assisted Learning</em>, and <em>Journal of Educational Computing Research</em>; serves on the editorial board of <em>Journal of Games, Technology &amp; Interaction</em>; and peer-reviews for more than twenty SCI/SSCI journals. He also leads the WeChat Official Account &ldquo;Digital Game-Based Learning Research&rdquo; (数字游戏学习研究), sharing knowledge and insights on game-based learning.
 </p>
 
 </section>
@@ -146,15 +146,16 @@ stylesheets:
 <div class="project-card" id="waiting-for-an-egg">
   <div class="publication-row">
     <div class="pub-media-rotator project-media--steam" data-interval="4500">
-      <img src="/images/project-egg-pasture-20261201.webp" alt="Waiting for an Egg v2.1: desktop bottom-bar academic pasture, notes, and focus timer" width="1600" height="900" loading="lazy" decoding="async">
-      <img src="/images/project-egg-companion-20261201.webp" alt="Waiting for an Egg v2.1: compact typing companion deck with keystroke combo flame effects" width="1600" height="900" loading="lazy" decoding="async">
-      <img src="/images/project-egg-handoff-20261201.webp" alt="Waiting for an Egg v2.1: academic chick shift-handoff skit" width="1600" height="900" loading="lazy" decoding="async">
-      <img src="/images/project-egg-handbook-20261201.webp" alt="Waiting for an Egg v2.1: 40-slot academic compendium across eight scholarly chicks" width="1600" height="900" loading="lazy" decoding="async">
+      <img src="/images/project-egg-meadow-v23.webp" alt="Waiting for an Egg v2.3: desktop bottom-bar academic pasture, notes, and focus timer" width="1600" height="900" loading="lazy" decoding="async">
+      <img src="/images/project-egg-combo-v23.webp" alt="Waiting for an Egg v2.3: compact typing companion deck with keystroke combo flame effects" width="1600" height="900" loading="lazy" decoding="async">
+      <img src="/images/project-egg-handover-v23.webp" alt="Waiting for an Egg v2.3: academic chick shift-handoff skit" width="1600" height="900" loading="lazy" decoding="async">
+      <img src="/images/project-egg-gacha-v23.webp" alt="Waiting for an Egg v2.3: four blind-box gacha machines and 40 collectible pixel relics" width="1600" height="900" loading="lazy" decoding="async">
+      <img src="/images/project-egg-seasons-v23.webp" alt="Waiting for an Egg v2.3: four seasonal day-night themes including Golden Dusk, Sakura Breeze, Starry Fireflies, and Winter Snow" width="1600" height="900" loading="lazy" decoding="async">
     </div>
     <div>
       <strong>Waiting for an Egg</strong><br>
-      <i>Pixel-art desktop academic pasture on Steam, released 27 May 2026 (now v2.1).</i><br>
-      Eight scholarly pixel chicks mirror your typing and mouse clicks in real time, featuring a bottom-bar pasture and compact typing deck, shift-handoff skits, combo flame effects, digital wooden fish, a 40-slot academic compendium, focus timer, and notes—100% local.<br>
+      <i>Pixel-art desktop academic pasture on Steam, released 27 May 2026 (now v2.3).</i><br>
+      Eight scholarly pixel chicks mirror your typing and mouse clicks in real time, featuring a bottom-bar pasture and compact typing deck, shift-handoff skits, four gacha machines with 40 collectible relics, seasonal day-night themes (including Winter Snow), a 40-slot compendium, focus timer, and notes—100% local.<br>
       <b><i>Game Project</i></b> <a href="https://store.steampowered.com/app/4145110/__Waiting_for_an_Egg/" target="_blank" rel="noopener">[Steam]</a>
     </div>
   </div>
@@ -450,4 +451,4 @@ stylesheets:
 </section>
 <script src="/assets/js/research-home.js?v=20261201a" defer></script>
 <script src="/assets/js/research-controls.js?v=20261106a" defer></script>
-<script src="/assets/js/research-gallery.js?v=20261201a" defer></script>
+<script src="/assets/js/research-gallery.js?v=20261202a" defer></script>
