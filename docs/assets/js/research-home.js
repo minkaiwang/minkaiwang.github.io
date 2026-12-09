@@ -122,8 +122,9 @@ document.addEventListener('DOMContentLoaded', function () {
         Array.from(range.getClientRects()).forEach(function (rect) { remember(rect, 2); });
       }
     });
-    const projectGrid = document.querySelector('.project-grid');
-    if (projectGrid) remember(projectGrid.getBoundingClientRect(), 4);
+    document.querySelectorAll('.project-grid').forEach(function (grid) {
+      remember(grid.getBoundingClientRect(), 4);
+    });
     document.querySelectorAll('.research-home img, .research-home a, .research-home button, .page__footer a').forEach(function (element) {
       if (element.closest('.home-tools, .project-grid') || (element.tagName === 'IMG' && element.closest('.research-hero'))) return;
       remember(element.getBoundingClientRect(), 4);

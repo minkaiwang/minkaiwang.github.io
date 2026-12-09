@@ -19,6 +19,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (items.length === 1) {
       const english = document.documentElement.lang === 'en';
+      const projectTitle = rotator.closest('.project-card')?.querySelector('strong');
+      if (projectTitle) {
+        rotator.setAttribute('role', 'group');
+        rotator.setAttribute('aria-label', projectTitle.textContent.trim());
+      }
+      rotator.dataset.imageIndex = '0';
+      if (rotator.dataset.compact === 'true') return;
       const controls = document.createElement('div');
       controls.className = 'media-controls';
       const counter = document.createElement('output');
@@ -27,12 +34,6 @@ document.addEventListener('DOMContentLoaded', () => {
       counter.textContent = '01 / 01';
       counter.setAttribute('aria-label', (english ? 'Image ' : '图片 ') + '01 / 01');
       controls.appendChild(counter);
-      const projectTitle = rotator.closest('.project-card')?.querySelector('strong');
-      if (projectTitle) {
-        rotator.setAttribute('role', 'group');
-        rotator.setAttribute('aria-label', projectTitle.textContent.trim());
-      }
-      rotator.dataset.imageIndex = '0';
       rotator.appendChild(controls);
       return;
     }
@@ -246,144 +247,30 @@ document.addEventListener('DOMContentLoaded', () => {
     scheduleNext();
   });
 
-  const shelf = document.querySelector('.project-grid');
-  if (shelf) {
-    const cards = Array.from(shelf.querySelectorAll('.project-card'));
-    const controlsWrap = document.querySelector('.project-shelf-controls');
-    const prevBtn = document.querySelector('.project-shelf-btn--prev');
-    const pauseBtn = document.querySelector('.project-shelf-btn--pause');
-    const nextBtn = document.querySelector('.project-shelf-btn--next');
-    const shelfCounter = document.querySelector('.project-shelf-counter');
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const english = document.documentElement.lang === 'en';
-    const autoIntervalMs = 6500;
-    let scrollRaf = 0;
-    let autoTimer = 0;
-    let shelfPaused = false;
-    let shelfVisible = false;
-    let shelfHovering = false;
-
-    const motionStopped = () => reduceMotion.matches ||
-      (document.documentElement.dataset.motion && document.documentElement.dataset.motion !== 'full');
-
-    const getStep = () => {
-      const first = cards[0];
-      if (!first) return 440;
-      const gap = Number.parseFloat(getComputedStyle(shelf).columnGap || getComputedStyle(shelf).gap || '28') || 28;
-      return first.getBoundingClientRect().width + gap;
-    };
-
-    const updatePauseBtn = () => {
-      if (!pauseBtn) return;
-      const stopped = shelfPaused || motionStopped();
-      const label = motionStopped()
-        ? (english ? 'Visual effects are paused' : '视觉动效已暂停')
-        : shelfPaused
-          ? (english ? 'Play project carousel' : '播放项目轮播')
-          : (english ? 'Pause project carousel' : '暂停项目轮播');
-      pauseBtn.title = label;
-      pauseBtn.setAttribute('aria-label', label);
-      pauseBtn.disabled = Boolean(motionStopped());
-      const icon = pauseBtn.querySelector('i');
-      if (icon) icon.className = 'fas fa-' + (stopped ? 'play' : 'pause');
-    };
-
-    const clearAuto = () => {
-      if (autoTimer) window.clearTimeout(autoTimer);
-      autoTimer = 0;
-    };
-
-    const scrollShelf = (direction, loop = true) => {
-      const maxScroll = Math.max(0, shelf.scrollWidth - shelf.clientWidth);
-      if (maxScroll <= 4) return;
-      const instant = reduceMotion.matches || motionStopped();
-      const behavior = instant ? 'auto' : 'smooth';
-      if (direction > 0 && shelf.scrollLeft >= maxScroll - 8) {
-        if (loop) shelf.scrollTo({ left: 0, behavior });
-        return;
-      }
-      if (direction < 0 && shelf.scrollLeft <= 8) {
-        if (loop) shelf.scrollTo({ left: maxScroll, behavior });
-        return;
-      }
-      shelf.scrollBy({ left: direction * getStep(), behavior });
-    };
-
-    const scheduleAuto = () => {
-      clearAuto();
-      if (shelfPaused || shelfHovering || motionStopped() || !shelfVisible || document.hidden || document.documentElement.classList.contains('image-viewer-open')) return;
-      autoTimer = window.setTimeout(() => {
-        scrollShelf(1, true);
-        scheduleAuto();
-      }, autoIntervalMs);
-    };
-
-    const updateShelf = () => {
-      scrollRaf = 0;
-      if (shelfCounter && cards.length) {
-        const step = getStep();
-        const maxScroll = Math.max(0, shelf.scrollWidth - shelf.clientWidth);
-        const atEnd = maxScroll > 4 && shelf.scrollLeft >= maxScroll - 8;
-        const current = atEnd ? cards.length : Math.min(cards.length, Math.max(1, Math.round(shelf.scrollLeft / step) + 1));
-        const text = String(current).padStart(2, '0') + ' / ' + String(cards.length).padStart(2, '0');
-        shelfCounter.textContent = text;
-        shelfCounter.setAttribute('aria-label', (english ? 'Project ' : '项目 ') + text);
-      }
-    };
-
-    if (prevBtn) prevBtn.addEventListener('click', () => { scrollShelf(-1, true); scheduleAuto(); });
-    if (nextBtn) nextBtn.addEventListener('click', () => { scrollShelf(1, true); scheduleAuto(); });
-    if (pauseBtn) pauseBtn.addEventListener('click', () => {
-      shelfPaused = !shelfPaused;
-      updatePauseBtn();
-      scheduleAuto();
-    });
-
-    [shelf, controlsWrap].forEach((el) => {
-      if (!el) return;
-      el.addEventListener('pointerenter', (event) => {
-        if (!finePointer.matches || event.pointerType === 'touch') return;
-        shelfHovering = true;
-        clearAuto();
-      });
-      el.addEventListener('pointerleave', () => {
-        if (!shelfHovering) return;
-        shelfHovering = false;
-        scheduleAuto();
+  const projectFilterBar = document.querySelector('.project-filter-bar');
+  const projectGroups = Array.from(document.querySelectorAll('.project-group'));
+  if (projectFilterBar && projectGroups.length) {
+    const projectButtons = Array.from(projectFilterBar.querySelectorAll('.project-filter-btn'));
+    const allCards = projectGroups.reduce((sum, g) => sum + g.querySelectorAll('.project-card').length, 0);
+    projectButtons.forEach((btn) => {
+      const filter = btn.dataset.filter || 'all';
+      const count = filter === 'all'
+        ? allCards
+        : projectGroups.filter((g) => g.dataset.group === filter).reduce((s, g) => s + g.querySelectorAll('.project-card').length, 0);
+      const badge = btn.querySelector('.pub-filter-count');
+      if (badge) badge.textContent = String(count);
+      btn.addEventListener('click', () => {
+        projectButtons.forEach((other) => {
+          const active = other === btn;
+          other.classList.toggle('is-active', active);
+          other.setAttribute('aria-pressed', String(active));
+        });
+        projectGroups.forEach((group) => {
+          group.hidden = filter !== 'all' && group.dataset.group !== filter;
+        });
+        window.dispatchEvent(new Event('resize'));
       });
     });
-
-    shelf.addEventListener('focusin', (event) => {
-      if (!event.target.matches(':focus-visible')) return;
-      shelfPaused = true;
-      updatePauseBtn();
-      clearAuto();
-    });
-    shelf.addEventListener('touchstart', () => { scheduleAuto(); }, { passive: true });
-    shelf.addEventListener('wheel', () => { scheduleAuto(); }, { passive: true });
-
-    shelf.addEventListener('scroll', () => {
-      if (!scrollRaf) scrollRaf = requestAnimationFrame(updateShelf);
-    }, { passive: true });
-
-    const syncShelfMotion = () => {
-      updatePauseBtn();
-      scheduleAuto();
-    };
-    reduceMotion.addEventListener('change', syncShelfMotion);
-    document.addEventListener('homepage:motionchange', syncShelfMotion);
-    document.addEventListener('homepage:gallerychange', syncShelfMotion);
-    document.addEventListener('visibilitychange', syncShelfMotion);
-    window.addEventListener('resize', updateShelf);
-    new IntersectionObserver((entries) => {
-      shelfVisible = entries[0].isIntersecting;
-      scheduleAuto();
-    }).observe(shelf);
-
-    updatePauseBtn();
-    updateShelf();
-    scheduleAuto();
   }
 
   const pubFilterBar = document.querySelector('.pub-filter-bar');

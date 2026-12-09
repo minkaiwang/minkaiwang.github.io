@@ -124,6 +124,20 @@
   - `WeddingSeats 婚礼排座与抽奖工具` 3 张新版截图（`project-wedding-{home,seating,lottery}-20261201.webp`，取自 `minkaiwang/wedding-seating-lottery` 仓库文档截图）。
   - 全站当前 9 项作品、28 张作品图；验收截图与 PDF 渲染位于 `output/update-20261201/`，由 Git 与 Jekyll 排除。
 
+## 2026-12-08 布局优化与 16 项作品分类重构
+
+- **信息层级升级（参考 `https://wcledutech.github.io/`）**：
+  - 简介下方新增 4 张可跳转亮点速览卡（`.intro-highlights` / `.highlight-card`）与 6 枚研究关键词胶囊（`.research-tags`），在保留像素学术牧场温暖纸张质感的前提下，使访客在首屏下方一屏内即可速览论文规模、编委审稿、线上平台与作品数量并直达对应锚点。
+  - 为四位导师补充官方主页外链（`.advisor-link`），中英文主页与独立 PDF 简历侧栏同步可点击。
+- **项目与作品区取消横向轮播，改为三类全展开可筛选网格（共 16 项）**：
+  - `pub_media_rotator.js` 移除旧横向货架自动滚播逻辑，改为 `.project-filter-bar` 分类筛选（`全部 16` / `已上线平台与游戏 5` / `独立游戏与开源工具 5` / `在研孵化 6`），同时为单图预览卡增加 `data-compact="true"` 紧凑模式（省略 52px 底栏并归零 `margin-bottom`，保留灯箱点击放大预览）。
+  - **第一组「已上线平台与商业发行」（5 项）**：`《等一个蛋》` 设为桌面双栏横幅旗舰卡（`.project-card--featured`，`Steam 已开售 · v2.4`），其余 4 项（`等一个蛋 · 研审台`、`未来教育棱镜`、`未来教育枢纽`、`数字竞技潜能测评系统`）两列对齐展示。
+  - **第二组「独立游戏与开源工具」（5 项）**：桌面采用 6 列网格实现上 3 下 2 均衡排布（`.project-grid--indie`），窄屏自动退化为 2 列与 1 列。
+  - **第三组「在研孵化 / 研发预览」（6 项）**：桌面 3×2 紧凑卡片（`.project-grid--wip`），每项仅提供单句高层防抄袭简介与单张非剧透预览图，配琥珀色 `开发中` 状态徽章。
+- **2026-12-08 新增素材来源**：
+  - `project-prism-home-20261208.webp`、`project-hub-home-20261208.webp`、`project-review-login-20261208.webp`、`project-review-home-20261208.webp`：2026-12-08 分别截取自新版 `https://radar.science-hub.cn/`、`https://science-hub.cn/`、`https://review.science-hub.cn/` 及研审台前端工作台视图（使用脱敏示例数据，不含真实账号凭据）。
+  - `project-wip-{wordegg,songyixia,esporter,ag,wall,pharmacy}-20261208.webp`：取自各在研项目的代表性展示画面或封面图，仅做尺寸归一化与 WebP 压缩。验收截图与 PDF 渲染存放在 `output/update-20261208/`，由 Git 与 Jekyll 排除。
+
 ## 验证入口
 
 当前进展与验收边界见 `STATUS.md`。原始内容对照保存在 `output/design-b/content-baseline.json`；昼夜版截图位于 `output/design-g/`，动效版检查在 `output/motion-20261106/`，新项目材料在 `output/project-sanguo-20261107/`；性能与服务更新在 `output/motion-fix-20261107/`，补充作品画面、正文对照与自适应检查在 `output/project-media-20261107/`。这些目录均不参与站点发布。
