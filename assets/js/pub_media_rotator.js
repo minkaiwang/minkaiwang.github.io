@@ -300,4 +300,50 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
+
+  const grantFilterBar = document.querySelector('.grant-filter-bar');
+  const coreGrants = document.getElementById('core-grants');
+  const practiceGrants = document.getElementById('practice-grants');
+  if (grantFilterBar && coreGrants) {
+    const grantItems = Array.from(coreGrants.querySelectorAll('.grant-item'));
+    const practiceCount = practiceGrants ? practiceGrants.querySelectorAll('.grant-practice-item').length : 0;
+    const grantButtons = Array.from(grantFilterBar.querySelectorAll('.grant-filter-btn'));
+    const countFor = (filter) => {
+      if (filter === 'all') return grantItems.length + practiceCount;
+      if (filter === 'lead') return grantItems.filter((c) => c.dataset.role === 'lead').length;
+      if (filter === 'major') return grantItems.filter((c) => c.dataset.tier === 'major').length;
+      if (filter === 'practice') return practiceCount;
+      return 0;
+    };
+    grantButtons.forEach((btn) => {
+      const filter = btn.dataset.filter || 'all';
+      const badge = btn.querySelector('.pub-filter-count');
+      if (badge) badge.textContent = String(countFor(filter));
+      btn.addEventListener('click', () => {
+        grantButtons.forEach((other) => {
+          const active = other === btn;
+          other.classList.toggle('is-active', active);
+          other.setAttribute('aria-pressed', String(active));
+        });
+        if (filter === 'practice') {
+          coreGrants.hidden = true;
+          if (practiceGrants) {
+            practiceGrants.hidden = false;
+            practiceGrants.open = true;
+          }
+        } else {
+          coreGrants.hidden = false;
+          grantItems.forEach((item) => {
+            if (filter === 'all') item.hidden = false;
+            else if (filter === 'lead') item.hidden = item.dataset.role !== 'lead';
+            else if (filter === 'major') item.hidden = item.dataset.tier !== 'major';
+          });
+          if (practiceGrants) {
+            practiceGrants.hidden = filter !== 'all';
+          }
+        }
+        window.dispatchEvent(new Event('resize'));
+      });
+    });
+  }
 });

@@ -842,9 +842,31 @@ html[data-theme="night"] .project-filter-btn.is-active {
   border-bottom: 1px solid var(--line);
 }
 .project-group__head h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   margin: 0;
   font-size: 18px;
   color: var(--ink);
+}
+.project-group__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fffdf7;
+  font-family: var(--body-font);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme="night"] .project-group__num {
+  color: #141c24;
 }
 .project-group__desc {
   color: var(--muted);
@@ -1104,6 +1126,224 @@ html[data-theme="night"] .meme-interlude {
   color: var(--muted);
   font-size: 0.92em;
 }
+
+/* Research Grants Rich-Text + Inline Tag List */
+.grant-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 14px;
+}
+.grant-header h2 { margin-bottom: 0; }
+.grant-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.grant-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card-bg);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.grant-filter-btn:hover { color: var(--accent-dark); border-color: var(--accent); }
+.grant-filter-btn.is-active {
+  color: #fffdf7;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+html[data-theme="night"] .grant-filter-btn.is-active { color: #141c24; }
+
+.grant-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.grant-list[hidden] { display: none; }
+.grant-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 4px 18px;
+  padding: 11px 0 11px 10px;
+  border-bottom: 1px solid var(--line);
+  border-left: 3px solid transparent;
+}
+.grant-item:first-child { border-top: 1px solid var(--line); }
+.grant-item[hidden] { display: none; }
+.grant-item--major { border-left-color: var(--warm-gold); }
+.grant-item--lead { border-left-color: var(--accent); }
+.grant-item__main {
+  line-height: 1.62;
+}
+.grant-role,
+.grant-level {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: 1px;
+  margin-right: 5px;
+  padding: 1px 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.grant-role--lead {
+  background: var(--accent);
+  color: #fffdf7;
+}
+html[data-theme="night"] .grant-role--lead { color: #141c24; }
+.grant-role--part {
+  background: var(--surface-soft);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+.grant-level--major {
+  color: #7c4a08;
+  background: #fdf0c8;
+  border: 1px solid #e4c070;
+}
+.grant-level--national {
+  color: #854d0e;
+  background: #fcebd0;
+  border: 1px solid #e6bf78;
+}
+.grant-level--provincial {
+  color: #18513a;
+  background: #d6f0e2;
+  border: 1px solid #96cfa9;
+}
+.grant-level--key {
+  color: #214e66;
+  background: #dfeff7;
+  border: 1px solid #a4c8db;
+}
+html[data-theme="night"] .grant-level--major { color: #f5ce73; background: #332a18; border-color: #7b6332; }
+html[data-theme="night"] .grant-level--national { color: #f4c675; background: #342817; border-color: #7c5e2f; }
+html[data-theme="night"] .grant-level--provincial { color: #8ef0bd; background: #173427; border-color: #3a7558; }
+html[data-theme="night"] .grant-level--key { color: #9cd6f0; background: #182b39; border-color: #3a6782; }
+.grant-item__title {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  margin-right: 8px;
+}
+.grant-item__source {
+  color: var(--muted);
+  font-size: 13px;
+}
+.grant-year {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.grant-practice-panel {
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface-soft);
+}
+.grant-practice-panel[hidden] { display: none; }
+.grant-practice-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 14px;
+  cursor: pointer;
+  list-style: none;
+}
+.grant-practice-summary::-webkit-details-marker { display: none; }
+.grant-practice-summary__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  line-height: 1.5;
+}
+.grant-practice-summary__title strong {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+.grant-practice-count {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  color: var(--accent-dark);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.grant-practice-summary__note {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.grant-practice-toggle {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent-dark);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.grant-practice-toggle__close { display: none; }
+.grant-practice-panel[open] .grant-practice-toggle__open { display: none; }
+.grant-practice-panel[open] .grant-practice-toggle__close { display: inline; }
+.grant-practice-toggle__chevron {
+  display: inline-block;
+  transition: transform 160ms ease;
+}
+.grant-practice-panel[open] .grant-practice-toggle__chevron { transform: rotate(180deg); }
+
+.grant-practice-list {
+  margin: 0;
+  padding: 4px 14px 10px;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+.grant-practice-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 4px 14px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.grant-practice-item:last-child { border-bottom: 0; }
+.grant-practice-item__title { color: var(--ink); font-weight: 500; }
+.grant-practice-item__org { color: var(--muted); font-size: 12.5px; }
+.grant-practice-item__year {
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .grant-item { grid-template-columns: 1fr; gap: 2px; padding: 10px 0 10px 9px; }
+  .grant-practice-item { grid-template-columns: 1fr; gap: 1px; }
+}
 .teaching-group--wide { border-top-color: var(--line); }
 
 .page__footer {
@@ -1231,5 +1471,6 @@ html[data-theme="night"] .back-to-top:hover { color: #141c24; }
 
 @media print {
   :root, html[data-theme="night"] { --ink: #000000; --muted: #333333; --line: #bbbbbb; --surface: #ffffff; --surface-soft: #ffffff; --card-bg: #ffffff; }
-  .site-controls, .scene-atmosphere, .scene-effects-toggle, .scene-original-link { display: none; }
+  .site-controls, .scene-atmosphere, .scene-effects-toggle, .scene-original-link, .grant-filter-bar, .grant-practice-toggle { display: none; }
+  .grant-practice-list { display: block !important; }
 }

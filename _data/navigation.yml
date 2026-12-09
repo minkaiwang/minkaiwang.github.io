@@ -1,7 +1,4 @@
 main:
-  - title: "动态"
-    url: "/#news"
-
   - title: "经历"
     url: "/#experience"
 
@@ -24,9 +21,6 @@ main:
     url: "/#teaching"
 
 en:
-  - title: "News"
-    url: "/en/#news"
-
   - title: "Experience"
     url: "/en/#experience"
 

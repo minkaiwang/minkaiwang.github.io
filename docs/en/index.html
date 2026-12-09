@@ -119,7 +119,7 @@
 <link rel="stylesheet" href="/assets/css/main.css">
 
     <link rel="stylesheet" href="/assets/css/home.css?v=20261125c">
-    <link rel="stylesheet" href="/assets/css/egg-pasture.css?v=20261208a">
+    <link rel="stylesheet" href="/assets/css/egg-pasture.css?v=20261208b">
     <link rel="stylesheet" href="/assets/css/research-motion.css?v=20261201a">
 
 
@@ -161,7 +161,6 @@
     <a class="research-nav__brand" href="/"><span class="brand-egg-badge" aria-hidden="true"><img src="/images/egg-icon-v23.png" alt="" width="34" height="34" decoding="async"></span><span>王珉锴 <span class="brand-latin">Minkai Wang</span></span></a>
     <button class="research-nav__toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="research-menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
     <ul id="research-menu" class="research-nav__links">
-      <li><a href="/en/#news">News</a></li>
       <li><a href="/en/#experience">Experience</a></li>
       <li><a href="/en/#publications">Publications</a></li>
       <li><a href="/en/#projects">Projects</a></li>
@@ -322,7 +321,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
-<script src="/assets/js/pub_media_rotator.js?v=20261208a" defer=""></script>
+<script src="/assets/js/pub_media_rotator.js?v=20261208b" defer=""></script>
 
 <header class="research-hero">
   <picture class="research-hero__landscape research-hero__landscape--day" aria-hidden="true">
@@ -466,12 +465,12 @@ document.addEventListener("DOMContentLoaded", function () {
     <span class="highlight-card__sub">5 First / Co-first · 1 ESI Highly Cited</span>
   </a>
   <a class="highlight-card" href="#projects">
-    <span class="highlight-card__top"><span>5 Live Releases</span><span class="highlight-card__arrow" aria-hidden="true">→</span></span>
-    <span class="highlight-card__sub">Now on Steam · FutureEd Ecosystem</span>
+    <span class="highlight-card__top"><span>16 Projects &amp; Works</span><span class="highlight-card__arrow" aria-hidden="true">→</span></span>
+    <span class="highlight-card__sub">5 Live (incl. Steam) · 6 In Progress</span>
   </a>
-  <a class="highlight-card" href="#projects-wip">
-    <span class="highlight-card__top"><span>6 In-Progress Apps</span><span class="highlight-card__arrow" aria-hidden="true">→</span></span>
-    <span class="highlight-card__sub">3D · Camera · Esports · Serious Games</span>
+  <a class="highlight-card" href="#grants">
+    <span class="highlight-card__top"><span>6 Core Grants</span><span class="highlight-card__arrow" aria-hidden="true">→</span></span>
+    <span class="highlight-card__sub">3 Led (PI) · Provincial Major Program</span>
   </a>
   <a class="highlight-card" href="#services">
     <span class="highlight-card__top"><span>29 Journals · 1 Board</span><span class="highlight-card__arrow" aria-hidden="true">→</span></span>
@@ -507,17 +506,6 @@ document.addEventListener("DOMContentLoaded", function () {
   </div>
 </div>
 
-<section class="home-section home-section--news" aria-labelledby="news">
-<h2 id="news">News</h2>
-
-<div class="news-box">
-  <ul class="news-list">
-    <li><span class="news-date"><em>Sept 2026</em></span> Fully immersed in research and classes, with no escape in sight~</li>
-    <li><span class="news-date"><em>Aug 2026</em></span> Reviewing and consolidating the work from my master's studies, then setting off into the wider universe of research!</li>
-  </ul>
-</div>
-
-</section>
 <section class="home-section home-section--tint" aria-labelledby="experience">
 <h2 id="experience">Experience</h2>
 
@@ -625,7 +613,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <div class="project-group" data-group="live" id="projects-live">
   <div class="project-group__head">
-    <h3>Live Platforms &amp; Commercial Releases</h3>
+    <h3><span class="project-group__num">01</span>Live Platforms &amp; Commercial Releases</h3>
     <span class="project-group__desc">Released Steam title and production web platforms for research and education</span>
   </div>
   <div class="project-grid project-grid--live">
@@ -732,7 +720,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <div class="project-group" data-group="indie" id="projects-indie">
   <div class="project-group__head">
-    <h3>Indie Games &amp; Open-Source Tools</h3>
+    <h3><span class="project-group__num">02</span>Indie Games &amp; Open-Source Tools</h3>
     <span class="project-group__desc">Educational games, offline strategy sandbox, and local-first open-source integrations</span>
   </div>
   <div class="project-grid project-grid--indie">
@@ -824,7 +812,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <div class="project-group" data-group="wip" id="projects-wip">
   <div class="project-group__head">
-    <h3>In-Progress Prototypes · Preview</h3>
+    <h3><span class="project-group__num">03</span>In-Progress Prototypes · Preview</h3>
     <span class="project-group__desc">Experimental applications and serious games currently in active development</span>
   </div>
   <div class="project-grid project-grid--wip">
@@ -924,31 +912,90 @@ document.addEventListener("DOMContentLoaded", function () {
 
 </section>
 <section class="home-section" aria-labelledby="grants">
-<h2 id="grants">Research Grants</h2>
-
-<ol class="compact-list">
-  <li><strong>Participant</strong> | 2027 "Pioneer &amp; Leading Goose + X" Science &amp; Technology Program: Research on Audience Cognitive Mechanisms and Key Technologies for Adaptive Interaction in Immersive Science Popularization Scenarios (2027-2028)</li>
-  <li><strong>Host</strong> | Zhejiang University of Technology "Canal Cup" Key Project: Research on the Application of LLM Virtual Agents in Alternate Reality Games for STEAM Education (2024-2025)</li>
-  <li><strong>Host</strong> | Zhejiang University of Technology "Canal Cup" Key Project: Design and Practice of LLM-Driven Adaptive Science Education Contextual Games (2024-2025)</li>
-  <li><strong>Participant</strong> | Zhejiang Educational Technology Center Project: Theme Science Museum - Primary School Practical Education in the Digital Intelligence Era (2023-2024)</li>
-  <li><strong>Participant</strong> | Ministry of Education National Innovation and Entrepreneurship Training Program: Deep Development of "Immersive Red Tour" Digital Red Tourism Application (2022-2023)</li>
-  <li><strong>Host</strong> | Zhejiang Provincial Innovation and Entrepreneurship Training Program: Research and Development of Role-Playing Based Campus Navigation Game (2021-2022)</li>
-</ol>
-
-<div class="text-card">
-  <strong>Other Participated Projects / Programs</strong>
-  <ul class="compact-list">
-    <li>Dongtou PBL Gamified Practice Education Curriculum Development <span class="grant-meta">| Zhejiang University of Technology &amp; Wenzhou Haixia Cultural Development Center (2026)</span></li>
-    <li>AI-Empowered High-Quality Development of Practical Education and Innovative Design &amp; Upgrading of New Practical Education Venues <span class="grant-meta">(2025-2026)</span></li>
-    <li>Technical Service for the Yuhang District Primary and Secondary School Teachers' AI Literacy Enhancement Program <span class="grant-meta">(2025-2026)</span></li>
-    <li>Application Optimization Guidance and Practical Curriculum Development for Primary and Secondary Out-of-School Study Tours <span class="grant-meta">(2025-2026)</span></li>
-    <li>Geely Automobile Industry Sci-Tech Innovation Practice Education Base <span class="grant-meta">| Linhai Haoqing Automobile Industry School (2024-2025)</span></li>
-    <li>Intelligent Learning Space for Motor Skills <span class="grant-meta">| Hangzhou People's Vocational School (2024-2025)</span></li>
-    <li>Digital-Intelligence Garden Reading-and-Farming Learning Space <span class="grant-meta">| Hangzhou Tourism Vocational School (2023-2024)</span></li>
-    <li>"Moral Education in Subject Courses" Classroom Teaching Case Resources <span class="grant-meta">| NCET &amp; Hangzhou Shangcheng District Institute of Education (2022-2024)</span></li>
-    <li>Growth Museum: Research on a Phygital "Four Beauties" Educational Space <span class="grant-meta">(2022-2024)</span></li>
-  </ul>
+<div class="grant-header">
+  <h2 id="grants">Research Grants</h2>
+  <div class="grant-filter-bar" role="group" aria-label="Filter research grants by role or category">
+    <button type="button" class="grant-filter-btn is-active" data-filter="all" aria-pressed="true">All <span class="pub-filter-count">15</span></button>
+    <button type="button" class="grant-filter-btn" data-filter="lead" aria-pressed="false">Led / PI <span class="pub-filter-count">3</span></button>
+    <button type="button" class="grant-filter-btn" data-filter="major" aria-pressed="false">National / Provincial <span class="pub-filter-count">4</span></button>
+    <button type="button" class="grant-filter-btn" data-filter="practice" aria-pressed="false">Applied Projects <span class="pub-filter-count">9</span></button>
+  </div>
 </div>
+
+<ul class="grant-list" id="core-grants">
+  <li class="grant-item grant-item--major" data-role="part" data-tier="major">
+    <div class="grant-item__main">
+      <span class="grant-role grant-role--part">Participant</span>
+      <span class="grant-level grant-level--major">Provincial Major</span>
+      <span class="grant-item__title">Research on Audience Cognitive Mechanisms and Key Technologies for Adaptive Interaction in Immersive Science Popularization Scenarios</span>
+      <span class="grant-item__source">2027 "Pioneer &amp; Leading Goose + X" Science &amp; Technology Program</span>
+    </div>
+    <span class="grant-year">2027–2028</span>
+  </li>
+  <li class="grant-item grant-item--lead" data-role="lead" data-tier="key">
+    <div class="grant-item__main">
+      <span class="grant-role grant-role--lead">Host / PI</span>
+      <span class="grant-level grant-level--key">University Key</span>
+      <span class="grant-item__title">Research on the Application of LLM Virtual Agents in Alternate Reality Games for STEAM Education</span>
+      <span class="grant-item__source">Zhejiang University of Technology "Canal Cup" Key Project</span>
+    </div>
+    <span class="grant-year">2024–2025</span>
+  </li>
+  <li class="grant-item grant-item--lead" data-role="lead" data-tier="key">
+    <div class="grant-item__main">
+      <span class="grant-role grant-role--lead">Host / PI</span>
+      <span class="grant-level grant-level--key">University Key</span>
+      <span class="grant-item__title">Design and Practice of LLM-Driven Adaptive Science Education Contextual Games</span>
+      <span class="grant-item__source">Zhejiang University of Technology "Canal Cup" Key Project</span>
+    </div>
+    <span class="grant-year">2024–2025</span>
+  </li>
+  <li class="grant-item" data-role="part" data-tier="major">
+    <div class="grant-item__main">
+      <span class="grant-role grant-role--part">Participant</span>
+      <span class="grant-level grant-level--provincial">Provincial</span>
+      <span class="grant-item__title">Theme Science Museum — Primary School Practical Education in the Digital Intelligence Era</span>
+      <span class="grant-item__source">Zhejiang Educational Technology Center Project</span>
+    </div>
+    <span class="grant-year">2023–2024</span>
+  </li>
+  <li class="grant-item" data-role="part" data-tier="major">
+    <div class="grant-item__main">
+      <span class="grant-role grant-role--part">Participant</span>
+      <span class="grant-level grant-level--national">National</span>
+      <span class="grant-item__title">Deep Development of "Immersive Red Tour" Digital Red Tourism Application</span>
+      <span class="grant-item__source">Ministry of Education National Innovation &amp; Entrepreneurship Training Program</span>
+    </div>
+    <span class="grant-year">2022–2023</span>
+  </li>
+  <li class="grant-item grant-item--lead" data-role="lead" data-tier="major">
+    <div class="grant-item__main">
+      <span class="grant-role grant-role--lead">Host / PI</span>
+      <span class="grant-level grant-level--provincial">Provincial</span>
+      <span class="grant-item__title">Research and Development of Role-Playing Based Campus Navigation Game</span>
+      <span class="grant-item__source">Zhejiang Provincial Innovation &amp; Entrepreneurship Training Program</span>
+    </div>
+    <span class="grant-year">2021–2022</span>
+  </li>
+</ul>
+
+<details class="grant-practice-panel" id="practice-grants">
+  <summary class="grant-practice-summary">
+    <span class="grant-practice-summary__title"><strong>Other Participated &amp; Applied Projects</strong> <span class="grant-practice-count">9 · 2022–2026</span> <span class="grant-practice-summary__note">Practice bases, K-12 teacher AI literacy services, and intelligent learning spaces</span></span>
+    <span class="grant-practice-toggle" aria-hidden="true"><span class="grant-practice-toggle__open">Expand</span><span class="grant-practice-toggle__close">Collapse</span> <span class="grant-practice-toggle__chevron">▾</span></span>
+  </summary>
+  <ul class="grant-practice-list">
+    <li class="grant-practice-item"><span class="grant-practice-item__text"><span class="grant-practice-item__title">Dongtou PBL Gamified Practice Education Curriculum Development</span><span class="grant-practice-item__org"> | Zhejiang University of Technology &amp; Wenzhou Haixia Cultural Development Center</span></span><span class="grant-practice-item__year">2026</span></li>
+    <li class="grant-practice-item"><span class="grant-practice-item__text"><span class="grant-practice-item__title">AI-Empowered High-Quality Development of Practical Education and Innovative Design &amp; Upgrading of New Practical Education Venues</span></span><span class="grant-practice-item__year">2025–2026</span></li>
+    <li class="grant-practice-item"><span class="grant-practice-item__text"><span class="grant-practice-item__title">Technical Service for the Yuhang District Primary and Secondary School Teachers' AI Literacy Enhancement Program</span></span><span class="grant-practice-item__year">2025–2026</span></li>
+    <li class="grant-practice-item"><span class="grant-practice-item__text"><span class="grant-practice-item__title">Application Optimization Guidance and Practical Curriculum Development for Primary and Secondary Out-of-School Study Tours</span></span><span class="grant-practice-item__year">2025–2026</span></li>
+    <li class="grant-practice-item"><span class="grant-practice-item__text"><span class="grant-practice-item__title">Geely Automobile Industry Sci-Tech Innovation Practice Education Base</span><span class="grant-practice-item__org"> | Linhai Haoqing Automobile Industry School</span></span><span class="grant-practice-item__year">2024–2025</span></li>
+    <li class="grant-practice-item"><span class="grant-practice-item__text"><span class="grant-practice-item__title">Intelligent Learning Space for Motor Skills</span><span class="grant-practice-item__org"> | Hangzhou People's Vocational School</span></span><span class="grant-practice-item__year">2024–2025</span></li>
+    <li class="grant-practice-item"><span class="grant-practice-item__text"><span class="grant-practice-item__title">Digital-Intelligence Garden Reading-and-Farming Learning Space</span><span class="grant-practice-item__org"> | Hangzhou Tourism Vocational School</span></span><span class="grant-practice-item__year">2023–2024</span></li>
+    <li class="grant-practice-item"><span class="grant-practice-item__text"><span class="grant-practice-item__title">"Moral Education in Subject Courses" Classroom Teaching Case Resources</span><span class="grant-practice-item__org"> | NCET &amp; Hangzhou Shangcheng District Institute of Education</span></span><span class="grant-practice-item__year">2022–2024</span></li>
+    <li class="grant-practice-item"><span class="grant-practice-item__text"><span class="grant-practice-item__title">Growth Museum: Research on a Phygital "Four Beauties" Educational Space</span></span><span class="grant-practice-item__year">2022–2024</span></li>
+  </ul>
+</details>
 
 </section>
 <section class="home-section home-section--tint" aria-labelledby="awards">

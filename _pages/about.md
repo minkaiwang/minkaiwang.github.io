@@ -6,7 +6,7 @@ seo_title: "王珉锴 Minkai Wang · 个人简历 CV"
 description: "王珉锴的个人学术主页与简历（CV），聚焦游戏化学习、人工智能教育应用、数字游戏与电竞教育。"
 stylesheets:
   - /assets/css/home.css?v=20261125c
-  - /assets/css/egg-pasture.css?v=20261208a
+  - /assets/css/egg-pasture.css?v=20261208b
   - /assets/css/research-motion.css?v=20261201a
 redirect_from:
   - /about/
@@ -31,12 +31,12 @@ redirect_from:
     <span class="highlight-card__sub">5 篇一作 / 共一 · 1 篇 ESI 高被引</span>
   </a>
   <a class="highlight-card" href="#projects">
-    <span class="highlight-card__top"><span>5 项已上线作品</span><span class="highlight-card__arrow" aria-hidden="true">→</span></span>
-    <span class="highlight-card__sub">Steam 开售 · 未来教育生态平台</span>
+    <span class="highlight-card__top"><span>16 项软件与作品</span><span class="highlight-card__arrow" aria-hidden="true">→</span></span>
+    <span class="highlight-card__sub">5 项已上线（含 Steam）· 6 项在研</span>
   </a>
-  <a class="highlight-card" href="#projects-wip">
-    <span class="highlight-card__top"><span>6 项在研孵化</span><span class="highlight-card__arrow" aria-hidden="true">→</span></span>
-    <span class="highlight-card__sub">3D · 体感 · 电竞 · 严肃游戏</span>
+  <a class="highlight-card" href="#grants">
+    <span class="highlight-card__top"><span>6 项核心课题</span><span class="highlight-card__arrow" aria-hidden="true">→</span></span>
+    <span class="highlight-card__sub">3 项主持 · 含省级重大科技计划</span>
   </a>
   <a class="highlight-card" href="#services">
     <span class="highlight-card__top"><span>29 刊审稿 · 1 编委</span><span class="highlight-card__arrow" aria-hidden="true">→</span></span>
@@ -56,17 +56,6 @@ redirect_from:
 
 </section>
 {% include research-interlude.html %}
-<section class="home-section home-section--news" aria-labelledby="news">
-<h2 id="news">最新动态</h2>
-
-<div class="news-box">
-  <ul class="news-list">
-    <li><span class="news-date"><em>2026.09</em></span> 忙于科研和上课，无法自拔中~</li>
-    <li><span class="news-date"><em>2026.08</em></span> 正在梳理总结硕士期间成果~并奔赴广阔的研究小宇宙！</li>
-  </ul>
-</div>
-
-</section>
 <section class="home-section home-section--tint" aria-labelledby="experience">
 <h2 id="experience">经历</h2>
 
@@ -174,7 +163,7 @@ redirect_from:
 
 <div class="project-group" data-group="live" id="projects-live">
   <div class="project-group__head">
-    <h3>已上线平台与商业发行</h3>
+    <h3><span class="project-group__num">01</span>已上线平台与商业发行</h3>
     <span class="project-group__desc">Steam 正式开售作品与面向教育科研的线上平台生态</span>
   </div>
   <div class="project-grid project-grid--live">
@@ -281,7 +270,7 @@ redirect_from:
 
 <div class="project-group" data-group="indie" id="projects-indie">
   <div class="project-group__head">
-    <h3>独立游戏与开源工具</h3>
+    <h3><span class="project-group__num">02</span>独立游戏与开源工具</h3>
     <span class="project-group__desc">教育游戏作品、单机沙盘与本地优先开源工作流整合</span>
   </div>
   <div class="project-grid project-grid--indie">
@@ -373,7 +362,7 @@ redirect_from:
 
 <div class="project-group" data-group="wip" id="projects-wip">
   <div class="project-group__head">
-    <h3>在研孵化 · Preview</h3>
+    <h3><span class="project-group__num">03</span>在研孵化 · Preview</h3>
     <span class="project-group__desc">制作中的实验性应用与教育游戏原型，仅展示阶段性预览</span>
   </div>
   <div class="project-grid project-grid--wip">
@@ -473,31 +462,90 @@ redirect_from:
 
 </section>
 <section class="home-section" aria-labelledby="grants">
-<h2 id="grants">科研项目</h2>
-
-<ol class="compact-list">
-  <li><strong>参与</strong> | 2027年度“尖兵领雁+X”科技计划：沉浸式科普场景受众认知机理与自适应交互关键技术研究（2027-2028）</li>
-  <li><strong>主持</strong> | 浙江工业大学“运河杯”重点项目：LLM 虚拟代理替代现实游戏在 STEAM 教育中的应用研究（2024-2025）</li>
-  <li><strong>主持</strong> | 浙江工业大学“运河杯”重点项目：大语言模型驱动的自适应科学教育情境游戏设计与实践（2024-2025）</li>
-  <li><strong>参与</strong> | 浙江省教育技术中心课题：主题科学馆——数智时代下小学实践教育（2023-2024）</li>
-  <li><strong>参与</strong> | 教育部国家级大创项目：“沉浸式红色游”数字化红色旅游应用深度开发（2022-2023）</li>
-  <li><strong>主持</strong> | 浙江省大创项目：基于角色扮演的树大校园导览游戏研发（2021-2022）</li>
-</ol>
-
-<div class="text-card">
-  <strong>其他参与课题 / 项目</strong>
-  <ul class="compact-list">
-    <li>洞头PBL游戏化实践教育课程开发<span class="grant-meta">｜浙江工业大学、温州市海霞文化发展中心（2026）</span></li>
-    <li>人工智能赋能实践教育高质量发展暨新型实践教育场所创新设计与提升项目<span class="grant-meta">（2025-2026）</span></li>
-    <li>余杭区中小学教师人工智能素养提升项目技术服务<span class="grant-meta">（2025-2026）</span></li>
-    <li>中小学生校外研学实践活动项目申报优化指导与实践课程开发<span class="grant-meta">（2025-2026）</span></li>
-    <li>吉利汽车工业科创实践教育基地<span class="grant-meta">｜临海市豪情汽车工业学校（2024-2025）</span></li>
-    <li>动作技能智能学习空间项目<span class="grant-meta">｜杭州市人民职业学校（2024-2025）</span></li>
-    <li>数智园林耕读学习空间<span class="grant-meta">｜杭州市旅游职业学校（2023-2024）</span></li>
-    <li>“学科课程中的德育”课堂教学案例资源<span class="grant-meta">｜中央电教馆、杭州市上城区教育学院（2022-2024）</span></li>
-    <li>成长博物馆：虚实融合的四美育人空间研究<span class="grant-meta">（2022-2024）</span></li>
-  </ul>
+<div class="grant-header">
+  <h2 id="grants">科研项目</h2>
+  <div class="grant-filter-bar" role="group" aria-label="按类型筛选科研项目">
+    <button type="button" class="grant-filter-btn is-active" data-filter="all" aria-pressed="true">全部 <span class="pub-filter-count">15</span></button>
+    <button type="button" class="grant-filter-btn" data-filter="lead" aria-pressed="false">主持 <span class="pub-filter-count">3</span></button>
+    <button type="button" class="grant-filter-btn" data-filter="major" aria-pressed="false">省部级及以上 <span class="pub-filter-count">4</span></button>
+    <button type="button" class="grant-filter-btn" data-filter="practice" aria-pressed="false">产学研实践 <span class="pub-filter-count">9</span></button>
+  </div>
 </div>
+
+<ul class="grant-list" id="core-grants">
+  <li class="grant-item grant-item--major" data-role="part" data-tier="major">
+    <div class="grant-item__main">
+      <span class="grant-role grant-role--part">参与</span>
+      <span class="grant-level grant-level--major">省重大计划</span>
+      <span class="grant-item__title">沉浸式科普场景受众认知机理与自适应交互关键技术研究</span>
+      <span class="grant-item__source">2027年度“尖兵领雁+X”科技计划</span>
+    </div>
+    <span class="grant-year">2027–2028</span>
+  </li>
+  <li class="grant-item grant-item--lead" data-role="lead" data-tier="key">
+    <div class="grant-item__main">
+      <span class="grant-role grant-role--lead">主持</span>
+      <span class="grant-level grant-level--key">校级重点</span>
+      <span class="grant-item__title">LLM 虚拟代理替代现实游戏在 STEAM 教育中的应用研究</span>
+      <span class="grant-item__source">浙江工业大学“运河杯”重点项目</span>
+    </div>
+    <span class="grant-year">2024–2025</span>
+  </li>
+  <li class="grant-item grant-item--lead" data-role="lead" data-tier="key">
+    <div class="grant-item__main">
+      <span class="grant-role grant-role--lead">主持</span>
+      <span class="grant-level grant-level--key">校级重点</span>
+      <span class="grant-item__title">大语言模型驱动的自适应科学教育情境游戏设计与实践</span>
+      <span class="grant-item__source">浙江工业大学“运河杯”重点项目</span>
+    </div>
+    <span class="grant-year">2024–2025</span>
+  </li>
+  <li class="grant-item" data-role="part" data-tier="major">
+    <div class="grant-item__main">
+      <span class="grant-role grant-role--part">参与</span>
+      <span class="grant-level grant-level--provincial">省级课题</span>
+      <span class="grant-item__title">主题科学馆——数智时代下小学实践教育</span>
+      <span class="grant-item__source">浙江省教育技术中心课题</span>
+    </div>
+    <span class="grant-year">2023–2024</span>
+  </li>
+  <li class="grant-item" data-role="part" data-tier="major">
+    <div class="grant-item__main">
+      <span class="grant-role grant-role--part">参与</span>
+      <span class="grant-level grant-level--national">国家级</span>
+      <span class="grant-item__title">“沉浸式红色游”数字化红色旅游应用深度开发</span>
+      <span class="grant-item__source">教育部国家级大创项目</span>
+    </div>
+    <span class="grant-year">2022–2023</span>
+  </li>
+  <li class="grant-item grant-item--lead" data-role="lead" data-tier="major">
+    <div class="grant-item__main">
+      <span class="grant-role grant-role--lead">主持</span>
+      <span class="grant-level grant-level--provincial">省级</span>
+      <span class="grant-item__title">基于角色扮演的树大校园导览游戏研发</span>
+      <span class="grant-item__source">浙江省大创项目</span>
+    </div>
+    <span class="grant-year">2021–2022</span>
+  </li>
+</ul>
+
+<details class="grant-practice-panel" id="practice-grants">
+  <summary class="grant-practice-summary">
+    <span class="grant-practice-summary__title"><strong>其他参与课题与产学研实践</strong> <span class="grant-practice-count">9 项 · 2022–2026</span> <span class="grant-practice-summary__note">AI 实践教育基地、教师素养服务与智能学习空间等政校企项目</span></span>
+    <span class="grant-practice-toggle" aria-hidden="true"><span class="grant-practice-toggle__open">展开</span><span class="grant-practice-toggle__close">收起</span> <span class="grant-practice-toggle__chevron">▾</span></span>
+  </summary>
+  <ul class="grant-practice-list">
+    <li class="grant-practice-item"><span class="grant-practice-item__text"><span class="grant-practice-item__title">洞头PBL游戏化实践教育课程开发</span><span class="grant-practice-item__org">｜浙江工业大学、温州市海霞文化发展中心</span></span><span class="grant-practice-item__year">2026</span></li>
+    <li class="grant-practice-item"><span class="grant-practice-item__text"><span class="grant-practice-item__title">人工智能赋能实践教育高质量发展暨新型实践教育场所创新设计与提升项目</span></span><span class="grant-practice-item__year">2025–2026</span></li>
+    <li class="grant-practice-item"><span class="grant-practice-item__text"><span class="grant-practice-item__title">余杭区中小学教师人工智能素养提升项目技术服务</span></span><span class="grant-practice-item__year">2025–2026</span></li>
+    <li class="grant-practice-item"><span class="grant-practice-item__text"><span class="grant-practice-item__title">中小学生校外研学实践活动项目申报优化指导与实践课程开发</span></span><span class="grant-practice-item__year">2025–2026</span></li>
+    <li class="grant-practice-item"><span class="grant-practice-item__text"><span class="grant-practice-item__title">吉利汽车工业科创实践教育基地</span><span class="grant-practice-item__org">｜临海市豪情汽车工业学校</span></span><span class="grant-practice-item__year">2024–2025</span></li>
+    <li class="grant-practice-item"><span class="grant-practice-item__text"><span class="grant-practice-item__title">动作技能智能学习空间项目</span><span class="grant-practice-item__org">｜杭州市人民职业学校</span></span><span class="grant-practice-item__year">2024–2025</span></li>
+    <li class="grant-practice-item"><span class="grant-practice-item__text"><span class="grant-practice-item__title">数智园林耕读学习空间</span><span class="grant-practice-item__org">｜杭州市旅游职业学校</span></span><span class="grant-practice-item__year">2023–2024</span></li>
+    <li class="grant-practice-item"><span class="grant-practice-item__text"><span class="grant-practice-item__title">“学科课程中的德育”课堂教学案例资源</span><span class="grant-practice-item__org">｜中央电教馆、杭州市上城区教育学院</span></span><span class="grant-practice-item__year">2022–2024</span></li>
+    <li class="grant-practice-item"><span class="grant-practice-item__text"><span class="grant-practice-item__title">成长博物馆：虚实融合的四美育人空间研究</span></span><span class="grant-practice-item__year">2022–2024</span></li>
+  </ul>
+</details>
 
 </section>
 <section class="home-section home-section--tint" aria-labelledby="awards">
