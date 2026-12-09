@@ -138,6 +138,11 @@
   - `project-prism-home-20261208.webp`、`project-hub-home-20261208.webp`、`project-review-login-20261208.webp`、`project-review-home-20261208.webp`：2026-12-08 分别截取自新版 `https://radar.science-hub.cn/`、`https://science-hub.cn/`、`https://review.science-hub.cn/` 及研审台前端工作台视图（使用脱敏示例数据，不含真实账号凭据）。
   - `project-wip-{wordegg,songyixia,esporter,ag,wall,pharmacy}-20261208.webp`：取自各在研项目的代表性展示画面或封面图，仅做尺寸归一化与 WebP 压缩。验收截图与 PDF 渲染存放在 `output/update-20261208/`，由 Git 与 Jekyll 排除。
 
+- **2026-12-08 第二轮与 2026-12-09 交互重构**：
+  - **移除「最新动态 / News」**：中英文主页及导航栏移除动态板块，缩短首屏到核心履历的浏览路径。
+  - **科研项目紧凑富文本 + 标签重构**：以与论文区一致的细线富文本列表展示 6 项核心纵向课题（左侧 3px 竖线 + 内联 `主持`/`参与` 与 `省重大计划`/`国家级`/`省级`/`校级重点` 徽章 + 右对齐年份），配合筛选条（全部 15 / 主持 3 / 省部级及以上 4 / 产学研实践 9）与单行折叠 9 项产学研实践清单。
+  - **五栏学术手账切换台（`cv-switcher.html` + `cv-pager.html`）**：首屏与简介下方设高辨识度 5 栏切换台（`履历与教学` / `学术论文` / `项目与作品` / `科研项目` / `服务与交流`），桌面 5 列、手机 2+3 一屏全见；激活态采用森林绿渐变卡与麦穗金底边（夜间为萤火青边光与提灯金图标），配套「全景展开」一键切换、底部「上一栏目 / 下一栏目」章节翻页条、顶栏与 URL 哈希跨栏联动及打印自动全展开；首栏内 `荣誉奖项` 在分栏态自动切回浅底，保持清晰的昼夜分区交替节奏。
+
 ## 验证入口
 
 当前进展与验收边界见 `STATUS.md`。原始内容对照保存在 `output/design-b/content-baseline.json`；昼夜版截图位于 `output/design-g/`，动效版检查在 `output/motion-20261106/`，新项目材料在 `output/project-sanguo-20261107/`；性能与服务更新在 `output/motion-fix-20261107/`，补充作品画面、正文对照与自适应检查在 `output/project-media-20261107/`。这些目录均不参与站点发布。

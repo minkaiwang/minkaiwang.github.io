@@ -119,7 +119,7 @@
 <link rel="stylesheet" href="/assets/css/main.css">
 
     <link rel="stylesheet" href="/assets/css/home.css?v=20261125c">
-    <link rel="stylesheet" href="/assets/css/egg-pasture.css?v=20261208b">
+    <link rel="stylesheet" href="/assets/css/egg-pasture.css?v=20261209a">
     <link rel="stylesheet" href="/assets/css/research-motion.css?v=20261201a">
 
 
@@ -244,14 +244,22 @@ document.addEventListener("DOMContentLoaded", function () {
   localLinks.forEach(function (link) {
     link.addEventListener("click", function (event) {
       var url = new URL(link.href, window.location.origin);
-      var section = document.getElementById(url.hash.slice(1));
+      var targetId = url.hash.slice(1);
+      var section = document.getElementById(targetId);
       if (!section) return;
 
       event.preventDefault();
       event.stopImmediatePropagation();
 
+      if (typeof window.__cvSwitchToHash === "function") {
+        window.__cvSwitchToHash(url.hash, { scroll: false });
+      }
+
+      var primaryTabIds = { experience: 1, publications: 1, projects: 1, grants: 1, services: 1 };
+      var switcherEl = document.getElementById("cv-switcher");
+      var scrollTarget = (document.documentElement.dataset.cvMode === "tabs" && switcherEl && primaryTabIds[targetId]) ? switcherEl : section;
       var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var sectionTop = section.getBoundingClientRect().top + window.scrollY - 82;
+      var sectionTop = scrollTarget.getBoundingClientRect().top + window.scrollY - 78;
       window.scrollTo({ top: Math.max(0, sectionTop), behavior: reduceMotion ? "auto" : "smooth" });
       window.history.pushState(null, "", url.hash);
       section.tabIndex = -1;
@@ -273,20 +281,27 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function updatePageNavigation() {
     navigationFrame = 0;
+    var visibleSections = sections.filter(function (s) {
+      var tabWrap = s.closest("[data-cv-tab]");
+      return !tabWrap || !tabWrap.hidden;
+    });
     if (navigationNeedsMeasure) {
-      sectionPositions = sections.map(function (section) { return section.getBoundingClientRect().top + window.scrollY; });
+      sectionPositions = visibleSections.map(function (section) { return section.getBoundingClientRect().top + window.scrollY; });
       navigationNeedsMeasure = false;
     }
     var activeId = "";
     var markerOffset = Math.max(140, Math.min(360, window.innerHeight * 0.42));
     var marker = window.scrollY + markerOffset;
 
-    sections.forEach(function (section, index) {
+    visibleSections.forEach(function (section, index) {
       if (sectionPositions[index] <= marker) activeId = section.id;
     });
 
-    if (sections.length && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
-      activeId = sections[sections.length - 1].id;
+    if (!activeId && visibleSections.length && document.documentElement.dataset.cvMode === "tabs") {
+      activeId = visibleSections[0].id;
+    }
+    if (visibleSections.length && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+      activeId = visibleSections[visibleSections.length - 1].id;
     }
 
     if (activeId !== previousActiveId) {
@@ -321,7 +336,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
-<script src="/assets/js/pub_media_rotator.js?v=20261208b" defer=""></script>
+<script src="/assets/js/pub_media_rotator.js?v=20261209a" defer=""></script>
 
 <header class="research-hero">
   <picture class="research-hero__landscape research-hero__landscape--day" aria-hidden="true">
@@ -459,25 +474,6 @@ document.addEventListener("DOMContentLoaded", function () {
   他的研究聚焦游戏化学习、自适应游戏与玩家体验，已在 <em>npj Digital Medicine</em>、<em>Journal of Computer Assisted Learning</em>、<em>Journal of Educational Computing Research</em> 等期刊发表论文十余篇；担任 <em>Journal of Games, Technology &amp; Interaction</em> 编委，并为二十余本 SCI/SSCI 期刊承担同行评审工作。同时负责运营微信公众号“数字游戏学习研究”，持续传播游戏化学习相关知识。
 </p>
 
-<nav class="intro-highlights" aria-label="核心成果速览">
-  <a class="highlight-card" href="#publications">
-    <span class="highlight-card__top"><span>12 篇学术论文</span><span class="highlight-card__arrow" aria-hidden="true">→</span></span>
-    <span class="highlight-card__sub">5 篇一作 / 共一 · 1 篇 ESI 高被引</span>
-  </a>
-  <a class="highlight-card" href="#projects">
-    <span class="highlight-card__top"><span>16 项软件与作品</span><span class="highlight-card__arrow" aria-hidden="true">→</span></span>
-    <span class="highlight-card__sub">5 项已上线（含 Steam）· 6 项在研</span>
-  </a>
-  <a class="highlight-card" href="#grants">
-    <span class="highlight-card__top"><span>6 项核心课题</span><span class="highlight-card__arrow" aria-hidden="true">→</span></span>
-    <span class="highlight-card__sub">3 项主持 · 含省级重大科技计划</span>
-  </a>
-  <a class="highlight-card" href="#services">
-    <span class="highlight-card__top"><span>29 刊审稿 · 1 编委</span><span class="highlight-card__arrow" aria-hidden="true">→</span></span>
-    <span class="highlight-card__sub">JGTI 编委 · 国际期刊同行评审</span>
-  </a>
-</nav>
-
 <div class="research-tags" aria-label="研究关键词">
   <span class="research-tags__label">研究聚焦</span>
   <span class="research-tag">游戏化学习</span>
@@ -489,7 +485,71 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 
 </section>
-<div class="home-section home-section--memes" role="group" aria-label="最新动态上方的四张趣味图片">
+
+<section class="cv-deck-wrap" id="cv-switcher" aria-label="简历栏目切换">
+  <div class="cv-deck">
+    <div class="cv-deck__bar">
+      <div class="cv-deck__lead">
+        <span class="cv-deck__eyebrow"><i class="fas fa-compass" aria-hidden="true"></i> 分栏浏览</span>
+        <span class="cv-deck__hint">点击下方卡片切换栏目，告别长距离翻页</span>
+      </div>
+      <button type="button" class="cv-mode-toggle" id="cv-mode-toggle" aria-pressed="false">
+        <i class="fas fa-layer-group" aria-hidden="true"></i>
+        <span class="cv-mode-toggle__all">全景展开</span>
+        <span class="cv-mode-toggle__tabs">返回分栏</span>
+      </button>
+    </div>
+
+    <div class="cv-tab-grid" role="tablist" aria-label="简历主要栏目">
+      <button type="button" class="cv-tab is-active" role="tab" id="cv-tab-profile" data-cv-target="profile" aria-selected="true" tabindex="0">
+        <span class="cv-tab__top">
+          <span class="cv-tab__icon" aria-hidden="true"><i class="fas fa-user-graduate"></i></span>
+          <span class="cv-tab__badge">经历·荣誉</span>
+        </span>
+        <span class="cv-tab__title">履历与教学</span>
+        <span class="cv-tab__sub">经历 · 荣誉奖项 · 教学公益</span>
+      </button>
+
+      <button type="button" class="cv-tab" role="tab" id="cv-tab-publications" data-cv-target="publications" aria-selected="false" tabindex="-1">
+        <span class="cv-tab__top">
+          <span class="cv-tab__icon" aria-hidden="true"><i class="fas fa-book-open"></i></span>
+          <span class="cv-tab__badge">12 篇</span>
+        </span>
+        <span class="cv-tab__title">学术论文</span>
+        <span class="cv-tab__sub">5 篇一作/共一 · ESI 高被引</span>
+      </button>
+
+      <button type="button" class="cv-tab" role="tab" id="cv-tab-projects" data-cv-target="projects" aria-selected="false" tabindex="-1">
+        <span class="cv-tab__top">
+          <span class="cv-tab__icon" aria-hidden="true"><i class="fas fa-gamepad"></i></span>
+          <span class="cv-tab__badge">16 项</span>
+        </span>
+        <span class="cv-tab__title">项目与作品</span>
+        <span class="cv-tab__sub">Steam · 平台 · 开源 · 在研</span>
+      </button>
+
+      <button type="button" class="cv-tab" role="tab" id="cv-tab-grants" data-cv-target="grants" aria-selected="false" tabindex="-1">
+        <span class="cv-tab__top">
+          <span class="cv-tab__icon" aria-hidden="true"><i class="fas fa-flask"></i></span>
+          <span class="cv-tab__badge">15 项</span>
+        </span>
+        <span class="cv-tab__title">科研项目</span>
+        <span class="cv-tab__sub">3 项主持 · 省重大计划</span>
+      </button>
+
+      <button type="button" class="cv-tab" role="tab" id="cv-tab-services" data-cv-target="services" aria-selected="false" tabindex="-1">
+        <span class="cv-tab__top">
+          <span class="cv-tab__icon" aria-hidden="true"><i class="fas fa-globe-asia"></i></span>
+          <span class="cv-tab__badge">29 刊·1 编委</span>
+        </span>
+        <span class="cv-tab__title">服务与交流</span>
+        <span class="cv-tab__sub">JGTI 编委 · 审稿 · 会议</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<div class="home-section home-section--memes" data-cv-tab="profile" role="group" aria-label="四张趣味图片">
   <div class="meme-gallery">
     <figure class="meme-interlude">
       <img src="/images/meme-strong-can-fight.webp" alt="强壮，能打" width="516" height="474" loading="lazy" decoding="async" />
@@ -506,7 +566,7 @@ document.addEventListener("DOMContentLoaded", function () {
   </div>
 </div>
 
-<section class="home-section home-section--tint" aria-labelledby="experience">
+<section class="home-section home-section--tint" data-cv-tab="profile" aria-labelledby="experience">
 <h2 id="experience">经历</h2>
 
 <div class="experience-container">
@@ -568,7 +628,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 
 </section>
-<section class="home-section" aria-labelledby="publications">
+<section class="home-section" data-cv-tab="publications" aria-labelledby="publications">
 <h2 id="publications">论文成果</h2>
 
 <div class="pub-section-bar">
@@ -600,7 +660,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 
 </section>
-<section class="home-section home-section--tint" aria-labelledby="projects">
+<section class="home-section home-section--tint" data-cv-tab="projects" aria-labelledby="projects">
 <div class="project-shelf-header">
   <h2 id="projects">项目与作品</h2>
   <div class="project-filter-bar" role="group" aria-label="按类型筛选项目与作品">
@@ -911,7 +971,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 
 </section>
-<section class="home-section" aria-labelledby="grants">
+<section class="home-section" data-cv-tab="grants" aria-labelledby="grants">
 <div class="grant-header">
   <h2 id="grants">科研项目</h2>
   <div class="grant-filter-bar" role="group" aria-label="按类型筛选科研项目">
@@ -998,7 +1058,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </details>
 
 </section>
-<section class="home-section home-section--tint" aria-labelledby="awards">
+<section class="home-section home-section--tint" data-cv-tab="profile" aria-labelledby="awards">
 <h2 id="awards">荣誉奖项</h2>
 
 <div class="text-card">
@@ -1022,7 +1082,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 
 </section>
-<section class="home-section" aria-labelledby="services">
+<section class="home-section" data-cv-tab="services" aria-labelledby="services">
 <h2 id="services">专业服务与交流</h2>
 
 <div class="text-card">
@@ -1091,7 +1151,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 
 </section>
-<section class="home-section home-section--tint" aria-labelledby="teaching">
+<section class="home-section home-section--tint" data-cv-tab="profile" aria-labelledby="teaching">
 <h2 id="teaching">教学经历</h2>
 
 <div class="text-card">
@@ -1136,6 +1196,24 @@ document.addEventListener("DOMContentLoaded", function () {
   </div>
 </div>
 </section>
+
+<nav class="cv-pager-wrap" id="cv-pager" aria-label="切换相邻栏目">
+  <div class="cv-pager">
+    <button type="button" class="cv-pager__btn cv-pager__btn--prev" id="cv-pager-prev">
+      <span class="cv-pager__dir" aria-hidden="true">← 上一栏目</span>
+      <strong class="cv-pager__label" id="cv-pager-prev-label"></strong>
+    </button>
+    <div class="cv-pager__mid">
+      <span class="cv-pager__status" id="cv-pager-status">1 / 5</span>
+      <button type="button" class="cv-pager__top" id="cv-pager-top"><i class="fas fa-th-large" aria-hidden="true"></i> 栏目切换</button>
+    </div>
+    <button type="button" class="cv-pager__btn cv-pager__btn--next" id="cv-pager-next">
+      <span class="cv-pager__dir" aria-hidden="true">下一栏目 →</span>
+      <strong class="cv-pager__label" id="cv-pager-next-label"></strong>
+    </button>
+  </div>
+</nav>
+
 <script src="/assets/js/research-home.js?v=20261208a" defer=""></script>
 
 <script src="/assets/js/research-controls.js?v=20261106a" defer=""></script>

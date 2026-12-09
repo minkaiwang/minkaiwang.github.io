@@ -1,0 +1,18 @@
+{% assign cv_en = false %}
+{% if page.locale == 'en-US' %}{% assign cv_en = true %}{% endif %}
+<nav class="cv-pager-wrap" id="cv-pager" aria-label="{% if cv_en %}Switch to adjacent chapter{% else %}切换相邻栏目{% endif %}">
+  <div class="cv-pager">
+    <button type="button" class="cv-pager__btn cv-pager__btn--prev" id="cv-pager-prev">
+      <span class="cv-pager__dir" aria-hidden="true">← {% if cv_en %}Previous{% else %}上一栏目{% endif %}</span>
+      <strong class="cv-pager__label" id="cv-pager-prev-label"></strong>
+    </button>
+    <div class="cv-pager__mid">
+      <span class="cv-pager__status" id="cv-pager-status">1 / 5</span>
+      <button type="button" class="cv-pager__top" id="cv-pager-top"><i class="fas fa-th-large" aria-hidden="true"></i> {% if cv_en %}Chapters{% else %}栏目切换{% endif %}</button>
+    </div>
+    <button type="button" class="cv-pager__btn cv-pager__btn--next" id="cv-pager-next">
+      <span class="cv-pager__dir" aria-hidden="true">{% if cv_en %}Next{% else %}下一栏目{% endif %} →</span>
+      <strong class="cv-pager__label" id="cv-pager-next-label"></strong>
+    </button>
+  </div>
+</nav>

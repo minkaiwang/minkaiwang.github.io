@@ -6,7 +6,7 @@ seo_title: "王珉锴 Minkai Wang · 个人简历 CV"
 description: "王珉锴的个人学术主页与简历（CV），聚焦游戏化学习、人工智能教育应用、数字游戏与电竞教育。"
 stylesheets:
   - /assets/css/home.css?v=20261125c
-  - /assets/css/egg-pasture.css?v=20261208b
+  - /assets/css/egg-pasture.css?v=20261209a
   - /assets/css/research-motion.css?v=20261201a
 redirect_from:
   - /about/
@@ -25,25 +25,6 @@ redirect_from:
   他的研究聚焦游戏化学习、自适应游戏与玩家体验，已在 <em>npj Digital Medicine</em>、<em>Journal of Computer Assisted Learning</em>、<em>Journal of Educational Computing Research</em> 等期刊发表论文十余篇；担任 <em>Journal of Games, Technology &amp; Interaction</em> 编委，并为二十余本 SCI/SSCI 期刊承担同行评审工作。同时负责运营微信公众号“数字游戏学习研究”，持续传播游戏化学习相关知识。
 </p>
 
-<nav class="intro-highlights" aria-label="核心成果速览">
-  <a class="highlight-card" href="#publications">
-    <span class="highlight-card__top"><span>12 篇学术论文</span><span class="highlight-card__arrow" aria-hidden="true">→</span></span>
-    <span class="highlight-card__sub">5 篇一作 / 共一 · 1 篇 ESI 高被引</span>
-  </a>
-  <a class="highlight-card" href="#projects">
-    <span class="highlight-card__top"><span>16 项软件与作品</span><span class="highlight-card__arrow" aria-hidden="true">→</span></span>
-    <span class="highlight-card__sub">5 项已上线（含 Steam）· 6 项在研</span>
-  </a>
-  <a class="highlight-card" href="#grants">
-    <span class="highlight-card__top"><span>6 项核心课题</span><span class="highlight-card__arrow" aria-hidden="true">→</span></span>
-    <span class="highlight-card__sub">3 项主持 · 含省级重大科技计划</span>
-  </a>
-  <a class="highlight-card" href="#services">
-    <span class="highlight-card__top"><span>29 刊审稿 · 1 编委</span><span class="highlight-card__arrow" aria-hidden="true">→</span></span>
-    <span class="highlight-card__sub">JGTI 编委 · 国际期刊同行评审</span>
-  </a>
-</nav>
-
 <div class="research-tags" aria-label="研究关键词">
   <span class="research-tags__label">研究聚焦</span>
   <span class="research-tag">游戏化学习</span>
@@ -55,8 +36,9 @@ redirect_from:
 </div>
 
 </section>
+{% include cv-switcher.html %}
 {% include research-interlude.html %}
-<section class="home-section home-section--tint" aria-labelledby="experience">
+<section class="home-section home-section--tint" data-cv-tab="profile" aria-labelledby="experience">
 <h2 id="experience">经历</h2>
 
 <div class="experience-container">
@@ -118,7 +100,7 @@ redirect_from:
 </div>
 
 </section>
-<section class="home-section" aria-labelledby="publications">
+<section class="home-section" data-cv-tab="publications" aria-labelledby="publications">
 <h2 id="publications">论文成果</h2>
 
 <div class="pub-section-bar">
@@ -150,7 +132,7 @@ redirect_from:
 </div>
 
 </section>
-<section class="home-section home-section--tint" aria-labelledby="projects">
+<section class="home-section home-section--tint" data-cv-tab="projects" aria-labelledby="projects">
 <div class="project-shelf-header">
   <h2 id="projects">项目与作品</h2>
   <div class="project-filter-bar" role="group" aria-label="按类型筛选项目与作品">
@@ -461,7 +443,7 @@ redirect_from:
 </div>
 
 </section>
-<section class="home-section" aria-labelledby="grants">
+<section class="home-section" data-cv-tab="grants" aria-labelledby="grants">
 <div class="grant-header">
   <h2 id="grants">科研项目</h2>
   <div class="grant-filter-bar" role="group" aria-label="按类型筛选科研项目">
@@ -548,7 +530,7 @@ redirect_from:
 </details>
 
 </section>
-<section class="home-section home-section--tint" aria-labelledby="awards">
+<section class="home-section home-section--tint" data-cv-tab="profile" aria-labelledby="awards">
 <h2 id="awards">荣誉奖项</h2>
 
 <div class="text-card">
@@ -572,7 +554,7 @@ redirect_from:
 </div>
 
 </section>
-<section class="home-section" aria-labelledby="services">
+<section class="home-section" data-cv-tab="services" aria-labelledby="services">
 <h2 id="services">专业服务与交流</h2>
 
 <div class="text-card">
@@ -641,7 +623,7 @@ redirect_from:
 </div>
 
 </section>
-<section class="home-section home-section--tint" aria-labelledby="teaching">
+<section class="home-section home-section--tint" data-cv-tab="profile" aria-labelledby="teaching">
 <h2 id="teaching">教学经历</h2>
 
 <div class="text-card">
@@ -686,6 +668,7 @@ redirect_from:
   </div>
 </div>
 </section>
+{% include cv-pager.html %}
 <script src="/assets/js/research-home.js?v=20261208a" defer></script>
 <script src="/assets/js/research-controls.js?v=20261106a" defer></script>
 <script src="/assets/js/research-gallery.js?v=20261202a" defer></script>

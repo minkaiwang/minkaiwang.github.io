@@ -119,7 +119,7 @@
 <link rel="stylesheet" href="/assets/css/main.css">
 
     <link rel="stylesheet" href="/assets/css/home.css?v=20261125c">
-    <link rel="stylesheet" href="/assets/css/egg-pasture.css?v=20261208b">
+    <link rel="stylesheet" href="/assets/css/egg-pasture.css?v=20261209a">
     <link rel="stylesheet" href="/assets/css/research-motion.css?v=20261201a">
 
 
@@ -244,14 +244,22 @@ document.addEventListener("DOMContentLoaded", function () {
   localLinks.forEach(function (link) {
     link.addEventListener("click", function (event) {
       var url = new URL(link.href, window.location.origin);
-      var section = document.getElementById(url.hash.slice(1));
+      var targetId = url.hash.slice(1);
+      var section = document.getElementById(targetId);
       if (!section) return;
 
       event.preventDefault();
       event.stopImmediatePropagation();
 
+      if (typeof window.__cvSwitchToHash === "function") {
+        window.__cvSwitchToHash(url.hash, { scroll: false });
+      }
+
+      var primaryTabIds = { experience: 1, publications: 1, projects: 1, grants: 1, services: 1 };
+      var switcherEl = document.getElementById("cv-switcher");
+      var scrollTarget = (document.documentElement.dataset.cvMode === "tabs" && switcherEl && primaryTabIds[targetId]) ? switcherEl : section;
       var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var sectionTop = section.getBoundingClientRect().top + window.scrollY - 82;
+      var sectionTop = scrollTarget.getBoundingClientRect().top + window.scrollY - 78;
       window.scrollTo({ top: Math.max(0, sectionTop), behavior: reduceMotion ? "auto" : "smooth" });
       window.history.pushState(null, "", url.hash);
       section.tabIndex = -1;
@@ -273,20 +281,27 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function updatePageNavigation() {
     navigationFrame = 0;
+    var visibleSections = sections.filter(function (s) {
+      var tabWrap = s.closest("[data-cv-tab]");
+      return !tabWrap || !tabWrap.hidden;
+    });
     if (navigationNeedsMeasure) {
-      sectionPositions = sections.map(function (section) { return section.getBoundingClientRect().top + window.scrollY; });
+      sectionPositions = visibleSections.map(function (section) { return section.getBoundingClientRect().top + window.scrollY; });
       navigationNeedsMeasure = false;
     }
     var activeId = "";
     var markerOffset = Math.max(140, Math.min(360, window.innerHeight * 0.42));
     var marker = window.scrollY + markerOffset;
 
-    sections.forEach(function (section, index) {
+    visibleSections.forEach(function (section, index) {
       if (sectionPositions[index] <= marker) activeId = section.id;
     });
 
-    if (sections.length && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
-      activeId = sections[sections.length - 1].id;
+    if (!activeId && visibleSections.length && document.documentElement.dataset.cvMode === "tabs") {
+      activeId = visibleSections[0].id;
+    }
+    if (visibleSections.length && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+      activeId = visibleSections[visibleSections.length - 1].id;
     }
 
     if (activeId !== previousActiveId) {
@@ -321,7 +336,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
-<script src="/assets/js/pub_media_rotator.js?v=20261208b" defer=""></script>
+<script src="/assets/js/pub_media_rotator.js?v=20261209a" defer=""></script>
 
 <header class="research-hero">
   <picture class="research-hero__landscape research-hero__landscape--day" aria-hidden="true">
@@ -459,25 +474,6 @@ document.addEventListener("DOMContentLoaded", function () {
   His research focuses on game-based learning, adaptive games, and player experience. He has published over ten papers in journals such as <em>npj Digital Medicine</em>, <em>Journal of Computer Assisted Learning</em>, and <em>Journal of Educational Computing Research</em>; serves on the editorial board of <em>Journal of Games, Technology &amp; Interaction</em>; and peer-reviews for more than twenty SCI/SSCI journals. He also leads the WeChat Official Account &ldquo;Digital Game-Based Learning Research&rdquo; (数字游戏学习研究), sharing knowledge and insights on game-based learning.
 </p>
 
-<nav class="intro-highlights" aria-label="Highlights overview">
-  <a class="highlight-card" href="#publications">
-    <span class="highlight-card__top"><span>12 Publications</span><span class="highlight-card__arrow" aria-hidden="true">→</span></span>
-    <span class="highlight-card__sub">5 First / Co-first · 1 ESI Highly Cited</span>
-  </a>
-  <a class="highlight-card" href="#projects">
-    <span class="highlight-card__top"><span>16 Projects &amp; Works</span><span class="highlight-card__arrow" aria-hidden="true">→</span></span>
-    <span class="highlight-card__sub">5 Live (incl. Steam) · 6 In Progress</span>
-  </a>
-  <a class="highlight-card" href="#grants">
-    <span class="highlight-card__top"><span>6 Core Grants</span><span class="highlight-card__arrow" aria-hidden="true">→</span></span>
-    <span class="highlight-card__sub">3 Led (PI) · Provincial Major Program</span>
-  </a>
-  <a class="highlight-card" href="#services">
-    <span class="highlight-card__top"><span>29 Journals · 1 Board</span><span class="highlight-card__arrow" aria-hidden="true">→</span></span>
-    <span class="highlight-card__sub">JGTI Board · SCI/SSCI Peer Review</span>
-  </a>
-</nav>
-
 <div class="research-tags" aria-label="Research focus keywords">
   <span class="research-tags__label">Research Focus</span>
   <span class="research-tag">Game-Based Learning</span>
@@ -489,7 +485,71 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 
 </section>
-<div class="home-section home-section--memes" role="group" aria-label="Four humorous images before the latest news">
+
+<section class="cv-deck-wrap" id="cv-switcher" aria-label="CV section switcher">
+  <div class="cv-deck">
+    <div class="cv-deck__bar">
+      <div class="cv-deck__lead">
+        <span class="cv-deck__eyebrow"><i class="fas fa-compass" aria-hidden="true"></i> CHAPTER SWITCHER</span>
+        <span class="cv-deck__hint">Click a card below to switch sections without long scrolling</span>
+      </div>
+      <button type="button" class="cv-mode-toggle" id="cv-mode-toggle" aria-pressed="false">
+        <i class="fas fa-layer-group" aria-hidden="true"></i>
+        <span class="cv-mode-toggle__all">Full View</span>
+        <span class="cv-mode-toggle__tabs">Back to Tabs</span>
+      </button>
+    </div>
+
+    <div class="cv-tab-grid" role="tablist" aria-label="CV Chapters">
+      <button type="button" class="cv-tab is-active" role="tab" id="cv-tab-profile" data-cv-target="profile" aria-selected="true" tabindex="0">
+        <span class="cv-tab__top">
+          <span class="cv-tab__icon" aria-hidden="true"><i class="fas fa-user-graduate"></i></span>
+          <span class="cv-tab__badge">Bio · Awards</span>
+        </span>
+        <span class="cv-tab__title">Background</span>
+        <span class="cv-tab__sub">Education · Honors · Teaching</span>
+      </button>
+
+      <button type="button" class="cv-tab" role="tab" id="cv-tab-publications" data-cv-target="publications" aria-selected="false" tabindex="-1">
+        <span class="cv-tab__top">
+          <span class="cv-tab__icon" aria-hidden="true"><i class="fas fa-book-open"></i></span>
+          <span class="cv-tab__badge">12 Papers</span>
+        </span>
+        <span class="cv-tab__title">Publications</span>
+        <span class="cv-tab__sub">5 First / Co-first · 1 ESI</span>
+      </button>
+
+      <button type="button" class="cv-tab" role="tab" id="cv-tab-projects" data-cv-target="projects" aria-selected="false" tabindex="-1">
+        <span class="cv-tab__top">
+          <span class="cv-tab__icon" aria-hidden="true"><i class="fas fa-gamepad"></i></span>
+          <span class="cv-tab__badge">16 Works</span>
+        </span>
+        <span class="cv-tab__title">Projects</span>
+        <span class="cv-tab__sub">5 Live · 5 Indie · 6 WIP</span>
+      </button>
+
+      <button type="button" class="cv-tab" role="tab" id="cv-tab-grants" data-cv-target="grants" aria-selected="false" tabindex="-1">
+        <span class="cv-tab__top">
+          <span class="cv-tab__icon" aria-hidden="true"><i class="fas fa-flask"></i></span>
+          <span class="cv-tab__badge">15 Grants</span>
+        </span>
+        <span class="cv-tab__title">Research Grants</span>
+        <span class="cv-tab__sub">3 PI · Provincial Major</span>
+      </button>
+
+      <button type="button" class="cv-tab" role="tab" id="cv-tab-services" data-cv-target="services" aria-selected="false" tabindex="-1">
+        <span class="cv-tab__top">
+          <span class="cv-tab__icon" aria-hidden="true"><i class="fas fa-globe-asia"></i></span>
+          <span class="cv-tab__badge">29+ Roles</span>
+        </span>
+        <span class="cv-tab__title">Service &amp; Talks</span>
+        <span class="cv-tab__sub">JGTI Board · Reviews · Events</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<div class="home-section home-section--memes" data-cv-tab="profile" role="group" aria-label="Four humorous images">
   <div class="meme-gallery">
     <figure class="meme-interlude">
       <img src="/images/meme-strong-can-fight.webp" alt="Strong and capable" width="516" height="474" loading="lazy" decoding="async" />
@@ -506,7 +566,7 @@ document.addEventListener("DOMContentLoaded", function () {
   </div>
 </div>
 
-<section class="home-section home-section--tint" aria-labelledby="experience">
+<section class="home-section home-section--tint" data-cv-tab="profile" aria-labelledby="experience">
 <h2 id="experience">Experience</h2>
 
 <div class="experience-container">
@@ -568,7 +628,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 
 </section>
-<section class="home-section" aria-labelledby="publications">
+<section class="home-section" data-cv-tab="publications" aria-labelledby="publications">
 <h2 id="publications">Publications</h2>
 
 <div class="pub-section-bar">
@@ -600,7 +660,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 
 </section>
-<section class="home-section home-section--tint" aria-labelledby="projects">
+<section class="home-section home-section--tint" data-cv-tab="projects" aria-labelledby="projects">
 <div class="project-shelf-header">
   <h2 id="projects">Projects</h2>
   <div class="project-filter-bar" role="group" aria-label="Filter projects by category">
@@ -911,7 +971,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 
 </section>
-<section class="home-section" aria-labelledby="grants">
+<section class="home-section" data-cv-tab="grants" aria-labelledby="grants">
 <div class="grant-header">
   <h2 id="grants">Research Grants</h2>
   <div class="grant-filter-bar" role="group" aria-label="Filter research grants by role or category">
@@ -998,7 +1058,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </details>
 
 </section>
-<section class="home-section home-section--tint" aria-labelledby="awards">
+<section class="home-section home-section--tint" data-cv-tab="profile" aria-labelledby="awards">
 <h2 id="awards">Awards</h2>
 
 <div class="text-card">
@@ -1012,7 +1072,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 
 </section>
-<section class="home-section" aria-labelledby="services">
+<section class="home-section" data-cv-tab="services" aria-labelledby="services">
 <h2 id="services">Professional Service &amp; Engagement</h2>
 
 <div class="text-card">
@@ -1081,7 +1141,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 
 </section>
-<section class="home-section home-section--tint" aria-labelledby="teaching">
+<section class="home-section home-section--tint" data-cv-tab="profile" aria-labelledby="teaching">
 <h2 id="teaching">Teaching</h2>
 
 <div class="text-card">
@@ -1126,6 +1186,24 @@ document.addEventListener("DOMContentLoaded", function () {
   </div>
 </div>
 </section>
+
+<nav class="cv-pager-wrap" id="cv-pager" aria-label="Switch to adjacent chapter">
+  <div class="cv-pager">
+    <button type="button" class="cv-pager__btn cv-pager__btn--prev" id="cv-pager-prev">
+      <span class="cv-pager__dir" aria-hidden="true">← Previous</span>
+      <strong class="cv-pager__label" id="cv-pager-prev-label"></strong>
+    </button>
+    <div class="cv-pager__mid">
+      <span class="cv-pager__status" id="cv-pager-status">1 / 5</span>
+      <button type="button" class="cv-pager__top" id="cv-pager-top"><i class="fas fa-th-large" aria-hidden="true"></i> Chapters</button>
+    </div>
+    <button type="button" class="cv-pager__btn cv-pager__btn--next" id="cv-pager-next">
+      <span class="cv-pager__dir" aria-hidden="true">Next →</span>
+      <strong class="cv-pager__label" id="cv-pager-next-label"></strong>
+    </button>
+  </div>
+</nav>
+
 <script src="/assets/js/research-home.js?v=20261208a" defer=""></script>
 
 <script src="/assets/js/research-controls.js?v=20261106a" defer=""></script>

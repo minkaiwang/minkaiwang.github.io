@@ -346,4 +346,162 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
+
+  const cvSwitcher = document.getElementById('cv-switcher');
+  const cvTabs = cvSwitcher ? Array.from(cvSwitcher.querySelectorAll('.cv-tab[data-cv-target]')) : [];
+  const cvSections = Array.from(document.querySelectorAll('[data-cv-tab]'));
+  const cvModeBtn = document.getElementById('cv-mode-toggle');
+  const cvPager = document.getElementById('cv-pager');
+  if (cvSwitcher && cvTabs.length && cvSections.length) {
+    const cvReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const tabOrder = cvTabs.map((t) => t.dataset.cvTarget);
+    const tabMeta = new Map(cvTabs.map((t) => [
+      t.dataset.cvTarget,
+      {
+        title: (t.querySelector('.cv-tab__title')?.textContent || '').trim(),
+        badge: (t.querySelector('.cv-tab__badge')?.textContent || '').trim(),
+      },
+    ]));
+    const pagerPrev = document.getElementById('cv-pager-prev');
+    const pagerNext = document.getElementById('cv-pager-next');
+    const pagerPrevLabel = document.getElementById('cv-pager-prev-label');
+    const pagerNextLabel = document.getElementById('cv-pager-next-label');
+    const pagerStatus = document.getElementById('cv-pager-status');
+    const pagerTop = document.getElementById('cv-pager-top');
+
+    let currentMode = 'tabs';
+    let currentTab = tabOrder[0];
+
+    const scrollToSwitcher = () => {
+      const reduce = cvReduceMotion.matches;
+      const top = cvSwitcher.getBoundingClientRect().top + window.scrollY - 76;
+      window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
+    };
+
+    const updatePager = () => {
+      if (!cvPager) return;
+      if (currentMode !== 'tabs') {
+        cvPager.hidden = true;
+        return;
+      }
+      cvPager.hidden = false;
+      const idx = tabOrder.indexOf(currentTab);
+      const prevKey = tabOrder[(idx - 1 + tabOrder.length) % tabOrder.length];
+      const nextKey = tabOrder[(idx + 1) % tabOrder.length];
+      const prevInfo = tabMeta.get(prevKey);
+      const nextInfo = tabMeta.get(nextKey);
+      if (pagerPrev && prevInfo) {
+        pagerPrev.dataset.cvGo = prevKey;
+        if (pagerPrevLabel) pagerPrevLabel.textContent = prevInfo.title + (prevInfo.badge ? ' · ' + prevInfo.badge : '');
+      }
+      if (pagerNext && nextInfo) {
+        pagerNext.dataset.cvGo = nextKey;
+        if (pagerNextLabel) pagerNextLabel.textContent = nextInfo.title + (nextInfo.badge ? ' · ' + nextInfo.badge : '');
+      }
+      if (pagerStatus) {
+        const curInfo = tabMeta.get(currentTab);
+        pagerStatus.textContent = (idx + 1) + ' / ' + tabOrder.length + (curInfo ? ' · ' + curInfo.title : '');
+      }
+    };
+
+    const applyState = (animate = false) => {
+      document.documentElement.dataset.cvMode = currentMode;
+      if (cvModeBtn) {
+        cvModeBtn.setAttribute('aria-pressed', String(currentMode === 'all'));
+        cvModeBtn.classList.toggle('is-all', currentMode === 'all');
+      }
+      cvTabs.forEach((btn) => {
+        const active = currentMode === 'tabs' && btn.dataset.cvTarget === currentTab;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+        btn.setAttribute('tabindex', active || (currentMode === 'all' && btn.dataset.cvTarget === tabOrder[0]) ? '0' : '-1');
+      });
+      cvSections.forEach((sec) => {
+        const show = currentMode === 'all' || sec.dataset.cvTab === currentTab;
+        sec.hidden = !show;
+        sec.classList.remove('is-tab-entering');
+        if (show && animate && currentMode === 'tabs' && !cvReduceMotion.matches && document.documentElement.dataset.motion !== 'paused') {
+          void sec.offsetWidth;
+          sec.classList.add('is-tab-entering');
+        }
+      });
+      updatePager();
+      window.dispatchEvent(new Event('resize'));
+    };
+
+    const activateTab = (tabKey, opts = {}) => {
+      if (!tabOrder.includes(tabKey)) return;
+      const changed = currentMode !== 'tabs' || currentTab !== tabKey;
+      currentMode = 'tabs';
+      currentTab = tabKey;
+      applyState(changed && opts.animate !== false);
+      if (opts.scroll) scrollToSwitcher();
+    };
+
+    cvTabs.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        activateTab(btn.dataset.cvTarget, { animate: true, scroll: false });
+      });
+      btn.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight' && event.key !== 'Home' && event.key !== 'End') return;
+        event.preventDefault();
+        let nextIdx = idx;
+        if (event.key === 'ArrowRight') nextIdx = (idx + 1) % cvTabs.length;
+        else if (event.key === 'ArrowLeft') nextIdx = (idx - 1 + cvTabs.length) % cvTabs.length;
+        else if (event.key === 'Home') nextIdx = 0;
+        else if (event.key === 'End') nextIdx = cvTabs.length - 1;
+        cvTabs[nextIdx].focus();
+        activateTab(cvTabs[nextIdx].dataset.cvTarget, { animate: true, scroll: false });
+      });
+    });
+
+    if (cvModeBtn) {
+      cvModeBtn.addEventListener('click', () => {
+        currentMode = currentMode === 'all' ? 'tabs' : 'all';
+        applyState(false);
+      });
+    }
+
+    if (pagerPrev) {
+      pagerPrev.addEventListener('click', () => {
+        if (pagerPrev.dataset.cvGo) activateTab(pagerPrev.dataset.cvGo, { animate: true, scroll: true });
+      });
+    }
+    if (pagerNext) {
+      pagerNext.addEventListener('click', () => {
+        if (pagerNext.dataset.cvGo) activateTab(pagerNext.dataset.cvGo, { animate: true, scroll: true });
+      });
+    }
+    if (pagerTop) {
+      pagerTop.addEventListener('click', scrollToSwitcher);
+    }
+
+    const resolveTabForHash = (hash) => {
+      const id = (hash || '').replace(/^#/, '');
+      if (!id) return null;
+      if (tabOrder.includes(id)) return id;
+      const el = document.getElementById(id);
+      if (!el) return null;
+      const host = el.closest('[data-cv-tab]');
+      return host ? host.dataset.cvTab : null;
+    };
+
+    window.__cvSwitchToHash = (hash, opts = {}) => {
+      const targetTab = resolveTabForHash(hash);
+      if (targetTab && currentMode === 'tabs') {
+        activateTab(targetTab, { animate: true, scroll: Boolean(opts.scroll) });
+      }
+    };
+
+    window.addEventListener('hashchange', () => {
+      const targetTab = resolveTabForHash(window.location.hash);
+      if (targetTab && currentMode === 'tabs') {
+        activateTab(targetTab, { animate: false, scroll: false });
+      }
+    });
+
+    const initialTab = resolveTabForHash(window.location.hash);
+    if (initialTab) currentTab = initialTab;
+    applyState(false);
+  }
 });

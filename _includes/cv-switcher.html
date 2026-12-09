@@ -1,0 +1,64 @@
+{% assign cv_en = false %}
+{% if page.locale == 'en-US' %}{% assign cv_en = true %}{% endif %}
+<section class="cv-deck-wrap" id="cv-switcher" aria-label="{% if cv_en %}CV section switcher{% else %}简历栏目切换{% endif %}">
+  <div class="cv-deck">
+    <div class="cv-deck__bar">
+      <div class="cv-deck__lead">
+        <span class="cv-deck__eyebrow"><i class="fas fa-compass" aria-hidden="true"></i> {% if cv_en %}CHAPTER SWITCHER{% else %}分栏浏览{% endif %}</span>
+        <span class="cv-deck__hint">{% if cv_en %}Click a card below to switch sections without long scrolling{% else %}点击下方卡片切换栏目，告别长距离翻页{% endif %}</span>
+      </div>
+      <button type="button" class="cv-mode-toggle" id="cv-mode-toggle" aria-pressed="false">
+        <i class="fas fa-layer-group" aria-hidden="true"></i>
+        <span class="cv-mode-toggle__all">{% if cv_en %}Full View{% else %}全景展开{% endif %}</span>
+        <span class="cv-mode-toggle__tabs">{% if cv_en %}Back to Tabs{% else %}返回分栏{% endif %}</span>
+      </button>
+    </div>
+
+    <div class="cv-tab-grid" role="tablist" aria-label="{% if cv_en %}CV Chapters{% else %}简历主要栏目{% endif %}">
+      <button type="button" class="cv-tab is-active" role="tab" id="cv-tab-profile" data-cv-target="profile" aria-selected="true" tabindex="0">
+        <span class="cv-tab__top">
+          <span class="cv-tab__icon" aria-hidden="true"><i class="fas fa-user-graduate"></i></span>
+          <span class="cv-tab__badge">{% if cv_en %}Bio · Awards{% else %}经历·荣誉{% endif %}</span>
+        </span>
+        <span class="cv-tab__title">{% if cv_en %}Background{% else %}履历与教学{% endif %}</span>
+        <span class="cv-tab__sub">{% if cv_en %}Education · Honors · Teaching{% else %}经历 · 荣誉奖项 · 教学公益{% endif %}</span>
+      </button>
+
+      <button type="button" class="cv-tab" role="tab" id="cv-tab-publications" data-cv-target="publications" aria-selected="false" tabindex="-1">
+        <span class="cv-tab__top">
+          <span class="cv-tab__icon" aria-hidden="true"><i class="fas fa-book-open"></i></span>
+          <span class="cv-tab__badge">{% if cv_en %}12 Papers{% else %}12 篇{% endif %}</span>
+        </span>
+        <span class="cv-tab__title">{% if cv_en %}Publications{% else %}学术论文{% endif %}</span>
+        <span class="cv-tab__sub">{% if cv_en %}5 First / Co-first · 1 ESI{% else %}5 篇一作/共一 · ESI 高被引{% endif %}</span>
+      </button>
+
+      <button type="button" class="cv-tab" role="tab" id="cv-tab-projects" data-cv-target="projects" aria-selected="false" tabindex="-1">
+        <span class="cv-tab__top">
+          <span class="cv-tab__icon" aria-hidden="true"><i class="fas fa-gamepad"></i></span>
+          <span class="cv-tab__badge">{% if cv_en %}16 Works{% else %}16 项{% endif %}</span>
+        </span>
+        <span class="cv-tab__title">{% if cv_en %}Projects{% else %}项目与作品{% endif %}</span>
+        <span class="cv-tab__sub">{% if cv_en %}5 Live · 5 Indie · 6 WIP{% else %}Steam · 平台 · 开源 · 在研{% endif %}</span>
+      </button>
+
+      <button type="button" class="cv-tab" role="tab" id="cv-tab-grants" data-cv-target="grants" aria-selected="false" tabindex="-1">
+        <span class="cv-tab__top">
+          <span class="cv-tab__icon" aria-hidden="true"><i class="fas fa-flask"></i></span>
+          <span class="cv-tab__badge">{% if cv_en %}15 Grants{% else %}15 项{% endif %}</span>
+        </span>
+        <span class="cv-tab__title">{% if cv_en %}Research Grants{% else %}科研项目{% endif %}</span>
+        <span class="cv-tab__sub">{% if cv_en %}3 PI · Provincial Major{% else %}3 项主持 · 省重大计划{% endif %}</span>
+      </button>
+
+      <button type="button" class="cv-tab" role="tab" id="cv-tab-services" data-cv-target="services" aria-selected="false" tabindex="-1">
+        <span class="cv-tab__top">
+          <span class="cv-tab__icon" aria-hidden="true"><i class="fas fa-globe-asia"></i></span>
+          <span class="cv-tab__badge">{% if cv_en %}29+ Roles{% else %}29 刊·1 编委{% endif %}</span>
+        </span>
+        <span class="cv-tab__title">{% if cv_en %}Service &amp; Talks{% else %}服务与交流{% endif %}</span>
+        <span class="cv-tab__sub">{% if cv_en %}JGTI Board · Reviews · Events{% else %}JGTI 编委 · 审稿 · 会议{% endif %}</span>
+      </button>
+    </div>
+  </div>
+</section>

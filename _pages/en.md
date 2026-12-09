@@ -8,7 +8,7 @@ seo_title: "Minkai Wang · Academic Homepage & CV"
 description: "Minkai Wang's academic homepage and CV, featuring research on game-based learning, AI in education, digital games, and esports education."
 stylesheets:
   - /assets/css/home.css?v=20261125c
-  - /assets/css/egg-pasture.css?v=20261208b
+  - /assets/css/egg-pasture.css?v=20261209a
   - /assets/css/research-motion.css?v=20261201a
 ---
 
@@ -24,25 +24,6 @@ stylesheets:
   His research focuses on game-based learning, adaptive games, and player experience. He has published over ten papers in journals such as <em>npj Digital Medicine</em>, <em>Journal of Computer Assisted Learning</em>, and <em>Journal of Educational Computing Research</em>; serves on the editorial board of <em>Journal of Games, Technology &amp; Interaction</em>; and peer-reviews for more than twenty SCI/SSCI journals. He also leads the WeChat Official Account &ldquo;Digital Game-Based Learning Research&rdquo; (数字游戏学习研究), sharing knowledge and insights on game-based learning.
 </p>
 
-<nav class="intro-highlights" aria-label="Highlights overview">
-  <a class="highlight-card" href="#publications">
-    <span class="highlight-card__top"><span>12 Publications</span><span class="highlight-card__arrow" aria-hidden="true">→</span></span>
-    <span class="highlight-card__sub">5 First / Co-first · 1 ESI Highly Cited</span>
-  </a>
-  <a class="highlight-card" href="#projects">
-    <span class="highlight-card__top"><span>16 Projects &amp; Works</span><span class="highlight-card__arrow" aria-hidden="true">→</span></span>
-    <span class="highlight-card__sub">5 Live (incl. Steam) · 6 In Progress</span>
-  </a>
-  <a class="highlight-card" href="#grants">
-    <span class="highlight-card__top"><span>6 Core Grants</span><span class="highlight-card__arrow" aria-hidden="true">→</span></span>
-    <span class="highlight-card__sub">3 Led (PI) · Provincial Major Program</span>
-  </a>
-  <a class="highlight-card" href="#services">
-    <span class="highlight-card__top"><span>29 Journals · 1 Board</span><span class="highlight-card__arrow" aria-hidden="true">→</span></span>
-    <span class="highlight-card__sub">JGTI Board · SCI/SSCI Peer Review</span>
-  </a>
-</nav>
-
 <div class="research-tags" aria-label="Research focus keywords">
   <span class="research-tags__label">Research Focus</span>
   <span class="research-tag">Game-Based Learning</span>
@@ -54,8 +35,9 @@ stylesheets:
 </div>
 
 </section>
+{% include cv-switcher.html %}
 {% include research-interlude.html %}
-<section class="home-section home-section--tint" aria-labelledby="experience">
+<section class="home-section home-section--tint" data-cv-tab="profile" aria-labelledby="experience">
 <h2 id="experience">Experience</h2>
 
 <div class="experience-container">
@@ -117,7 +99,7 @@ stylesheets:
 </div>
 
 </section>
-<section class="home-section" aria-labelledby="publications">
+<section class="home-section" data-cv-tab="publications" aria-labelledby="publications">
 <h2 id="publications">Publications</h2>
 
 <div class="pub-section-bar">
@@ -149,7 +131,7 @@ stylesheets:
 </div>
 
 </section>
-<section class="home-section home-section--tint" aria-labelledby="projects">
+<section class="home-section home-section--tint" data-cv-tab="projects" aria-labelledby="projects">
 <div class="project-shelf-header">
   <h2 id="projects">Projects</h2>
   <div class="project-filter-bar" role="group" aria-label="Filter projects by category">
@@ -460,7 +442,7 @@ stylesheets:
 </div>
 
 </section>
-<section class="home-section" aria-labelledby="grants">
+<section class="home-section" data-cv-tab="grants" aria-labelledby="grants">
 <div class="grant-header">
   <h2 id="grants">Research Grants</h2>
   <div class="grant-filter-bar" role="group" aria-label="Filter research grants by role or category">
@@ -547,7 +529,7 @@ stylesheets:
 </details>
 
 </section>
-<section class="home-section home-section--tint" aria-labelledby="awards">
+<section class="home-section home-section--tint" data-cv-tab="profile" aria-labelledby="awards">
 <h2 id="awards">Awards</h2>
 
 <div class="text-card">
@@ -561,7 +543,7 @@ stylesheets:
 </div>
 
 </section>
-<section class="home-section" aria-labelledby="services">
+<section class="home-section" data-cv-tab="services" aria-labelledby="services">
 <h2 id="services">Professional Service &amp; Engagement</h2>
 
 <div class="text-card">
@@ -630,7 +612,7 @@ stylesheets:
 </div>
 
 </section>
-<section class="home-section home-section--tint" aria-labelledby="teaching">
+<section class="home-section home-section--tint" data-cv-tab="profile" aria-labelledby="teaching">
 <h2 id="teaching">Teaching</h2>
 
 <div class="text-card">
@@ -675,6 +657,7 @@ stylesheets:
   </div>
 </div>
 </section>
+{% include cv-pager.html %}
 <script src="/assets/js/research-home.js?v=20261208a" defer></script>
 <script src="/assets/js/research-controls.js?v=20261106a" defer></script>
 <script src="/assets/js/research-gallery.js?v=20261202a" defer></script>
