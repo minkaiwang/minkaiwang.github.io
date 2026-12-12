@@ -6,7 +6,7 @@ seo_title: "王珉锴 Minkai Wang · 个人简历 CV"
 description: "王珉锴的个人学术主页与简历（CV），聚焦游戏化学习、人工智能教育应用、数字游戏与电竞教育。"
 stylesheets:
   - /assets/css/home.css?v=20261125c
-  - /assets/css/egg-pasture.css?v=20261209a
+  - /assets/css/egg-pasture.css?v=20261212a
   - /assets/css/research-motion.css?v=20261201a
 redirect_from:
   - /about/
@@ -22,7 +22,7 @@ redirect_from:
 </p>
 
 <p>
-  他的研究聚焦游戏化学习、自适应游戏与玩家体验，已在 <em>npj Digital Medicine</em>、<em>Journal of Computer Assisted Learning</em>、<em>Journal of Educational Computing Research</em> 等期刊发表论文十余篇；担任 <em>Journal of Games, Technology &amp; Interaction</em> 编委，并为二十余本 SCI/SSCI 期刊承担同行评审工作。同时负责运营微信公众号“数字游戏学习研究”，持续传播游戏化学习相关知识。
+  他的研究聚焦游戏化学习、自适应游戏与玩家体验，已在 <em>npj Digital Medicine</em>、<em>Journal of Computer Assisted Learning</em>、<em>Journal of Educational Computing Research</em> 等期刊发表论文十余篇；担任 <em>Journal of Games, Technology &amp; Interaction</em> 编委，并为三十余本国际学术期刊（含 20 本 SCI/SSCI 核心期刊）承担同行评审工作。同时负责运营微信公众号“数字游戏学习研究”，持续传播游戏化学习相关知识。
 </p>
 
 <div class="research-tags" aria-label="研究关键词">
@@ -162,10 +162,10 @@ redirect_from:
         <div>
           <div class="project-title-row">
             <strong>《等一个蛋》</strong>
-            <span class="project-status project-status--sale">Steam 已开售 · v2.4</span>
+            <span class="project-status project-status--sale">Steam 已开售 · v2.6</span>
           </div>
-          <p class="project-tagline">Steam 平台像素风桌面学术牧场（2026.05.27 正式开售，现已持续迭代至 v2.4）。</p>
-          8 家出版社像素小鸡实时同步敲键与鼠标，支持底栏牧场与紧凑伴打台一键切换、小鸡交接班小剧场、4 台盲盒扭蛋机与 40 件像素藏品展台、四季昼夜天色（含雪夜暖炉）、科研工作台、40 格学术图鉴与番茄钟便签，纯本地零记录。
+          <p class="project-tagline">Steam 平台像素风桌面学术牧场（2026.05.27 正式开售，现已持续迭代至 v2.6）。</p>
+          8 家出版社像素小鸡实时同步敲键与鼠标，支持底栏牧场与紧凑伴打台一键切换、毕业校友回访串门、四季昼夜天色与互动彩蛋（冬雪围巾/樱花/星空萤火）、16-bit 绘本像素背景、4 台盲盒扭蛋机与 40 件藏品展台、科研工作台与番茄钟便签，纯本地零记录。
           <div class="project-actions"><b><i>Game Project</i></b> <a href="https://store.steampowered.com/app/4145110/__Waiting_for_an_Egg/" target="_blank" rel="noopener">[Steam 商店]</a></div>
         </div>
       </div>
@@ -183,7 +183,7 @@ redirect_from:
             <span class="project-status project-status--live">已上线</span>
           </div>
           <p class="project-tagline">《等一个蛋》同源的课题组专属学术研审与阅稿协作社区（服务浙江大学翟雪松课题组等师生协作）。</p>
-          支持一项目多轮次送审、清爽羊皮纸桌面及 2D/3D 阳光牧场快速划词批注、科研诚信签署与常用期刊投稿信件 Word 模板库。<br>
+          支持一项目多轮次送审、清爽羊皮纸桌面及 2D/3D 阳光牧场快速划词批注、科研诚信签署与 10 套免费常用期刊投稿信件 Word 模板库。<br>
           <b><i>Web Platform</i></b> <a href="https://review.science-hub.cn/" target="_blank" rel="noopener">[Website]</a>
         </div>
       </div>
@@ -192,7 +192,7 @@ redirect_from:
     <div class="project-card">
       <div class="publication-row">
         <div class="pub-media-rotator" data-interval="4500">
-          <img src="/images/project-prism-home-20261208.webp" alt="未来教育棱镜新版首页：3.1 万学者档案、670 所全球高校与 LIVE 未来教育热点雷达" width="1440" height="900" loading="lazy" decoding="async">
+          <img src="/images/project-prism-home-20261212.webp" alt="未来教育棱镜新版首页：36,658 学者档案、672 所全球高校、88 本核心期刊全景与 LIVE 热点雷达" width="1440" height="900" loading="lazy" decoding="async">
           <img src="/images/project-prism-kg-20261201.webp" alt="未来教育棱镜《远程教育杂志》知识图谱 8 大主题谱系与文献面板" width="1440" height="900" loading="lazy" decoding="async">
           <img src="/images/project-prism-twin-20261201.webp" alt="未来教育棱镜数字孪生大屏知识星图视图" width="1440" height="900" loading="lazy" decoding="async">
         </div>
@@ -202,7 +202,7 @@ redirect_from:
             <span class="project-status project-status--live">已上线</span>
           </div>
           <p class="project-tagline">参与设计 / 开发的未来教育学术情报与知识图谱平台。</p>
-          整合 3.1 万+ 学者档案、670 所全球高校、4,200+ 篇 C 刊文献与 LIVE 热点雷达，提供中外双轨文献趋势、国家级教育立项风向、院校战力对比、组会周报及《远程教育杂志》专题知识图谱。<br>
+          整合 3.66 万+ 学者档案、672 所全球高校、9,019 位认证师资、88 本核心期刊全景、4,209 篇 C 刊文献与 1,466 项联通课题，提供 LIVE 热点雷达、35 秒互动带练、中外双轨文献趋势、基金风向、院校战力矩阵与组会 Markdown 周报导出。<br>
           <b><i>Web Platform</i></b> <a href="https://radar.science-hub.cn/" target="_blank" rel="noopener">[Website]</a>
         </div>
       </div>
@@ -230,7 +230,7 @@ redirect_from:
     <div class="project-card">
       <div class="publication-row">
         <div class="pub-media-rotator" data-interval="4500">
-          <img src="/images/project-assessment-home-20261125.webp" alt="数字竞技人机协同能力测评系统新版首页与能力小测试、CBTI 入口" width="1440" height="900" loading="lazy" decoding="async">
+          <img src="/images/project-assessment-home-20261212.webp" alt="数字竞技人机协同能力测评系统新版首页：已服务于全球 16 个国家、能力小测试与 CBTI 趣味人格入口" width="1440" height="900" loading="lazy" decoding="async">
           <img src="/images/project-assessment-experience-20261125.webp" alt="数字竞技体验中心 12 项基础反应、记忆认知与控制追踪任务及任务预演" width="1440" height="900" loading="lazy" decoding="async">
           <img src="/images/project-assessment-cbti-20261125.webp" alt="CBTI 赛博竞技人格图鉴新版趣味体验入口" width="1440" height="900" loading="lazy" decoding="async">
           <img src="/images/project-assessment-cognitive-20261125.webp" alt="数字竞技人机协同能力专业测评服务与生理—心理—认知三维方案概览" width="1440" height="900" loading="lazy" decoding="async">
@@ -240,8 +240,8 @@ redirect_from:
             <strong>数字竞技潜能测评系统</strong>
             <span class="project-status project-status--live">已上线</span>
           </div>
-          <p class="project-tagline">参与设计 / 开发的电竞与人机协同能力测评网页系统。</p>
-          面向电竞及人机协同能力画像与成长追踪，提供 12 项反应/记忆/操作能力体验、CBTI 趣味人格、三维专业测评、排名与数据化反馈等功能。<br>
+          <p class="project-tagline">参与设计 / 开发的电竞与人机协同能力测评网页系统（已服务全球 16 个国家）。</p>
+          面向电竞及人机协同能力画像与成长追踪，提供 12 项反应/记忆/操作能力体验、CBTI 趣味人格（12 题 + 3 个小游戏解锁赛博角色）、三维专业测评、排名与数据化反馈。<br>
           <b><i>Web Platform</i></b> <a href="https://www.esports-data.online/assessment/" target="_blank" rel="noopener">[Website]</a>
         </div>
       </div>
@@ -565,38 +565,73 @@ redirect_from:
 </div>
 
 <div class="text-card">
-  <strong>期刊审稿人 Reviewer</strong>
-  <ul class="two-column-list journal-list">
-    <li><em>Artificial Intelligence Review</em></li>
-    <li><em>npj Digital Medicine</em></li>
-    <li><em>International Journal of STEM Education</em></li>
-    <li><em>International Journal of Human–Computer Interaction</em></li>
-    <li><em>BMC Medical Ethics</em></li>
-    <li><em>BMC Medical Education</em></li>
-    <li><em>Virtual Reality</em></li>
-    <li><em>Humanities &amp; Social Science Communication</em></li>
-    <li><em>Journal of Academic Librarianship</em></li>
-    <li><em>Cognitive Neurodynamics</em></li>
-    <li><em>Universal Access in the Information Society</em></li>
-    <li><em>Entertainment Computing</em></li>
-    <li><em>Cognitive Development</em></li>
-    <li><em>SoftwareX</em></li>
-    <li><em>Acta Psychologica</em></li>
-    <li><em>Frontiers in Psychology</em></li>
-    <li><em>International Journal of Computational Intelligence Systems</em></li>
-    <li><em>JoVE - Journal of Visualized Experiments</em></li>
-    <li><em>IEEE Access</em></li>
-    <li><em>Scientific Reports</em></li>
-    <li><em>Frontiers in Rehabilitation Sciences</em></li>
-    <li><em>Computers in Human Behavior: Artificial Humans</em></li>
-    <li><em>Computers &amp; Education: X Reality</em></li>
-    <li><em>Discover Sustainability</em></li>
-    <li><em>Social Sciences &amp; Humanities Open</em></li>
-    <li><em>Discover Artificial Intelligence</em></li>
-    <li><em>Discover Psychology</em></li>
-    <li><em>Computers &amp; Education Open</em></li>
-    <li><em>International Journal of Educational Research Open</em></li>
-  </ul>
+  <div class="reviewer-header">
+    <strong>期刊审稿人 Reviewer（31 本国际期刊）</strong>
+    <div class="reviewer-filter-bar" role="group" aria-label="按收录与分区筛选审稿期刊">
+      <button type="button" class="reviewer-filter-btn is-active" data-filter="all" aria-pressed="true">全部 <span class="pub-filter-count">31</span></button>
+      <button type="button" class="reviewer-filter-btn" data-filter="core" aria-pressed="false">SCI / SSCI 核心 <span class="pub-filter-count">20</span></button>
+      <button type="button" class="reviewer-filter-btn" data-filter="q1" aria-pressed="false">JCR Q1 <span class="pub-filter-count">14</span></button>
+      <button type="button" class="reviewer-filter-btn" data-filter="emerging" aria-pressed="false">ESCI / 新兴 OA <span class="pub-filter-count">11</span></button>
+    </div>
+  </div>
+
+  <div class="reviewer-tier" data-tier="tier1">
+    <div class="reviewer-tier__head">
+      <span class="reviewer-tier__title"><span class="reviewer-tier__num">01</span>旗舰与高影响 SCI / SSCI 期刊（JCR Q1）</span>
+      <span class="reviewer-tier__note">含中科院 1 区 / TOP 与双收录核心刊 · 11 刊</span>
+    </div>
+    <ul class="reviewer-list">
+      <li class="reviewer-item" data-index="core" data-q1="true"><span class="reviewer-item__name">Artificial Intelligence Review</span><span class="reviewer-item__tags"><span class="rev-tag rev-tag--scie">SCIE</span><span class="rev-tag rev-tag--q1">JCR Q1</span><span class="rev-tag rev-tag--top">中科院1区</span></span></li>
+      <li class="reviewer-item" data-index="core" data-q1="true"><span class="reviewer-item__name">npj Digital Medicine</span><span class="reviewer-item__tags"><span class="rev-tag rev-tag--scie">SCIE</span><span class="rev-tag rev-tag--q1">JCR Q1</span><span class="rev-tag rev-tag--top">中科院1区 TOP</span></span></li>
+      <li class="reviewer-item" data-index="core" data-q1="true"><span class="reviewer-item__name">International Journal of STEM Education</span><span class="reviewer-item__tags"><span class="rev-tag rev-tag--dual">SCIE·SSCI</span><span class="rev-tag rev-tag--q1">JCR Q1</span><span class="rev-tag rev-tag--top">中科院1区 TOP</span></span></li>
+      <li class="reviewer-item" data-index="core" data-q1="true"><span class="reviewer-item__name">International Review of Economics and Finance</span><span class="reviewer-item__tags"><span class="rev-tag rev-tag--ssci">SSCI</span><span class="rev-tag rev-tag--q1">JCR Q1</span><span class="rev-tag rev-tag--q2">中科院2区</span></span></li>
+      <li class="reviewer-item" data-index="core" data-q1="true"><span class="reviewer-item__name">International Journal of Human–Computer Interaction</span><span class="reviewer-item__tags"><span class="rev-tag rev-tag--dual">SCIE·SSCI</span><span class="rev-tag rev-tag--q1">JCR Q1</span></span></li>
+      <li class="reviewer-item" data-index="core" data-q1="true"><span class="reviewer-item__name">Virtual Reality</span><span class="reviewer-item__tags"><span class="rev-tag rev-tag--scie">SCIE</span><span class="rev-tag rev-tag--q1">JCR Q1</span><span class="rev-tag rev-tag--q2">中科院2区</span></span></li>
+      <li class="reviewer-item" data-index="core" data-q1="true"><span class="reviewer-item__name">Humanities and Social Sciences Communications</span><span class="reviewer-item__tags"><span class="rev-tag rev-tag--ssci">SSCI</span><span class="rev-tag rev-tag--q1">JCR Q1</span><span class="rev-tag rev-tag--q2">中科院2区</span></span></li>
+      <li class="reviewer-item" data-index="core" data-q1="true"><span class="reviewer-item__name">BMC Medical Ethics</span><span class="reviewer-item__tags"><span class="rev-tag rev-tag--dual">SCIE·SSCI</span><span class="rev-tag rev-tag--q1">JCR Q1</span><span class="rev-tag rev-tag--top">中科院1区</span></span></li>
+      <li class="reviewer-item" data-index="core" data-q1="true"><span class="reviewer-item__name">BMC Medical Education</span><span class="reviewer-item__tags"><span class="rev-tag rev-tag--dual">SCIE·SSCI</span><span class="rev-tag rev-tag--q1">JCR Q1</span></span></li>
+      <li class="reviewer-item" data-index="core" data-q1="true"><span class="reviewer-item__name">Scientific Reports</span><span class="reviewer-item__tags"><span class="rev-tag rev-tag--scie">SCIE</span><span class="rev-tag rev-tag--q1">JCR Q1</span></span></li>
+      <li class="reviewer-item" data-index="core" data-q1="true"><span class="reviewer-item__name">Frontiers in Psychology</span><span class="reviewer-item__tags"><span class="rev-tag rev-tag--ssci">SSCI</span><span class="rev-tag rev-tag--q1">JCR Q1</span></span></li>
+    </ul>
+  </div>
+
+  <div class="reviewer-tier" data-tier="tier2">
+    <div class="reviewer-tier__head">
+      <span class="reviewer-tier__title"><span class="reviewer-tier__num">02</span>其他 SCI / SSCI 收录期刊</span>
+      <span class="reviewer-tier__note">交叉计算、人机交互、认知与信息科学 · 9 刊</span>
+    </div>
+    <ul class="reviewer-list">
+      <li class="reviewer-item" data-index="core" data-q1="false"><span class="reviewer-item__name">Cognitive Neurodynamics</span><span class="reviewer-item__tags"><span class="rev-tag rev-tag--scie">SCIE</span><span class="rev-tag rev-tag--q2">JCR Q2</span></span></li>
+      <li class="reviewer-item" data-index="core" data-q1="false"><span class="reviewer-item__name">IEEE Access</span><span class="reviewer-item__tags"><span class="rev-tag rev-tag--scie">SCIE</span><span class="rev-tag rev-tag--q2">JCR Q2</span></span></li>
+      <li class="reviewer-item" data-index="core" data-q1="false"><span class="reviewer-item__name">Universal Access in the Information Society</span><span class="reviewer-item__tags"><span class="rev-tag rev-tag--dual">SCIE·SSCI</span><span class="rev-tag rev-tag--q2">JCR Q2</span></span></li>
+      <li class="reviewer-item" data-index="core" data-q1="false"><span class="reviewer-item__name">Journal of Academic Librarianship</span><span class="reviewer-item__tags"><span class="rev-tag rev-tag--ssci">SSCI</span><span class="rev-tag rev-tag--q2">JCR Q2</span></span></li>
+      <li class="reviewer-item" data-index="core" data-q1="false"><span class="reviewer-item__name">Acta Psychologica</span><span class="reviewer-item__tags"><span class="rev-tag rev-tag--ssci">SSCI</span><span class="rev-tag rev-tag--q2">JCR Q2</span></span></li>
+      <li class="reviewer-item" data-index="core" data-q1="false"><span class="reviewer-item__name">Entertainment Computing</span><span class="reviewer-item__tags"><span class="rev-tag rev-tag--scie">SCIE</span><span class="rev-tag rev-tag--q2">JCR Q2</span></span></li>
+      <li class="reviewer-item" data-index="core" data-q1="false"><span class="reviewer-item__name">Cognitive Development</span><span class="reviewer-item__tags"><span class="rev-tag rev-tag--ssci">SSCI</span><span class="rev-tag rev-tag--q2">JCR Q3</span></span></li>
+      <li class="reviewer-item" data-index="core" data-q1="false"><span class="reviewer-item__name">International Journal of Computational Intelligence Systems</span><span class="reviewer-item__tags"><span class="rev-tag rev-tag--scie">SCIE</span><span class="rev-tag rev-tag--q2">JCR Q3</span></span></li>
+      <li class="reviewer-item" data-index="core" data-q1="false"><span class="reviewer-item__name">JoVE – Journal of Visualized Experiments</span><span class="reviewer-item__tags"><span class="rev-tag rev-tag--scie">SCIE</span><span class="rev-tag rev-tag--q2">JCR Q3</span></span></li>
+    </ul>
+  </div>
+
+  <div class="reviewer-tier" data-tier="tier3">
+    <div class="reviewer-tier__head">
+      <span class="reviewer-tier__title"><span class="reviewer-tier__num">03</span>ESCI 与旗舰姊妹 / 新兴开放获取期刊</span>
+      <span class="reviewer-tier__note">Elsevier C&amp;E / CHB 姊妹刊、Springer Discover 与数据软件刊 · 11 刊</span>
+    </div>
+    <ul class="reviewer-list">
+      <li class="reviewer-item" data-index="emerging" data-q1="true"><span class="reviewer-item__name">Computers &amp; Education Open</span><span class="reviewer-item__tags"><span class="rev-tag rev-tag--esci">ESCI</span><span class="rev-tag rev-tag--q1">JCR Q1</span></span></li>
+      <li class="reviewer-item" data-index="emerging" data-q1="true"><span class="reviewer-item__name">Computers &amp; Education: X Reality</span><span class="reviewer-item__tags"><span class="rev-tag rev-tag--esci">ESCI</span><span class="rev-tag rev-tag--q1">JCR Q1</span></span></li>
+      <li class="reviewer-item" data-index="emerging" data-q1="true"><span class="reviewer-item__name">Discover Sustainability</span><span class="reviewer-item__tags"><span class="rev-tag rev-tag--esci">ESCI</span><span class="rev-tag rev-tag--q1">JCR Q1</span></span></li>
+      <li class="reviewer-item" data-index="emerging" data-q1="false"><span class="reviewer-item__name">Frontiers in Rehabilitation Sciences</span><span class="reviewer-item__tags"><span class="rev-tag rev-tag--esci">ESCI</span><span class="rev-tag rev-tag--q2">JCR Q2</span></span></li>
+      <li class="reviewer-item" data-index="emerging" data-q1="false"><span class="reviewer-item__name">Data in Brief</span><span class="reviewer-item__tags"><span class="rev-tag rev-tag--esci">ESCI</span><span class="rev-tag rev-tag--q2">JCR Q2</span></span></li>
+      <li class="reviewer-item" data-index="emerging" data-q1="false"><span class="reviewer-item__name">SoftwareX</span><span class="reviewer-item__tags"><span class="rev-tag rev-tag--esci">ESCI</span><span class="rev-tag rev-tag--q2">JCR Q3</span></span></li>
+      <li class="reviewer-item" data-index="emerging" data-q1="false"><span class="reviewer-item__name">Discover Psychology</span><span class="reviewer-item__tags"><span class="rev-tag rev-tag--esci">ESCI</span><span class="rev-tag rev-tag--q2">JCR Q3</span></span></li>
+      <li class="reviewer-item" data-index="emerging" data-q1="false"><span class="reviewer-item__name">Computers in Human Behavior: Artificial Humans</span><span class="reviewer-item__tags"><span class="rev-tag rev-tag--esci">ESCI / Scopus</span></span></li>
+      <li class="reviewer-item" data-index="emerging" data-q1="false"><span class="reviewer-item__name">International Journal of Educational Research Open</span><span class="reviewer-item__tags"><span class="rev-tag rev-tag--esci">Scopus Q1</span></span></li>
+      <li class="reviewer-item" data-index="emerging" data-q1="false"><span class="reviewer-item__name">Discover Artificial Intelligence</span><span class="reviewer-item__tags"><span class="rev-tag rev-tag--esci">ESCI / Scopus</span></span></li>
+      <li class="reviewer-item" data-index="emerging" data-q1="false"><span class="reviewer-item__name">Social Sciences &amp; Humanities Open</span><span class="reviewer-item__tags"><span class="rev-tag rev-tag--esci">Scopus Q1</span></span></li>
+    </ul>
+  </div>
 </div>
 
 <div class="text-card">

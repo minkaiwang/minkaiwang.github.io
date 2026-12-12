@@ -1697,6 +1697,179 @@ html[data-theme="night"] .grant-level--key { color: #9cd6f0; background: #182b39
   .grant-item { grid-template-columns: 1fr; gap: 2px; padding: 10px 0 10px 9px; }
   .grant-practice-item { grid-template-columns: 1fr; gap: 1px; }
 }
+
+/* Ranked Peer-Review Journal Directory (31 Journals) */
+.reviewer-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 12px;
+}
+.reviewer-header > strong {
+  margin: 0;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+.reviewer-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.reviewer-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card-bg);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.reviewer-filter-btn:hover { color: var(--accent-dark); border-color: var(--accent); }
+.reviewer-filter-btn.is-active {
+  color: #fffdf7;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+html[data-theme="night"] .reviewer-filter-btn.is-active { color: #141c24; }
+
+.reviewer-tier {
+  margin-top: 14px;
+}
+.reviewer-tier:first-of-type { margin-top: 4px; }
+.reviewer-tier[hidden] { display: none; }
+.reviewer-tier__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-bottom: 6px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--line);
+}
+.reviewer-tier__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.reviewer-tier__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 19px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  color: var(--accent-dark);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.reviewer-tier__note {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.reviewer-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.reviewer-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 13.5px;
+  line-height: 1.48;
+}
+.reviewer-item[hidden] { display: none; }
+.reviewer-item__name {
+  color: var(--ink);
+  font-style: italic;
+  font-weight: 500;
+}
+.reviewer-item__tags {
+  flex: 0 0 auto;
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+.rev-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.rev-tag--scie {
+  color: #18513a;
+  background: #d6f0e2;
+  border: 1px solid #96cfa9;
+}
+.rev-tag--ssci {
+  color: #214e66;
+  background: #dfeff7;
+  border: 1px solid #a4c8db;
+}
+.rev-tag--dual {
+  color: #fffdf7;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+}
+.rev-tag--esci {
+  color: var(--muted);
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+}
+.rev-tag--q1 {
+  color: #7c4a08;
+  background: #fdf0c8;
+  border: 1px solid #e4c070;
+}
+.rev-tag--top {
+  color: #8b2e16;
+  background: #fde3d8;
+  border: 1px solid #eba991;
+}
+.rev-tag--q2 {
+  color: var(--muted);
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+}
+html[data-theme="night"] .rev-tag--scie { color: #8ef0bd; background: #173427; border-color: #3a7558; }
+html[data-theme="night"] .rev-tag--ssci { color: #9cd6f0; background: #182b39; border-color: #3a6782; }
+html[data-theme="night"] .rev-tag--dual { color: #141c24; background: var(--accent); border-color: var(--accent); }
+html[data-theme="night"] .rev-tag--q1 { color: #f5ce73; background: #332a18; border-color: #7b6332; }
+html[data-theme="night"] .rev-tag--top { color: #ffad96; background: #3b2019; border-color: #8c4734; }
+html[data-theme="night"] .rev-tag--q2 { color: #aeb9c7; background: #1f2738; border-color: #35415a; }
+
+@media (max-width: 820px) {
+  .reviewer-list { grid-template-columns: 1fr; }
+}
 .teaching-group--wide { border-top-color: var(--line); }
 
 .page__footer {
@@ -1824,7 +1997,7 @@ html[data-theme="night"] .back-to-top:hover { color: #141c24; }
 
 @media print {
   :root, html[data-theme="night"] { --ink: #000000; --muted: #333333; --line: #bbbbbb; --surface: #ffffff; --surface-soft: #ffffff; --card-bg: #ffffff; }
-  .site-controls, .scene-atmosphere, .scene-effects-toggle, .scene-original-link, .grant-filter-bar, .grant-practice-toggle, .cv-deck-wrap, .cv-pager-wrap { display: none !important; }
+  .site-controls, .scene-atmosphere, .scene-effects-toggle, .scene-original-link, .grant-filter-bar, .grant-practice-toggle, .reviewer-filter-bar, .cv-deck-wrap, .cv-pager-wrap { display: none !important; }
   [data-cv-tab][hidden] { display: block !important; }
   .grant-practice-list { display: block !important; }
 }

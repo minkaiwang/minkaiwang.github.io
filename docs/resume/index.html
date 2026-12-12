@@ -44,7 +44,7 @@
 
     @page {
       size: A4;
-      margin: 8mm 9mm 10mm;
+      margin: 7.5mm 8.5mm 7.5mm;
     }
 
     * {
@@ -57,13 +57,13 @@
       color: #24211c;
       font-family: "Egg Body", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
       font-size: 8.55pt;
-      line-height: 1.38;
+      line-height: 1.44;
       -webkit-font-smoothing: antialiased;
     }
 
     .toolbar {
       max-width: 210mm;
-      margin: 16px auto 8px;
+      margin: 14px auto 8px;
       text-align: right;
     }
 
@@ -72,11 +72,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 32px;
-      padding: 5px 12px;
-      border: 1px solid #314b5a;
+      min-height: 30px;
+      padding: 4px 12px;
+      border: 1px solid #2d6a4f;
       border-radius: 6px;
-      background: #314b5a;
+      background: #2d6a4f;
       color: #fff;
       font: inherit;
       text-decoration: none;
@@ -88,39 +88,29 @@
       width: 210mm;
       min-height: 297mm;
       margin: 0 auto 18px;
-      padding: 8mm 9mm 9mm;
-      overflow: hidden;
+      padding: 7.5mm 8.5mm 7.5mm;
       background: #ffffff;
       border: 1px solid #dfe3e6;
       box-shadow: 0 14px 36px rgba(31, 41, 51, 0.14);
     }
 
-    .sheet::before,
-    .sheet::after {
-      display: none;
-    }
-
     .hero {
-      position: relative;
-      z-index: 1;
       display: grid;
-      grid-template-columns: 1fr 78mm;
-      gap: 8mm;
-      min-height: 31mm;
-      padding: 6mm 7mm;
+      grid-template-columns: 1fr 80mm;
+      gap: 5mm;
+      padding: 5.2mm 6.2mm;
       color: #1f2933;
-      background: #f7f8f9;
-      border: 1px solid #dfe3e6;
-      border-top: 3px solid #d97706;
+      background: #f8f6ef;
+      border: 1px solid #e3dac6;
+      border-top: 3.2px solid #2d6a4f;
       border-radius: 6px;
-      box-shadow: none;
       break-inside: avoid;
     }
 
     .eyebrow {
-      margin: 0 0 3px;
+      margin: 0 0 2.5px;
       color: #9a4b0b;
-      font-size: 7.4pt;
+      font-size: 7.2pt;
       font-weight: 800;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -129,9 +119,9 @@
     h1 {
       margin: 0;
       font-family: "Egg Display CN", "Egg Body", sans-serif;
-      font-size: 24pt;
+      font-size: 23pt;
       font-weight: 700;
-      line-height: 1.05;
+      line-height: 1.06;
       letter-spacing: 0.03em;
     }
 
@@ -140,25 +130,25 @@
       margin-left: 6px;
       color: #2d6a4f;
       font-family: "Egg Display EN", "Egg Body", Georgia, serif;
-      font-size: 11.5pt;
+      font-size: 11.2pt;
       font-weight: 700;
-      vertical-align: 3px;
+      vertical-align: 2px;
     }
 
     .subtitle {
-      margin: 3px 0 0;
-      max-width: 82mm;
+      margin: 4px 0 0;
       color: #4f5b66;
-      font-size: 8.6pt;
+      font-size: 8.2pt;
+      white-space: nowrap;
     }
 
     .contact-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.08fr 0.92fr;
       align-content: center;
-      gap: 2px 8px;
+      gap: 3px 6px;
       color: #45515c;
-      font-size: 7.5pt;
+      font-size: 7.35pt;
     }
 
     .contact-grid span {
@@ -167,39 +157,35 @@
     }
 
     .summary-grid {
-      position: relative;
-      z-index: 1;
       display: grid;
-      grid-template-columns: 56mm 1fr;
-      gap: 6mm;
-      margin-top: 5mm;
-    }
-
-    .resume-body {
-      position: relative;
-      z-index: 1;
+      grid-template-columns: 60mm 1fr;
+      gap: 5.5mm;
+      margin-top: 4.8mm;
+      align-items: start;
     }
 
     section {
-      margin: 0 0 3.4mm;
+      margin: 0 0 3.6mm;
       break-inside: avoid;
     }
 
     .panel {
-      padding: 3.4mm;
+      padding: 3.5mm 3.6mm;
+      margin-bottom: 3.4mm;
       background: #ffffff;
-      border: 1px solid #dfe3e6;
+      border: 1px solid #e3dac6;
       border-radius: 6px;
     }
+    .panel:last-child { margin-bottom: 0; }
 
     h2 {
       display: flex;
       align-items: center;
-      gap: 8px;
-      margin: 0 0 2mm;
+      gap: 7px;
+      margin: 0 0 2.2mm;
       padding-bottom: 1.1mm;
       color: #24211c;
-      border-bottom: 1px solid #dfe3e6;
+      border-bottom: 1px solid #e3dac6;
       font-family: "Egg Display CN", "Egg Body", sans-serif;
       font-size: 10.2pt;
       font-weight: 700;
@@ -209,10 +195,19 @@
 
     h2::before {
       content: "";
-      width: 14px;
+      width: 13px;
       height: 3px;
-      flex: 0 0 14px;
-      background: #d97706;
+      flex: 0 0 13px;
+      background: linear-gradient(90deg, #2d6a4f, #d98a1f);
+      border-radius: 2px;
+    }
+
+    .h2-meta {
+      color: #5c6570;
+      font-family: "Egg Body", "HarmonyOS Sans SC", sans-serif;
+      font-size: 8pt;
+      font-weight: 600;
+      letter-spacing: 0;
     }
 
     p {
@@ -222,11 +217,11 @@
     ul,
     ol {
       margin: 0;
-      padding-left: 4.5mm;
+      padding-left: 4.4mm;
     }
 
     li {
-      margin: 0 0 1.05mm;
+      margin: 0 0 1.1mm;
       break-inside: avoid;
     }
 
@@ -238,13 +233,13 @@
     .key-achievement {
       padding: 0 1px;
       color: #74420d;
-      background: linear-gradient(transparent 58%, rgba(255, 224, 112, 0.58) 58%);
+      background: linear-gradient(transparent 58%, rgba(255, 224, 112, 0.56) 58%);
       box-decoration-break: clone;
       -webkit-box-decoration-break: clone;
     }
 
     em {
-      color: #43515e;
+      color: #3f4d5a;
     }
 
     .chips {
@@ -258,18 +253,18 @@
     .chips li {
       margin: 0;
       padding: 2px 6px;
-      color: #3f4b56;
-      background: #fff7e8;
-      border: 1px solid #e4d1ad;
+      color: #2c4a3c;
+      background: #f4f1e6;
+      border: 1px solid #dfd5be;
       border-radius: 3px;
-      font-size: 7.35pt;
+      font-size: 7.3pt;
       font-weight: 700;
     }
 
     .item {
-      margin-bottom: 1.8mm;
-      padding-bottom: 1.35mm;
-      border-bottom: 1px solid #e7eaec;
+      margin-bottom: 2mm;
+      padding-bottom: 1.5mm;
+      border-bottom: 1px solid #ece7db;
     }
 
     .item:last-child {
@@ -281,6 +276,7 @@
     .item-title {
       display: block;
       color: #171b22;
+      font-size: 7.9pt;
       font-weight: 800;
       line-height: 1.32;
     }
@@ -290,128 +286,172 @@
       margin-top: 1px;
       color: #616872;
       font-size: 7.25pt;
+      line-height: 1.3;
     }
 
-    .compact-list li,
-    .pub-list li {
-      margin-bottom: 1.15mm;
+    .sidebar-awards {
+      padding-left: 3.8mm;
+      font-size: 7.65pt;
+      line-height: 1.4;
     }
+    .sidebar-awards li {
+      margin-bottom: 1.35mm;
+    }
+    .sidebar-awards li:last-child { margin-bottom: 0; }
 
     .pub-list {
-      padding-left: 5mm;
+      padding-left: 4.8mm;
+      font-size: 8.15pt;
+      line-height: 1.41;
     }
+
+    .pub-list li {
+      margin-bottom: 1.65mm;
+    }
+    .pub-list li:last-child { margin-bottom: 0; }
 
     .pub-metric {
       padding: 0 1px;
       color: #74420d;
-      background: linear-gradient(transparent 60%, rgba(255, 224, 112, 0.48) 60%);
+      background: linear-gradient(transparent 62%, rgba(255, 224, 112, 0.45) 62%);
       font-style: normal;
       font-weight: 800;
       white-space: nowrap;
     }
 
-    .esi-badge {
-      display: inline-block;
-      margin-left: 2px;
-      padding: 0 3px;
-      border: 1px solid #d4b76c;
-      border-radius: 3px;
-      background: #fff1bd;
-      color: #6b4a07;
-      font-size: 6.7pt;
-      font-weight: 800;
-      line-height: 1.35;
-      white-space: nowrap;
-    }
-
-    .pub-badge {
-      display: inline-block;
-      margin-left: 2px;
-      padding: 0 3px;
-      border: 1px solid rgba(53, 131, 108, 0.42);
-      border-radius: 3px;
-      background: rgba(53, 131, 108, 0.14);
-      color: #23685a;
-      font-size: 6.7pt;
-      font-weight: 800;
-      line-height: 1.35;
-      white-space: nowrap;
-    }
-
+    .esi-badge,
+    .pub-badge,
     .acc-badge {
       display: inline-block;
       margin-left: 2px;
-      padding: 0 3px;
-      border: 1px solid rgba(46, 114, 142, 0.42);
+      padding: 0 3.5px;
       border-radius: 3px;
-      background: rgba(46, 114, 142, 0.12);
-      color: #1f5469;
-      font-size: 6.7pt;
+      font-size: 6.6pt;
       font-weight: 800;
       line-height: 1.35;
       white-space: nowrap;
     }
+    .esi-badge { border: 1px solid #d4b76c; background: #fff1bd; color: #6b4a07; }
+    .pub-badge { border: 1px solid rgba(45, 106, 79, 0.42); background: rgba(45, 106, 79, 0.13); color: #1d573e; }
+    .acc-badge { border: 1px solid rgba(46, 114, 142, 0.42); background: rgba(46, 114, 142, 0.12); color: #1f5469; }
 
-    .metrics-note {
-      margin-top: 1.2mm;
-      color: #616872;
-      font-size: 6.65pt;
-      line-height: 1.35;
+    .page-two {
+      margin-top: 4mm;
+      padding-top: 3.5mm;
+      border-top: 1px solid #e3dac6;
+      break-before: page;
+    }
+    .page-two > section {
+      margin-bottom: 3.8mm;
     }
 
     .two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 4.5mm;
+      gap: 5mm;
       align-items: start;
     }
 
-    .three-col {
-      columns: 3;
-      column-gap: 7mm;
-      padding-left: 4mm;
+    .compact-list {
+      font-size: 8.15pt;
+      line-height: 1.4;
     }
+    .compact-list li {
+      margin-bottom: 1.35mm;
+    }
+    .compact-list li:last-child { margin-bottom: 0; }
 
-    .three-col li {
-      break-inside: avoid;
-      margin-bottom: 0.9mm;
+    .practice-box {
+      margin-top: 2mm;
+      padding: 2.4mm 3mm;
+      background: #faf8f2;
+      border: 1px solid #e3dac6;
+      border-radius: 5px;
+      font-size: 7.55pt;
+      line-height: 1.38;
+    }
+    .practice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9mm 4.5mm;
+      margin-top: 1.2mm;
+      padding-left: 3.6mm;
+    }
+    .practice-grid li { margin-bottom: 0; }
+
+    .service-block {
+      padding: 3.1mm 3.6mm;
+      background: #faf8f2;
+      border: 1px solid #e3dac6;
+      border-radius: 6px;
+      font-size: 7.95pt;
+      line-height: 1.44;
+    }
+    .service-row {
+      margin-bottom: 1.9mm;
+    }
+    .service-row:last-child { margin-bottom: 0; }
+    .service-tier {
+      margin-top: 1mm;
+    }
+    .service-tag {
+      display: inline-block;
+      margin-right: 4px;
+      padding: 0 5.5px;
+      border-radius: 3px;
+      background: #2d6a4f;
+      color: #ffffff;
+      font-size: 6.9pt;
+      font-weight: 700;
+      line-height: 1.48;
+      vertical-align: 0.5px;
+    }
+    .service-tag--gold {
+      background: #f5e2b5;
+      color: #6b4209;
+      border: 1px solid #dec07d;
+    }
+    .service-tag--soft {
+      background: #ece7da;
+      color: #464e56;
+      border: 1px solid #d5ccb7;
     }
 
     .resume-teaching-grid {
       display: grid;
-      grid-template-columns: 1.2fr 1fr 0.9fr;
+      grid-template-columns: 1.12fr 1.12fr 0.76fr;
       gap: 4.5mm;
       align-items: start;
     }
 
     .resume-teaching-grid h3 {
-      margin: 0 0 1.1mm;
-      color: #9a4b0b;
-      font-size: 8.1pt;
+      margin: 0 0 1.2mm;
+      color: #2d6a4f;
+      font-size: 8.2pt;
+      font-weight: 800;
       line-height: 1.25;
     }
 
-    .resume-teaching-grid h3:not(:first-child) {
-      margin-top: 2mm;
-    }
-
     .resume-teaching-grid .compact-list {
-      padding-left: 4mm;
+      padding-left: 3.8mm;
+      font-size: 7.75pt;
+      line-height: 1.38;
+    }
+    .resume-teaching-grid .compact-list li {
+      margin-bottom: 1.05mm;
     }
 
-    .section-break {
-      margin-top: 4mm;
-      padding-top: 4mm;
-      border-top: 1px solid #dfe3e6;
-    }
-
-    .note {
-      color: #555c66;
-      font-size: 7.45pt;
+    .pdf-footer-note {
+      margin-top: 2.8mm;
+      padding-top: 2mm;
+      border-top: 1px dashed #d8ceb8;
+      color: #616872;
+      font-size: 7.2pt;
+      text-align: center;
     }
 
     a {
-      color: #9a4b0b;
+      color: #2d6a4f;
       text-decoration: none;
     }
 
@@ -425,115 +465,53 @@
         print-color-adjust: exact;
       }
 
-      .toolbar {
-        display: none;
-      }
-
-      h2 {
-        margin-bottom: 1.8mm;
-        padding-bottom: 0;
-        break-after: avoid;
-      }
-
-      .resume-body.section-break > section:not(:first-child) {
-        margin-bottom: 3.2mm;
-      }
-
-      .resume-body.section-break > section:not(:first-child) li {
-        margin-bottom: 1.05mm;
-      }
-
-      .note {
-        display: none;
-      }
-
-      .project-research-grid,
-      .project-research-grid > div {
-        break-inside: auto;
-      }
-
-      .project-list {
-        font-size: 7.35pt;
-        line-height: 1.28;
-      }
-
-      .project-list li {
-        margin-bottom: 0.65mm;
-      }
-
-      .section-break {
-        margin-top: 1.5mm;
-        padding-top: 1.5mm;
-      }
+      .toolbar { display: none; }
 
       .sheet {
         width: auto;
         min-height: auto;
         margin: 0;
         padding: 0;
-        overflow: visible;
         border: 0;
         box-shadow: none;
+      }
+
+      .page-two {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
       }
     }
 
     @media screen and (max-width: 760px) {
-      body {
-        background: #ffffff;
-      }
-
-      .sheet {
-        width: 100%;
-        min-height: 0;
-        margin: 0;
-        padding: 18px;
-        box-shadow: none;
-      }
-
-      .hero,
-      .summary-grid,
-      .two-col,
-      .resume-teaching-grid {
-        display: block;
-      }
-
-      .contact-grid {
-        margin-top: 14px;
-      }
-
-      .toolbar {
-        margin: 12px 18px;
-      }
-
-      .panel {
-        margin-bottom: 14px;
-      }
-
-      .three-col {
-        columns: 1;
-      }
+      body { background: #ffffff; }
+      .sheet { width: 100%; min-height: 0; margin: 0; padding: 16px; box-shadow: none; }
+      .hero, .summary-grid, .two-col, .practice-grid, .resume-teaching-grid { display: block; }
+      .contact-grid { margin-top: 10px; }
+      .toolbar { margin: 10px 16px; }
     }
   </style>
 </head>
 <body>
   <div class="toolbar">
     <a href="/">返回主页</a>
-    <button type="button" onclick="window.print()">打印 / 另存为 PDF</button>
+    <button type="button" onclick="window.print()">打印 / 另存为 PDF（2 页 A4）</button>
   </div>
 
   <article class="sheet">
     <header class="hero">
       <div>
-        <p class="eyebrow">Academic Resume · Game-Based Learning</p>
+        <p class="eyebrow">Academic Curriculum Vitae · Game-Based Learning</p>
         <h1>王珉锴 <span>Minkai Wang</span></h1>
-        <p class="subtitle">浙江大学教育技术学博士研究生｜游戏化学习、AI 教育应用与电竞教育</p>
+        <p class="subtitle">浙江大学教育技术学博士研究生｜游戏化学习、自适应游戏与电竞教育</p>
       </div>
       <div class="contact-grid" aria-label="联系方式">
         <span>浙江嘉善</span>
         <span>wmkhappy7@gmail.com</span>
+        <span>主页: <a href="https://minkaiwang.github.io/">minkaiwang.github.io</a></span>
         <span>GitHub: minkaiwang</span>
         <span>ORCID: 0009-0003-9591-1076</span>
-        <span>Google Scholar: _X67FBoAAAAJ</span>
+        <span>Scholar: _X67FBoAAAAJ</span>
       </div>
     </header>
 
@@ -543,11 +521,11 @@
           <h2>研究关键词</h2>
           <ul class="chips">
             <li>游戏化学习</li>
+            <li>自适应游戏</li>
             <li>AI 教育应用</li>
-            <li>LLM 虚拟代理</li>
-            <li>自适应学习</li>
+            <li>玩家体验</li>
             <li>电竞教育</li>
-            <li>数字游戏</li>
+            <li>严肃游戏</li>
           </ul>
         </section>
 
@@ -558,11 +536,11 @@
             <span class="meta">2026.09 入学｜导师：<a href="https://person.zju.edu.cn/0019252#944050">翟雪松</a></span>
           </div>
           <div class="item">
-            <span class="item-title">浙江大学长三角智慧绿洲创新中心·未来影像实验室</span>
-            <span class="meta">2026.03 - 2026.07｜电竞教育联培学生；导师：<a href="https://person.zju.edu.cn/yupeizhao#962356">赵瑜佩</a></span>
+            <span class="item-title">浙大长三角智慧绿洲·未来影像实验室</span>
+            <span class="meta">2026.03 - 07｜电竞教育联培｜导师：<a href="https://person.zju.edu.cn/yupeizhao#962356">赵瑜佩</a></span>
           </div>
           <div class="item">
-            <span class="item-title">浙江大学长三角智慧绿洲—网龙电竞国际教育联合研发中心</span>
+            <span class="item-title">浙大智慧绿洲—网龙电竞国际教育联合研发中心</span>
             <span class="meta">现任｜研发工程师</span>
           </div>
           <div class="item">
@@ -582,201 +560,150 @@
             <span class="meta">2017.09 - 2019.09</span>
           </div>
         </section>
+
+        <section class="panel">
+          <h2>主要荣誉与竞赛</h2>
+          <ul class="sidebar-awards">
+            <li><strong>硕士阶段</strong>：<strong class="key-achievement">省优秀毕业生、国家奖学金、校研究生学术之星</strong>、校一等学业奖学金</li>
+            <li><strong>本科阶段</strong>：<strong class="key-achievement">校优秀毕业生</strong>、校优秀毕业论文、校优秀学生党员、优秀团干</li>
+            <li><strong>部队服役</strong>：优秀新兵、<strong class="key-achievement">优秀义务兵、嘉奖</strong>、战伤救助比武团体三等奖</li>
+            <li><strong>学科竞赛</strong>：浙江省大学生多媒体作品设计竞赛二等奖、NCDA 浙江赛区三等奖、中国国际动漫节“梦梦杯”与首届全国大学生反走私创作大赛入围奖</li>
+            <li><strong>执裁服务</strong>：2025 年世界机器人大赛杭州选拔赛 Matata 赛项主裁判</li>
+          </ul>
+        </section>
       </aside>
 
       <main>
         <section>
           <h2>个人简介</h2>
-          <p>王珉锴，浙江嘉善人，主要研究方向为游戏化学习、人工智能教育应用与电竞教育。研究聚焦游戏化学习、自适应游戏与玩家体验，已在 <em>npj Digital Medicine</em>、<em>Journal of Computer Assisted Learning</em>、<em>Journal of Educational Computing Research</em> 等期刊发表论文十余篇；担任 <em>Journal of Games, Technology &amp; Interaction</em> 编委，并为二十余本 SCI/SSCI 期刊承担同行评审工作；同时负责运营微信公众号“数字游戏学习研究”，持续传播游戏化学习相关知识。</p>
+          <p>王珉锴，浙江嘉善人，主要围绕游戏化学习、自适应游戏、人工智能教育应用与玩家体验开展研究。已在 <em>npj Digital Medicine</em>、<em>Journal of Computer Assisted Learning</em>、<em>Journal of Educational Computing Research</em>、<em>Education and Information Technologies</em> 等期刊发表论文 12 篇（第一/共一作者 5 篇，含 1 篇 ESI 高被引论文）；担任 <em>Journal of Games, Technology &amp; Interaction</em> 编委，并为 31 本国际学术期刊（含 20 本 SCI/SSCI 核心刊）承担同行评审；同时负责运营微信公众号“数字游戏学习研究”，持续传播游戏化学习相关知识。</p>
         </section>
 
         <section>
-          <h2>论文成果</h2>
+          <h2>学术论文 <span class="h2-meta">12 篇（第一/共一作者 5 篇 · ESI 高被引 1 篇）</span></h2>
           <ol class="pub-list">
-            <li>Gong, Y., <strong>Wang, M.</strong>, Li, W., Gu, H., Peng, H., Chi, H., &amp; Qian, Y. (2026). Investigating the effectiveness and boundary conditions of generative AI scaffolding in science game-based learning. <strong>Education and Information Technologies</strong>. <span class="acc-badge">Accepted</span> 已录用，待见刊。<span class="pub-metric">（JCR Q1，IF = 7.2）</span></li>
-            <li>Yu, Y.<sup>†</sup>, <strong>Wang, M.<sup>†</sup></strong>, Gong, Y., Zhang, D., Wu, F., &amp; Gu, H. (2026). Intervention fidelity and competency translation of serious games in pharmacy education: a scoping umbrella review. <strong>npj Digital Medicine</strong>. <span class="pub-badge">Published</span> <a href="https://doi.org/10.1038/s41746-026-03182-4">doi:10.1038/s41746-026-03182-4</a>. <span class="pub-metric">（IF = 18.0）</span> <span class="esi-badge"><sup>†</sup>共同第一作者</span></li>
-            <li>翟雪松, <strong>王珉锴</strong>, 程莉莉, 赵川 (2026). 智能时代，教育何为——2026 世界数字教育大会综述[J]. <strong>开放教育研究</strong>, 32(3), 59-66. <span class="pub-metric">（CSSCI，复合 IF = 11.401）</span></li>
-            <li>Chen, Q., Gong, Y., <strong>Wang, M.</strong>, Lin, J., Gu, H., Peng, H., &amp; Chi, H. (2026). Generative Scaffolding in Pre-Trip Games: Effects of a GenAI-Chatbot on Inquiry-Based Learning. <strong>Journal of Educational Computing Research</strong>. Advance online publication. <span class="pub-metric">（JCR Q1，IF = 8.5）</span></li>
-            <li><strong>Wang, M.</strong>, Zhu, J., Hwang, G., Chang, S., Yang, Q., &amp; Zhang, D. (2025). Boosting Student Engagement in STEM: Integrating Large Language Model-Based Virtual Agents Into Alternate Reality Games. <strong>Journal of Computer Assisted Learning</strong>, 41(6). <span class="pub-metric">（JCR Q1，IF = 4.6）</span></li>
-            <li><strong>Wang, M.</strong>, Zhang, D., Zhu, J., &amp; Gu, H. (2025). Effects of Incorporating a Large Language Model-Based Adaptive Mechanism Into Contextual Games on Students' Academic Performance, Flow Experience, Cognitive Load and Behavioral Patterns. <strong>Journal of Educational Computing Research</strong>, 63(3), 662-694. <span class="pub-metric">（JCR Q1，IF = 8.5）</span> <span class="esi-badge">ESI 高被引论文</span></li>
-            <li><strong>Wang, M.</strong>, Zhu, J., Gu, H., Zhang, J., Wu, D., &amp; Wang, P. (2025). Optimizing experiential learning in science education: The role of two-tier testing in digital game-based learning. <strong>Entertainment Computing</strong>, 54, 100960. <span class="pub-metric">（JCR Q2，IF = 2.4）</span></li>
-            <li><strong>Wang, M.</strong>, Zhu, J., Qian, W., &amp; Gu, H. (2025). Integrating artificial intelligence and gamification in rehabilitation: A scoping review. <strong>Entertainment Computing</strong>, 55, 101011. <span class="pub-metric">（JCR Q2，IF = 2.4）</span></li>
-            <li>Gong, Y., <strong>Wang, M.</strong>, Tu, Y., Huang, C., &amp; Zhang, D. (2026). Beyond pre-scripted interactions: Mapping the integration of LLMs in digital game-based learning - a scoping review. <strong>Entertainment Computing</strong>, 56, 101082. <span class="pub-metric">（JCR Q2，IF = 2.4）</span></li>
-            <li>Gong, Y., <strong>Wang, M.</strong>, He, L., Xu, C., &amp; Yu, Y. (2025). Asking, Playing, Learning: Investigating Large Language Model-Based Scaffolding in Digital Game-Based Learning for Elementary Artificial Intelligence Education. <strong>Journal of Educational Computing Research</strong>, 64(2), 311-343. <span class="pub-metric">（JCR Q1，IF = 8.5）</span></li>
-            <li>Xu, Y., Zhu, J., <strong>Wang, M.</strong>, Qian, F., Yang, Y., &amp; Zhang, J. (2024). The Impact of a Digital Game-Based AI Chatbot on Students' Academic Performance, Higher-Order Thinking, and Behavioral Patterns in an Information Technology Curriculum. <strong>Applied Sciences</strong>, 14(15), 6418. <span class="pub-metric">（JCR Q2，IF = 2.9）</span></li>
-            <li>Zhang, J., Zhu, J., Tu, W., <strong>Wang, M.</strong>, Yang, Y., Qian, F., &amp; Xu, Y. (2024). The Effectiveness of a Digital Twin Learning System in Assisting Engineering Education Courses: A Case of Landscape Architecture. <strong>Applied Sciences</strong>, 14(15), 6484. <span class="pub-metric">（JCR Q2，IF = 2.9）</span></li>
+            <li>Gong, Y., <strong>Wang, M.</strong>, Li, W., Gu, H., Peng, H., Chi, H., &amp; Qian, Y. (2026). Investigating the effectiveness and boundary conditions of generative AI scaffolding in science game-based learning. <strong>Education and Information Technologies</strong>. <span class="acc-badge">Accepted</span> <span class="pub-metric">JCR Q1, IF=7.2</span></li>
+            <li>Yu, Y.<sup>†</sup>, <strong>Wang, M.<sup>†</sup></strong>, Gong, Y., Zhang, D., Wu, F., &amp; Gu, H. (2026). Intervention fidelity and competency translation of serious games in pharmacy education: a scoping umbrella review. <strong>npj Digital Medicine</strong>. <span class="pub-badge">Published</span> <span class="pub-metric">IF=18.0</span> <span class="esi-badge"><sup>†</sup>共同一作</span></li>
+            <li>翟雪松, <strong>王珉锴</strong>, 程莉莉, 赵川 (2026). 智能时代，教育何为——2026 世界数字教育大会综述[J]. <strong>开放教育研究</strong>, 32(3), 59-66. <span class="pub-metric">CSSCI, 复合 IF=11.401</span></li>
+            <li>Chen, Q., Gong, Y., <strong>Wang, M.</strong>, Lin, J., Gu, H., Peng, H., &amp; Chi, H. (2026). Generative Scaffolding in Pre-Trip Games: Effects of a GenAI-Chatbot on Inquiry-Based Learning. <strong>Journal of Educational Computing Research</strong>. <span class="pub-metric">JCR Q1, IF=8.5</span></li>
+            <li><strong>Wang, M.</strong>, Zhu, J., Hwang, G., Chang, S., Yang, Q., &amp; Zhang, D. (2025). Boosting Student Engagement in STEM: Integrating Large Language Model-Based Virtual Agents Into Alternate Reality Games. <strong>Journal of Computer Assisted Learning</strong>, 41(6). <span class="pub-metric">JCR Q1, IF=4.6</span></li>
+            <li><strong>Wang, M.</strong>, Zhang, D., Zhu, J., &amp; Gu, H. (2025). Effects of Incorporating a Large Language Model-Based Adaptive Mechanism Into Contextual Games on Students' Academic Performance, Flow Experience, Cognitive Load and Behavioral Patterns. <strong>Journal of Educational Computing Research</strong>, 63(3), 662-694. <span class="pub-metric">JCR Q1, IF=8.5</span> <span class="esi-badge">ESI 高被引</span></li>
+            <li><strong>Wang, M.</strong>, Zhu, J., Gu, H., Zhang, J., Wu, D., &amp; Wang, P. (2025). Optimizing experiential learning in science education: The role of two-tier testing in digital game-based learning. <strong>Entertainment Computing</strong>, 54, 100960. <span class="pub-metric">JCR Q2, IF=2.4</span></li>
+            <li><strong>Wang, M.</strong>, Zhu, J., Qian, W., &amp; Gu, H. (2025). Integrating artificial intelligence and gamification in rehabilitation: A scoping review. <strong>Entertainment Computing</strong>, 55, 101011. <span class="pub-metric">JCR Q2, IF=2.4</span></li>
+            <li>Gong, Y., <strong>Wang, M.</strong>, Tu, Y., Huang, C., &amp; Zhang, D. (2026). Beyond pre-scripted interactions: Mapping the integration of LLMs in digital game-based learning - a scoping review. <strong>Entertainment Computing</strong>, 56, 101082. <span class="pub-metric">JCR Q2, IF=2.4</span></li>
+            <li>Gong, Y., <strong>Wang, M.</strong>, He, L., Xu, C., &amp; Yu, Y. (2025). Asking, Playing, Learning: Investigating Large Language Model-Based Scaffolding in Digital Game-Based Learning for Elementary Artificial Intelligence Education. <strong>Journal of Educational Computing Research</strong>, 64(2), 311-343. <span class="pub-metric">JCR Q1, IF=8.5</span></li>
+            <li>Xu, Y., Zhu, J., <strong>Wang, M.</strong>, Qian, F., Yang, Y., &amp; Zhang, J. (2024). The Impact of a Digital Game-Based AI Chatbot on Students' Academic Performance, Higher-Order Thinking, and Behavioral Patterns in an Information Technology Curriculum. <strong>Applied Sciences</strong>, 14(15), 6418. <span class="pub-metric">JCR Q2, IF=2.9</span></li>
+            <li>Zhang, J., Zhu, J., Tu, W., <strong>Wang, M.</strong>, Yang, Y., Qian, F., &amp; Xu, Y. (2024). The Effectiveness of a Digital Twin Learning System in Assisting Engineering Education Courses: A Case of Landscape Architecture. <strong>Applied Sciences</strong>, 14(15), 6484. <span class="pub-metric">JCR Q2, IF=2.9</span></li>
           </ol>
         </section>
       </main>
     </div>
 
-    <div class="resume-body section-break">
-      <section class="two-col project-research-grid">
-        <div>
-          <h2>项目与作品</h2>
-          <ul class="compact-list project-list">
-            <li><strong>《等一个蛋》</strong>：Steam 平台像素风桌面学术牧场（已正式开售，v2.4），8 家出版社像素小鸡实时同步敲键与鼠标，含伴打台、交接班小剧场、40 件盲盒藏品展台、四季天色与科研工作台。</li>
-            <li><strong>等一个蛋 · 研审台</strong>：同源课题组专属学术研审与阅稿协作社区（review.science-hub.cn），支持多轮次送审、2D/3D 牧场与羊皮纸批注及科研诚信签署。</li>
-            <li><strong>未来教育棱镜</strong>：参与设计 / 开发的未来教育学术情报与知识图谱平台（radar.science-hub.cn），整合 3.1 万+ 学者档案、670 所全球高校、4,200+ C 刊文献、立项风向与专题图谱。</li>
-            <li><strong>未来教育枢纽</strong>：参与设计 / 开发的面向基础教育全学科探究与创作平台（science-hub.cn），支持游戏化互动体验、社区二创、对话式创作与班级共享。</li>
-            <li><strong>数字竞技潜能测评系统</strong>：参与设计 / 开发的电竞及人机协同能力测评系统，提供 12 项体验测试、CBTI 趣味人格与三维专业测评反馈。</li>
-            <li><strong>独立游戏与开源工具</strong>：《三国推演志》（Godot 离线沙盘）、爱弥斯学术桌面助手、WeddingSeats 婚礼排座与 3D 抽奖工具链、《小树芽出发》《百年穿梭机》（itch.io）。</li>
-            <li><strong>在研孵化原型</strong>：《等一个蛋 · 词蛋工坊》《松一下》（3D 减压）、《Esporter》《AG 训练生活模拟器》《奇幻墙来了》（体感）与《本草与处方》（严肃游戏）。</li>
-          </ul>
-        </div>
-        <div>
-          <h2>科研项目</h2>
-          <ul class="compact-list">
-            <li><strong>参与</strong>｜2027年度“尖兵领雁+X”科技计划：沉浸式科普场景受众认知机理与自适应交互关键技术研究（2027-2028）</li>
-            <li><strong>主持</strong>｜浙江工业大学“运河杯”重点项目：LLM 虚拟代理替代现实游戏在 STEAM 教育中的应用研究（2024-2025）</li>
-            <li><strong>主持</strong>｜浙江工业大学“运河杯”重点项目：大语言模型驱动的自适应科学教育情境游戏设计与实践（2024-2025）</li>
-            <li><strong>参与</strong>｜浙江省教育技术中心课题：主题科学馆——数智时代下小学实践教育（2023-2024）</li>
-            <li><strong>参与</strong>｜教育部国家级大创项目：“沉浸式红色游”数字化红色旅游应用深度开发（2022-2023）</li>
-            <li><strong>主持</strong>｜浙江省大创项目：基于角色扮演的树大校园导览游戏研发（2021-2022）</li>
-          </ul>
-        </div>
-      </section>
-
-      <section>
-        <h2>其他参与课题 / 项目</h2>
-        <ul class="three-col" style="columns: 2; column-gap: 6mm;">
-          <li>洞头PBL游戏化实践教育课程开发｜浙江工业大学、温州市海霞文化发展中心（2026）</li>
-          <li>人工智能赋能实践教育高质量发展暨新型实践教育场所创新设计与提升项目（2025-2026）</li>
-          <li>余杭区中小学教师人工智能素养提升项目技术服务（2025-2026）</li>
-          <li>中小学生校外研学实践活动项目申报优化指导与实践课程开发（2025-2026）</li>
-          <li>吉利汽车工业科创实践教育基地｜临海市豪情汽车工业学校（2024-2025）</li>
-          <li>动作技能智能学习空间项目｜杭州市人民职业学校（2024-2025）</li>
-          <li>数智园林耕读学习空间｜杭州市旅游职业学校（2023-2024）</li>
-          <li>“学科课程中的德育”课堂教学案例资源｜中央电教馆、杭州市上城区教育学院（2022-2024）</li>
-          <li>成长博物馆：虚实融合的四美育人空间研究（2022-2024）</li>
-        </ul>
-      </section>
-
+    <div class="page-two">
       <section class="two-col">
         <div>
-          <h2>学术与科研竞赛</h2>
+          <h2>代表性项目与作品 <span class="h2-meta">共 16 项（已上线 5 · 开源 5 · 在研 6）</span></h2>
           <ul class="compact-list">
-            <li>第十届 NCDA 全国高校数字艺术设计大赛浙江赛区三等奖</li>
-            <li>第二十届浙江省大学生多媒体作品设计竞赛二等奖</li>
-            <li>第十七届中国国际动漫节“梦梦杯”游戏创意大赛入围奖</li>
-            <li>首届全国大学生反走私创作大赛入围奖</li>
+            <li><strong>《等一个蛋》</strong>（Steam 已开售，v2.6）：自研像素风桌面学术牧场，支持 8 家出版社小鸡伴打、毕业校友串门、四季互动彩蛋、16-bit 绘本背景、40 件藏品展台与科研工作台。</li>
+            <li><strong>等一个蛋 · 研审台</strong>（review.science-hub.cn）：同源课题组专属学术研审与阅稿协作社区，支持多轮次送审、2D/3D 牧场与羊皮纸批注、科研诚信签署及 10 套免费投稿信 Word 模板库。</li>
+            <li><strong>未来教育棱镜</strong>（radar.science-hub.cn）：参与设计/开发的学术情报与知识图谱平台，整合 3.66 万+ 学者档案、672 所全球高校、88 本核心期刊全景、4,209 篇 C 刊文献、基金风向与周报导出。</li>
+            <li><strong>未来教育枢纽</strong>（science-hub.cn）：参与设计/开发的面向基础教育全学科互动探究与创作平台，支持游戏化体验、社区二创、对话式创作与班级共享教学。</li>
+            <li><strong>数字竞技潜能测评系统</strong>（esports-data.online）：参与设计/开发的电竞与人机协同测评平台（已服务全球 16 国），提供 12 项体验测试、CBTI 趣味人格与三维专业测评反馈。</li>
+            <li><strong>独立开源与在研孵化</strong>：开源单机沙盘《三国推演志》、爱弥斯学术桌宠、WeddingSeats 婚礼排座与 3D 抽奖工具链、《小树芽出发》《百年穿梭机》及 6 项在研原型（词蛋工坊、松一下 3D、Esporter 等）。</li>
           </ul>
         </div>
         <div>
-          <h2>教学、指导与综合荣誉</h2>
+          <h2>科研项目 <span class="h2-meta">核心课题 6 项 · 产学研实践 9 项</span></h2>
           <ul class="compact-list">
-            <li>2025 年世界机器人大赛杭州选拔赛 Matata 赛项主裁判</li>
-            <li>硕士阶段：<strong class="key-achievement">省优秀毕业生、国家奖学金、校研究生学术之星</strong>、校一等学业奖学金</li>
-            <li>本科阶段：<strong class="key-achievement">校优秀毕业生</strong>、校优秀毕业论文、校优秀学生党员、优秀团干</li>
-            <li>部队服役：优秀新兵、<strong class="key-achievement">优秀义务兵、嘉奖</strong>、战伤救助比武团体三等奖</li>
+            <li><strong>参与｜省重大计划</strong>：2027年度“尖兵领雁+X”科技计划——沉浸式科普场景受众认知机理与自适应交互关键技术研究（2027–2028）</li>
+            <li><strong>主持｜校级重点</strong>：浙江工业大学“运河杯”重点项目——LLM 虚拟代理替代现实游戏在 STEAM 教育中的应用研究（2024–2025）</li>
+            <li><strong>主持｜校级重点</strong>：浙江工业大学“运河杯”重点项目——大语言模型驱动的自适应科学教育情境游戏设计与实践（2024–2025）</li>
+            <li><strong>参与｜省级课题</strong>：浙江省教育技术中心课题——主题科学馆：数智时代下小学实践教育（2023–2024）</li>
+            <li><strong>参与｜国家级</strong>：教育部国家级大创项目——“沉浸式红色游”数字化红色旅游应用深度开发（2022–2023）</li>
+            <li><strong>主持｜省级</strong>：浙江省大创项目——基于角色扮演的树大校园导览游戏研发（2021–2022）</li>
           </ul>
-        </div>
-      </section>
-
-      <section>
-        <h2>专业服务与交流</h2>
-        <strong>期刊编委 Editorial Board</strong>
-        <ul class="compact-list">
-          <li><em>Journal of Games, Technology &amp; Interaction</em>（Editorial Board Member，2026 – ）</li>
-        </ul>
-        <strong>期刊审稿 Reviewer</strong>
-        <ul class="three-col">
-          <li><em>Artificial Intelligence Review</em></li>
-          <li><em>npj Digital Medicine</em></li>
-          <li><em>International Journal of STEM Education</em></li>
-          <li><em>International Journal of Human–Computer Interaction</em></li>
-          <li><em>BMC Medical Ethics</em></li>
-          <li><em>BMC Medical Education</em></li>
-          <li><em>Virtual Reality</em></li>
-          <li><em>Humanities &amp; Social Science Communication</em></li>
-          <li><em>Journal of Academic Librarianship</em></li>
-          <li><em>Cognitive Neurodynamics</em></li>
-          <li><em>Universal Access in the Information Society</em></li>
-          <li><em>Entertainment Computing</em></li>
-          <li><em>Cognitive Development</em></li>
-          <li><em>SoftwareX</em></li>
-          <li><em>Acta Psychologica</em></li>
-          <li><em>Frontiers in Psychology</em></li>
-          <li><em>International Journal of Computational Intelligence Systems</em></li>
-          <li><em>JoVE - Journal of Visualized Experiments</em></li>
-          <li><em>IEEE Access</em></li>
-          <li><em>Scientific Reports</em></li>
-          <li><em>Frontiers in Rehabilitation Sciences</em></li>
-          <li><em>Computers in Human Behavior: Artificial Humans</em></li>
-          <li><em>Computers &amp; Education: X Reality</em></li>
-          <li><em>Discover Sustainability</em></li>
-          <li><em>Social Sciences &amp; Humanities Open</em></li>
-          <li><em>Discover Artificial Intelligence</em></li>
-          <li><em>Discover Psychology</em></li>
-          <li><em>Computers &amp; Education Open</em></li>
-          <li><em>International Journal of Educational Research Open</em></li>
-        </ul>
-        <div class="two-col">
-          <div>
-            <strong>其他专业服务</strong>
-            <ul class="compact-list">
-              <li>微信公众号负责人：“数字游戏学习研究”</li>
-              <li>深度参与编制《浙江省数字教育发展蓝皮书》</li>
-              <li>深度参与编制《浙江省新型综合实践教育场所发展报告》</li>
-            </ul>
-          </div>
-          <div>
-            <strong>会议与活动参与</strong>
-            <ul class="compact-list">
-              <li>全国首届人工智能赋能跨学科项目式学习专题会议（2024，厦门）｜参会</li>
-              <li>中国教育技术学术大会（2026，杭州）｜会议保障</li>
-              <li>濮院电竞峰会（2026，嘉兴）｜参会</li>
-              <li>“科技+电竞”亚洲青年领袖沙龙（2026，杭州）｜参会</li>
-              <li>第20届亚洲运动会（2026/爱知·名古屋）电子竞技国家集训队（2026，昆明）｜科研保障</li>
-              <li>全球南方国家AI素养提升共创营（2026，杭州）｜培训保障</li>
-              <li>AG电竞集团华东总部启用仪式（2026，嘉兴）｜参加</li>
-              <li>联合国大学澳门人工智能大会（2026，澳门）｜参会</li>
+          <div class="practice-box">
+            <strong>其他参与课题与产学研实践（9 项 · 2022–2026）</strong>
+            <ul class="practice-grid">
+              <li>洞头 PBL 游戏化实践教育课程开发（2026）</li>
+              <li>AI 赋能实践教育及新型场所创新提升（2025–2026）</li>
+              <li>余杭中小学教师 AI 素养技术服务（2025–2026）</li>
+              <li>中小学研学申报优化与实践课程（2025–2026）</li>
+              <li>吉利汽车工业科创实践教育基地（2024–2025）</li>
+              <li>动作技能 / 数智园林智能学习空间（2023–2025）</li>
+              <li>中央电教馆“学科课程中的德育”案例（2022–2024）</li>
+              <li>成长博物馆：虚实融合四美育人空间（2022–2024）</li>
             </ul>
           </div>
         </div>
       </section>
 
       <section>
-        <h2>教学经历</h2>
+        <h2>专业服务与学术交流 <span class="h2-meta">1 编委 · 31 本国际期刊审稿 · 8 项会议交流</span></h2>
+        <div class="service-block">
+          <div class="service-row">
+            <span class="service-tag">期刊编委</span>
+            <em>Journal of Games, Technology &amp; Interaction</em>（Editorial Board Member，2026 – ）
+          </div>
+          <div class="service-row">
+            <span class="service-tag">期刊审稿 · 31 刊</span>
+            <strong>SCI/SSCI 核心 20 刊 · JCR Q1 14 刊 · ESCI/新兴 OA 11 刊</strong>
+            <div class="service-tier">
+              <span class="service-tag service-tag--gold">旗舰 Q1（11 刊）</span>
+              <em>Artificial Intelligence Review</em>、<em>npj Digital Medicine</em>、<em>International Journal of STEM Education</em>、<em>International Review of Economics and Finance</em>、<em>International Journal of Human–Computer Interaction</em>、<em>Virtual Reality</em>、<em>Humanities and Social Sciences Communications</em>、<em>BMC Medical Ethics</em>、<em>BMC Medical Education</em>、<em>Scientific Reports</em>、<em>Frontiers in Psychology</em>。
+            </div>
+            <div class="service-tier">
+              <span class="service-tag service-tag--soft">其他 SCI/SSCI（9 刊）</span>
+              <em>Cognitive Neurodynamics</em>、<em>IEEE Access</em>、<em>Universal Access in the Information Society</em>、<em>Journal of Academic Librarianship</em>、<em>Acta Psychologica</em>、<em>Entertainment Computing</em>、<em>Cognitive Development</em>、<em>International Journal of Computational Intelligence Systems</em>、<em>JoVE – Journal of Visualized Experiments</em>。
+            </div>
+            <div class="service-tier">
+              <span class="service-tag service-tag--soft">ESCI / 新兴 OA（11 刊）</span>
+              <em>Computers &amp; Education Open</em>、<em>Computers &amp; Education: X Reality</em>、<em>Discover Sustainability</em>、<em>Frontiers in Rehabilitation Sciences</em>、<em>Data in Brief</em>、<em>SoftwareX</em>、<em>Discover Psychology</em>、<em>Computers in Human Behavior: Artificial Humans</em>、<em>International Journal of Educational Research Open</em>、<em>Discover Artificial Intelligence</em>、<em>Social Sciences &amp; Humanities Open</em>。
+            </div>
+          </div>
+          <div class="two-col" style="margin-top: 2mm; padding-top: 1.8mm; border-top: 1px dashed #d8ceb8;">
+            <div>
+              <strong>其他专业服务</strong>：微信公众号“数字游戏学习研究”负责人；深度参编《浙江省数字教育发展蓝皮书》与《浙江省新型综合实践教育场所发展报告》。
+            </div>
+            <div>
+              <strong>会议与行业交流（8 项）</strong>：联合国大学澳门 AI 大会（2026）、全球南方国家 AI 素养共创营（培训保障）、第 20 届亚运会电竞国家集训队（科研保障）、中国教育技术学术大会（会议保障）、濮院电竞峰会、“科技+电竞”亚洲青年领袖沙龙、AG 电竞华东总部启用仪式、全国首届 AI 赋能跨学科 PBL 会议（2024）。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>教学、研学与公益经历</h2>
         <div class="resume-teaching-grid">
           <div>
-            <h3>课程教学与指导</h3>
+            <h3>课程教学与竞赛指导</h3>
             <ul class="compact-list">
-              <li><strong>2025.11</strong>｜助教｜余杭区中小学教师人工智能素养提升高级研修班</li>
+              <li><strong>2025.11</strong>｜助教｜余杭区中小学教师 AI 素养高研班</li>
               <li><strong>2025.04 - 11</strong>｜初中实习老师｜嘉兴市实验初级中学（信息科技）</li>
-              <li><strong>2024.03 - 06</strong>｜兼职乐高编程教师｜杭州市文新小学、中泰中心小学</li>
-              <li><strong>2024.03 - 05</strong>｜竞赛指导｜杭州市多所中小学机械臂竞赛培训</li>
-              <li><strong>2023.03 - 2024.12</strong>｜兼职教师｜杭州市翠苑第二小学及编程机构</li>
-              <li><strong>2020.07</strong>｜兼职乐高编程教师｜嘉善实验小学</li>
+              <li><strong>2024.03 - 06</strong>｜兼职乐高编程教师｜文新小学、中泰中心小学</li>
+              <li><strong>2020 - 2024</strong>｜兼职编程教师与竞赛指导｜翠苑二小、嘉善实验小学及多所中小学机械臂竞赛培训</li>
             </ul>
           </div>
           <div>
-            <h3>研学导师</h3>
+            <h3>公益讲座与研学导师</h3>
             <ul class="compact-list">
-              <li><strong>2026.07</strong>｜破晓行动海防科技与尚武研学活动</li>
-              <li><strong>2025.06 - 07</strong>｜解码浙江科技基因研学活动</li>
-              <li><strong>2024.06 - 07</strong>｜吉利造车梦工厂研学活动</li>
-            </ul>
-            <h3>志愿服务</h3>
-            <ul class="compact-list">
-              <li><strong>2026</strong>｜面向延世大学国际政策研究生的公益学术讲座（主题：AI 时代的学术写作与投稿）</li>
-              <li><strong>2024.07</strong>｜五星村“假日学校”心理健康课堂</li>
-              <li><strong>2024.05</strong>｜杭海路社区家门口青少年宫探究式科学课堂</li>
-              <li><strong>2023.10 - 12</strong>｜烛光志愿活动——线上支教</li>
+              <li><strong>2026</strong>｜公益学术讲座｜延世大学国际政策研究生（主题：AI 时代的学术写作与投稿）</li>
+              <li><strong>2024 - 2026</strong>｜研学导师｜破晓行动海防科技（2026）、解码浙江科技基因（2025）、吉利造车梦工厂（2024）</li>
+              <li><strong>2023 - 2024</strong>｜志愿服务｜五星村假日学校心理课堂、杭海路社区青少年宫探究式科学课堂、烛光线上支教</li>
             </ul>
           </div>
           <div>
             <h3>其他带队经历</h3>
             <ul class="compact-list">
-              <li><strong>2023.02 / 2024.02</strong>｜滑雪教练｜孩本 Camps 滑雪冬令营</li>
-              <li><strong>2020 - 2022</strong>｜军训教官｜浙江树人学院、嘉善第二高级中学等</li>
-              <li><strong>2018.09 - 2019.09</strong>｜新兵班长｜战略支援部队某部</li>
+              <li><strong>2023 / 2024</strong>｜滑雪教练｜孩本 Camps 滑雪冬令营</li>
+              <li><strong>2020 - 2022</strong>｜军训教官｜浙江树人学院、嘉善二高等</li>
+              <li><strong>2018 - 2019</strong>｜新兵班长｜战略支援部队某部</li>
             </ul>
           </div>
         </div>
       </section>
 
-      <p class="note">注：本 PDF 为网页导出简历版本；论文链接、项目链接与英文页面见个人主页。</p>
+      <p class="pdf-footer-note">完整作品实机图文、论文 DOI 链接、31 本审稿期刊分级筛选与英文版主页请访问：https://minkaiwang.github.io/</p>
     </div>
   </article>
 </body>

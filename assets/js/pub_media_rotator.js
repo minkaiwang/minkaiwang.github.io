@@ -504,4 +504,41 @@ document.addEventListener('DOMContentLoaded', () => {
     if (initialTab) currentTab = initialTab;
     applyState(false);
   }
+
+  const revFilterBar = document.querySelector('.reviewer-filter-bar');
+  const revTiers = Array.from(document.querySelectorAll('.reviewer-tier'));
+  if (revFilterBar && revTiers.length) {
+    const revItems = Array.from(document.querySelectorAll('.reviewer-item'));
+    const revButtons = Array.from(revFilterBar.querySelectorAll('.reviewer-filter-btn'));
+    const matchesRev = (item, filter) => {
+      if (filter === 'all') return true;
+      if (filter === 'core') return item.dataset.index === 'core';
+      if (filter === 'q1') return item.dataset.q1 === 'true';
+      if (filter === 'emerging') return item.dataset.index === 'emerging';
+      return true;
+    };
+    revButtons.forEach((btn) => {
+      const filter = btn.dataset.filter || 'all';
+      const badge = btn.querySelector('.pub-filter-count');
+      if (badge) badge.textContent = String(revItems.filter((item) => matchesRev(item, filter)).length);
+      btn.addEventListener('click', () => {
+        revButtons.forEach((other) => {
+          const active = other === btn;
+          other.classList.toggle('is-active', active);
+          other.setAttribute('aria-pressed', String(active));
+        });
+        revTiers.forEach((tier) => {
+          const tierItems = Array.from(tier.querySelectorAll('.reviewer-item'));
+          let visibleCount = 0;
+          tierItems.forEach((item) => {
+            const show = matchesRev(item, filter);
+            item.hidden = !show;
+            if (show) visibleCount += 1;
+          });
+          tier.hidden = visibleCount === 0;
+        });
+        window.dispatchEvent(new Event('resize'));
+      });
+    });
+  }
 });
