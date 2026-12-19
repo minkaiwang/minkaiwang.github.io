@@ -8,7 +8,7 @@ seo_title: "Minkai Wang · Academic Homepage & CV"
 description: "Minkai Wang's academic homepage and CV, featuring research on game-based learning, AI in education, digital games, and esports education."
 stylesheets:
   - /assets/css/home.css?v=20261125c
-  - /assets/css/egg-pasture.css?v=20261212a
+  - /assets/css/egg-pasture.css?v=20261219a
   - /assets/css/research-motion.css?v=20261201a
 ---
 
@@ -105,9 +105,9 @@ stylesheets:
 <div class="pub-section-bar">
   <h3 class="section-kicker">Full Publications List</h3>
   <div class="pub-filter-bar" role="group" aria-label="Filter publications by authorship or year">
-    <button type="button" class="pub-filter-btn is-active" data-filter="all" aria-pressed="true">All <span class="pub-filter-count">12</span></button>
+    <button type="button" class="pub-filter-btn is-active" data-filter="all" aria-pressed="true">All <span class="pub-filter-count">13</span></button>
     <button type="button" class="pub-filter-btn" data-filter="lead" aria-pressed="false">First / Co-first <span class="pub-filter-count">5</span></button>
-    <button type="button" class="pub-filter-btn" data-filter="2026" aria-pressed="false">2026 <span class="pub-filter-count">5</span></button>
+    <button type="button" class="pub-filter-btn" data-filter="2026" aria-pressed="false">2026 <span class="pub-filter-count">6</span></button>
     <button type="button" class="pub-filter-btn" data-filter="2025" aria-pressed="false">2025 <span class="pub-filter-count">5</span></button>
     <button type="button" class="pub-filter-btn" data-filter="2024" aria-pressed="false">2024 <span class="pub-filter-count">2</span></button>
   </div>
@@ -115,6 +115,7 @@ stylesheets:
 
 <div id="full-publications" class="publication-view">
   <ul class="full-publication-list">
+    <li data-year="2026" data-lead="false"><span class="pub-list-badge">ILE</span> <span class="pub-list-badge pub-list-badge--acc">Accepted</span> <span class="pub-list-title">AI-Supported Project-Based Learning: Contrasting AI-Related and Collaboration Self-Report Patterns</span><br><span class="pub-list-authors">Gong, Y., <strong>Wang, M.</strong>, Yu, Y., Wang, Z., Chen, Q., &amp; Gu, H. (2026).</span> <span class="pub-list-note"><em>Interactive Learning Environments</em>. Accepted (in press). <span class="pub-list-metric">(JCR Q1, IF = 6.7)</span></span></li>
     <li data-year="2026" data-lead="false"><span class="pub-list-badge">EAIT</span> <span class="pub-list-badge pub-list-badge--acc">Accepted</span> <span class="pub-list-title">Investigating the effectiveness and boundary conditions of generative AI scaffolding in science game-based learning</span><br><span class="pub-list-authors">Gong, Y., <strong>Wang, M.</strong>, Li, W., Gu, H., Peng, H., Chi, H., &amp; Qian, Y. (2026).</span> <span class="pub-list-note"><em>Education and Information Technologies</em>. Accepted (in press). <span class="pub-list-metric">(JCR Q1, IF = 7.2)</span></span></li>
     <li data-year="2026" data-lead="true"><span class="pub-list-badge">npj DM</span> <span class="pub-list-badge pub-list-badge--pub">Published</span> <span class="pub-list-title">Intervention fidelity and competency translation of serious games in pharmacy education: a scoping umbrella review</span><br><span class="pub-list-authors">Yu, Y.<sup>†</sup>, <strong>Wang, M.<sup>†</sup></strong>, Gong, Y., Zhang, D., Wu, F., &amp; Gu, H. (2026).</span> <span class="pub-list-note"><em>npj Digital Medicine</em>. <span class="pub-list-metric">(<sup>†</sup>Co-first author; IF = 18.0)</span></span> <span class="pub-list-links"><a href="https://doi.org/10.1038/s41746-026-03182-4" target="_blank" rel="noopener">[Link]</a></span></li>
     <li data-year="2026" data-lead="false"><span class="pub-list-badge">CSSCI</span> <span class="pub-list-title">What Should Education Be in the Intelligent Era? A Review of the 2026 World Digital Education Conference</span><br><span class="pub-list-authors">Zhai, X., <strong>Wang, M.</strong>, Cheng, L., &amp; Zhao, C. (2026).</span> <span class="pub-list-note"><em>Open Education Research</em>, 32(3), 59-66. <span class="pub-list-metric">(CSSCI, Composite IF = 11.401)</span></span> <span class="pub-list-links"><a href="https://openedu.sou.edu.cn/frontsite/series_details.aspx?id=2800" target="_blank" rel="noopener">[Link]</a></span></li>
@@ -136,16 +137,16 @@ stylesheets:
   <h2 id="projects">Projects</h2>
   <div class="project-filter-bar" role="group" aria-label="Filter projects by category">
     <button type="button" class="project-filter-btn is-active" data-filter="all" aria-pressed="true">All <span class="pub-filter-count">16</span></button>
-    <button type="button" class="project-filter-btn" data-filter="live" aria-pressed="false">Live Platforms &amp; Releases <span class="pub-filter-count">5</span></button>
-    <button type="button" class="project-filter-btn" data-filter="indie" aria-pressed="false">Games &amp; Open-Source Tools <span class="pub-filter-count">5</span></button>
-    <button type="button" class="project-filter-btn" data-filter="wip" aria-pressed="false">In Progress <span class="pub-filter-count">6</span></button>
+    <button type="button" class="project-filter-btn" data-filter="live" aria-pressed="false">Live Platforms &amp; Games <span class="pub-filter-count">7</span></button>
+    <button type="button" class="project-filter-btn" data-filter="indie" aria-pressed="false">Indie &amp; Open-Source <span class="pub-filter-count">4</span></button>
+    <button type="button" class="project-filter-btn" data-filter="wip" aria-pressed="false">In Progress <span class="pub-filter-count">5</span></button>
   </div>
 </div>
 
 <div class="project-group" data-group="live" id="projects-live">
   <div class="project-group__head">
-    <h3><span class="project-group__num">01</span>Live Platforms &amp; Commercial Releases</h3>
-    <span class="project-group__desc">Released Steam title and production web platforms for research and education</span>
+    <h3><span class="project-group__num">01</span>Live Platforms &amp; Releases</h3>
+    <span class="project-group__desc">Steam releases, web-playable games, and production platforms for research and education</span>
   </div>
   <div class="project-grid project-grid--live">
 
@@ -161,11 +162,51 @@ stylesheets:
         <div>
           <div class="project-title-row">
             <strong>Waiting for an Egg</strong>
-            <span class="project-status project-status--sale">Now on Steam · v2.6</span>
+            <span class="project-status project-status--sale">Now on Steam · v2.9</span>
           </div>
-          <p class="project-tagline">Pixel-art desktop academic pasture on Steam — now officially on sale (continuously updated to v2.6).</p>
-          Eight scholarly pixel chicks mirror your typing and mouse clicks in real time, featuring a bottom-bar pasture and compact typing deck, graduated alumni drop-in visits, interactive seasonal effects (winter scarves, sakura petals, typing fireflies), 16-bit storybook pixel backdrops, four gacha machines with 40 collectible relics, research workbench, focus timer, and notes—100% local.
-          <div class="project-actions"><b><i>Game Project</i></b> <a href="https://store.steampowered.com/app/4145110/__Waiting_for_an_Egg/" target="_blank" rel="noopener">[Steam Store]</a></div>
+          <p class="project-tagline">Pixel-art desktop academic pasture on Steam — officially released and updated to v2.9 (selected for Steam Desktop Companion Fest 2027).</p>
+          Eight scholarly pixel chicks tap along with your local typing rhythm (zero text logging), featuring three screen-edge layouts with 6 free desk skins, warm dark-mode workbench, ambience presets &amp; offline local music, chick wardrobe/memories &amp; alumni visits, interactive rainy umbrellas &amp; annual pixel memoir cards, 40 collectible relics, and 5-language support.
+          <div class="project-actions"><b><i>Steam Game</i></b> <a href="https://store.steampowered.com/app/4145110/__Waiting_for_an_Egg/" target="_blank" rel="noopener">[Steam Store]</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card" id="word-egg-workshop">
+      <div class="publication-row">
+        <div class="pub-media-rotator" data-interval="4500">
+          <img src="/images/project-wordegg-battle-20261219.webp" alt="Waiting for a Word Egg: pinball roguelike combo salvo and interactive pegboard" width="1440" height="810" loading="lazy" decoding="async">
+          <img src="/images/project-wordegg-lobby-20261219.webp" alt="Waiting for a Word Egg: lobby with 16 curated wordbooks, 6 playable chicks, and 8 physics boards" width="1440" height="810" loading="lazy" decoding="async">
+          <img src="/images/project-wordegg-talent-20261219.webp" alt="Waiting for a Word Egg: 18-node pixel Tree of Life talent progression" width="1440" height="810" loading="lazy" decoding="async">
+          <img src="/images/project-wordegg-focus-20261219.webp" alt="Waiting for a Word Egg: Focus Study Desk with FSRS review, 3-track ambient mixer, and Word Radio" width="1440" height="810" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <div class="project-title-row">
+            <strong>Waiting for a Word Egg</strong>
+            <span class="project-status project-status--soon">Steam Review · Demo Ready</span>
+          </div>
+          <p class="project-tagline">A pixel-art pinball roguelike vocabulary game in the <em>Waiting for an Egg</em> universe (Steam store under review; full &amp; demo builds ready).</p>
+          Every mastered English word fires a physical word egg onto an interactive pegboard—combining 16 wordbooks (15,715+ offline neural voices), FSRS spaced repetition, 8 build archetypes, 8 physics boards, 6 playable chicks, an 18-node pixel talent tree, article-to-deck extraction, Focus Study Desk &amp; Word Radio, fully offline with controller support.<br>
+          <b><i>Steam Game · Roguelike</i></b>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card" id="sanguo-sandtable">
+      <div class="publication-row">
+        <div class="pub-media-rotator" data-interval="4500">
+          <img src="/images/project-sanguo-title-20261219.webp" alt="Three Kingdoms Sandtable: night-candle title map with seven campaign seals" width="1440" height="810" loading="lazy" decoding="async">
+          <img src="/images/project-sanguo-guandu-20261219.webp" alt="Three Kingdoms Sandtable: Battle of Guandu Wuchao raid chronicle theater" width="1440" height="810" loading="lazy" decoding="async">
+          <img src="/images/project-sanguo-jieting-20261219.webp" alt="Three Kingdoms Sandtable: Jieting sandbox with source-cited biography and character kinship links" width="1440" height="810" loading="lazy" decoding="async">
+          <img src="/images/project-sanguo-xiangfan-20261219.webp" alt="Three Kingdoms Sandtable: ink-map theme showing the Xiangfan campaign chronicle" width="1440" height="810" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <div class="project-title-row">
+            <strong>Three Kingdoms Sandtable</strong>
+            <span class="project-status project-status--live">Play on Web · v1.0.1</span>
+          </div>
+          <p class="project-tagline">Free Three Kingdoms historical tabletop sandbox built with Godot (live on HTML5 Web &amp; itch.io, v1.0.1).</p>
+          Features 693 historical figures with source-cited biographies, 89 locations, 72 starting scenarios, 7 curated campaign chronicles (35 camera-choreographed acts), and 14 alternate-history rewrite prompts—with three traditional paper themes, a snapshot archive cabinet, and side-by-side comparison poster exports.<br>
+          <b><i>Web &amp; Indie Game</i></b> <a href="https://sanguo.349050532.xyz" target="_blank" rel="noopener">[Play on Web]</a> <a href="https://charmpoint.itch.io/sanguo-sandtable" target="_blank" rel="noopener">[itch.io]</a>
         </div>
       </div>
     </div>
@@ -252,25 +293,9 @@ stylesheets:
 <div class="project-group" data-group="indie" id="projects-indie">
   <div class="project-group__head">
     <h3><span class="project-group__num">02</span>Indie Games &amp; Open-Source Tools</h3>
-    <span class="project-group__desc">Educational games, offline strategy sandbox, and local-first open-source integrations</span>
+    <span class="project-group__desc">Educational games and local-first open-source workflow integrations</span>
   </div>
   <div class="project-grid project-grid--indie">
-
-    <div class="project-card" id="sanguo-sandtable">
-      <div class="publication-row">
-        <div class="pub-media-rotator" data-interval="4500">
-          <img src="/images/project-sanguo-overview.webp" alt="Three Kingdoms Sandtable: Guandu scenario map with stationed character cards" width="1440" height="900" loading="lazy" decoding="async">
-          <img src="/images/project-sanguo-characters.webp" alt="Three Kingdoms Sandtable: character search, biographies, and reference attributes" width="1405" height="507" loading="lazy" decoding="async">
-        </div>
-        <div>
-          <strong>Three Kingdoms Sandtable</strong><br>
-          <i>An offline, single-player Godot sandbox inspired by childhood games with Three Kingdoms character cards.</i><br>
-          Arrange 90 characters across six starting scenarios, decide their movements, factions, and battle outcomes, and preserve your own Three Kingdoms story through named snapshots and chronicles.<br>
-          <b><i>Open-source Game</i></b> <a href="https://github.com/minkaiwang/sanguo-sandtable" target="_blank" rel="noopener">[GitHub]</a> <a href="https://github.com/minkaiwang/sanguo-sandtable/releases" target="_blank" rel="noopener">[Windows]</a>
-          <small class="project-credit">Code licensed under MIT; see the repository for historical-source and asset credits.</small>
-        </div>
-      </div>
-    </div>
 
     <div class="project-card">
       <div class="publication-row">
@@ -347,21 +372,6 @@ stylesheets:
     <span class="project-group__desc">Experimental applications and serious games currently in active development</span>
   </div>
   <div class="project-grid project-grid--wip">
-
-    <div class="project-card project-card--wip">
-      <div class="publication-row">
-        <div class="pub-media-rotator" data-compact="true">
-          <img src="/images/project-wip-wordegg-20261208.webp" alt="Waiting for an Egg: Word Egg Workshop pixel-art preview" width="1280" height="720" loading="lazy" decoding="async">
-        </div>
-        <div>
-          <div class="project-title-row">
-            <strong>Word Egg Workshop</strong>
-            <span class="project-status project-status--wip">In Progress</span>
-          </div>
-          <p class="wip-desc">An English vocabulary learning game prototype set in the <em>Waiting for an Egg</em> pixel pasture universe.</p>
-        </div>
-      </div>
-    </div>
 
     <div class="project-card project-card--wip">
       <div class="publication-row">

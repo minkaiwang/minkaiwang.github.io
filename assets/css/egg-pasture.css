@@ -1246,14 +1246,14 @@ html[data-theme="night"] .project-group__num {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .project-grid--indie {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.project-grid--indie > .project-card:nth-child(-n+3) { grid-column: span 2; }
-.project-grid--indie > .project-card:nth-child(n+4) { grid-column: span 3; }
 .project-grid--wip {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 18px;
 }
+.project-grid--wip > .project-card:nth-child(-n+3) { grid-column: span 2; }
+.project-grid--wip > .project-card:nth-child(n+4) { grid-column: span 3; }
 
 .project-card {
   background: var(--card-bg);
@@ -1339,9 +1339,15 @@ html[data-theme="night"] .project-card { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.
   background: #fdf0c8;
   border: 1px solid #e4c070;
 }
+.project-status--soon {
+  color: #6b3f07;
+  background: #faecc4;
+  border: 1px solid #ddb763;
+}
 html[data-theme="night"] .project-status--sale { color: #8ef0bd; background: #173427; border-color: #3a7558; }
 html[data-theme="night"] .project-status--live { color: #9cd6f0; background: #182b39; border-color: #3a6782; }
 html[data-theme="night"] .project-status--wip { color: #f5ce73; background: #332a18; border-color: #7b6332; }
+html[data-theme="night"] .project-status--soon { color: #f7d27c; background: #332917; border-color: #826733; }
 
 .pub-media-rotator { background: #efe7d5; }
 html[data-theme="night"] .pub-media-rotator { background: #141925; }
@@ -1440,8 +1446,8 @@ html[data-theme="night"] .publication-row b {
   .intro-highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-grid--indie,
   .project-grid--wip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .project-grid--indie > .project-card:nth-child(-n+3),
-  .project-grid--indie > .project-card:nth-child(n+4) { grid-column: auto; }
+  .project-grid--wip > .project-card:nth-child(-n+3),
+  .project-grid--wip > .project-card:nth-child(n+4) { grid-column: auto; }
 }
 @media (max-width: 640px) {
   .intro-highlights { grid-template-columns: 1fr 1fr; gap: 9px; }

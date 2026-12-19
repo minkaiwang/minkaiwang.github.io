@@ -406,6 +406,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const applyState = (animate = false) => {
       document.documentElement.dataset.cvMode = currentMode;
+      document.documentElement.dataset.cvTab = currentTab;
       if (cvModeBtn) {
         cvModeBtn.setAttribute('aria-pressed', String(currentMode === 'all'));
         cvModeBtn.classList.toggle('is-all', currentMode === 'all');
@@ -426,6 +427,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
       updatePager();
+      window.dispatchEvent(new CustomEvent('cv:statechange', { detail: { mode: currentMode, tab: currentTab } }));
       window.dispatchEvent(new Event('resize'));
     };
 

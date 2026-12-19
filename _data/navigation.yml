@@ -1,27 +1,21 @@
 main:
-  - title: "经历"
+  - title: "履历与教学"
     url: "/#experience"
 
-  - title: "论文"
+  - title: "学术论文"
     url: "/#publications"
 
-  - title: "项目"
+  - title: "项目与作品"
     url: "/#projects"
 
-  - title: "科研"
+  - title: "科研项目"
     url: "/#grants"
-
-  - title: "荣誉"
-    url: "/#awards"
 
   - title: "服务与交流"
     url: "/#services"
 
-  - title: "教学"
-    url: "/#teaching"
-
 en:
-  - title: "Experience"
+  - title: "Background"
     url: "/en/#experience"
 
   - title: "Publications"
@@ -33,11 +27,5 @@ en:
   - title: "Research"
     url: "/en/#grants"
 
-  - title: "Awards"
-    url: "/en/#awards"
-
-  - title: "Services"
+  - title: "Service"
     url: "/en/#services"
-
-  - title: "Teaching"
-    url: "/en/#teaching"

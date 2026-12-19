@@ -20,6 +20,8 @@ document.addEventListener("DOMContentLoaded", function () {
   }).filter(function (section, index, all) {
     return section && all.indexOf(section) === index;
   });
+  var tabToNavId = { profile: "experience", publications: "publications", projects: "projects", grants: "grants", services: "services" };
+  var allTrackedSections = Array.prototype.slice.call(document.querySelectorAll("[data-cv-tab]"));
   var sectionPositions = [];
   var navigationFrame = 0;
   var navigationNeedsMeasure = true;
@@ -80,27 +82,32 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function updatePageNavigation() {
     navigationFrame = 0;
-    var visibleSections = sections.filter(function (s) {
-      var tabWrap = s.closest("[data-cv-tab]");
-      return !tabWrap || !tabWrap.hidden;
-    });
-    if (navigationNeedsMeasure) {
-      sectionPositions = visibleSections.map(function (section) { return section.getBoundingClientRect().top + window.scrollY; });
-      navigationNeedsMeasure = false;
-    }
     var activeId = "";
-    var markerOffset = Math.max(140, Math.min(360, window.innerHeight * 0.42));
-    var marker = window.scrollY + markerOffset;
+    if (document.documentElement.dataset.cvMode === "tabs") {
+      activeId = tabToNavId[document.documentElement.dataset.cvTab] || "experience";
+    } else {
+      var tracked = allTrackedSections.length ? allTrackedSections : sections;
+      if (navigationNeedsMeasure) {
+        sectionPositions = tracked.map(function (section) { return section.getBoundingClientRect().top + window.scrollY; });
+        navigationNeedsMeasure = false;
+      }
+      var markerOffset = Math.max(140, Math.min(360, window.innerHeight * 0.42));
+      var marker = window.scrollY + markerOffset;
 
-    visibleSections.forEach(function (section, index) {
-      if (sectionPositions[index] <= marker) activeId = section.id;
-    });
+      tracked.forEach(function (section, index) {
+        if (sectionPositions[index] <= marker) {
+          activeId = section.dataset && section.dataset.cvTab ? (tabToNavId[section.dataset.cvTab] || section.id) : section.id;
+        }
+      });
 
-    if (!activeId && visibleSections.length && document.documentElement.dataset.cvMode === "tabs") {
-      activeId = visibleSections[0].id;
-    }
-    if (visibleSections.length && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
-      activeId = visibleSections[visibleSections.length - 1].id;
+      if (!activeId && tracked.length) {
+        var first = tracked[0];
+        activeId = first.dataset && first.dataset.cvTab ? (tabToNavId[first.dataset.cvTab] || first.id) : first.id;
+      }
+      if (tracked.length && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        var last = tracked[tracked.length - 1];
+        activeId = last.dataset && last.dataset.cvTab ? (tabToNavId[last.dataset.cvTab] || last.id) : last.id;
+      }
     }
 
     if (activeId !== previousActiveId) {
@@ -128,10 +135,11 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   window.addEventListener("scroll", scheduleNavigation, { passive: true });
   window.addEventListener("resize", measureNavigation);
+  window.addEventListener("cv:statechange", measureNavigation);
   window.addEventListener("load", measureNavigation, { once: true });
   if (document.fonts) document.fonts.ready.then(measureNavigation);
   new ResizeObserver(measureNavigation).observe(document.body);
   updatePageNavigation();
 });
 </script>
-<script src="/assets/js/pub_media_rotator.js?v=20261212a" defer></script>
+<script src="/assets/js/pub_media_rotator.js?v=20261219a" defer></script>
