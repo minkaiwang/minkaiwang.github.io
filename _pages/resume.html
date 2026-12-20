@@ -163,10 +163,14 @@ sitemap: false
 
     .summary-grid {
       display: grid;
-      grid-template-columns: 60mm 1fr;
-      gap: 5.5mm;
+      grid-template-columns: 62.5mm 1fr;
+      gap: 5mm;
       margin-top: 4.8mm;
       align-items: start;
+    }
+
+    .nowrap {
+      white-space: nowrap;
     }
 
     section {
@@ -175,8 +179,8 @@ sitemap: false
     }
 
     .panel {
-      padding: 3.9mm 3.8mm;
-      margin-bottom: 4.3mm;
+      padding: 4.1mm 3.4mm;
+      margin-bottom: 4.5mm;
       background: #ffffff;
       border: 1px solid #e3dac6;
       border-radius: 6px;
@@ -248,27 +252,29 @@ sitemap: false
     }
 
     .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4.5px;
       padding-left: 0;
       list-style: none;
     }
 
     .chips li {
       margin: 0;
-      padding: 2px 6px;
+      padding: 2.5px 2px;
       color: #2c4a3c;
       background: #f4f1e6;
       border: 1px solid #dfd5be;
-      border-radius: 3px;
-      font-size: 7.3pt;
+      border-radius: 3.5px;
+      font-size: 7.05pt;
       font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
     }
 
     .item {
-      margin-bottom: 2.4mm;
-      padding-bottom: 1.85mm;
+      margin-bottom: 2.65mm;
+      padding-bottom: 2.05mm;
       border-bottom: 1px solid #ece7db;
     }
 
@@ -281,37 +287,38 @@ sitemap: false
     .item-title {
       display: block;
       color: #171b22;
-      font-size: 7.9pt;
+      font-size: 7.25pt;
       font-weight: 800;
-      line-height: 1.32;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
     }
 
     .meta {
       display: block;
       margin-top: 1px;
       color: #616872;
-      font-size: 7.25pt;
-      line-height: 1.3;
+      font-size: 7.2pt;
+      line-height: 1.32;
     }
 
     .sidebar-awards {
       padding-left: 3.8mm;
-      font-size: 7.75pt;
-      line-height: 1.44;
+      font-size: 7.55pt;
+      line-height: 1.46;
     }
     .sidebar-awards li {
-      margin-bottom: 1.8mm;
+      margin-bottom: 2mm;
     }
     .sidebar-awards li:last-child { margin-bottom: 0; }
 
     .pub-list {
       padding-left: 4.8mm;
-      font-size: 8.1pt;
+      font-size: 8.05pt;
       line-height: 1.41;
     }
 
     .pub-list li {
-      margin-bottom: 1.6mm;
+      margin-bottom: 1.55mm;
     }
     .pub-list li:last-child { margin-bottom: 0; }
 
@@ -368,19 +375,19 @@ sitemap: false
 
     .practice-box {
       margin-top: 2mm;
-      padding: 2.4mm 3mm;
+      padding: 2.5mm 2.8mm;
       background: #faf8f2;
       border: 1px solid #e3dac6;
       border-radius: 5px;
-      font-size: 7.55pt;
-      line-height: 1.38;
+      font-size: 7.15pt;
+      line-height: 1.42;
     }
     .practice-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.9mm 4.5mm;
-      margin-top: 1.2mm;
-      padding-left: 3.6mm;
+      gap: 1.1mm 4.6mm;
+      margin-top: 1.3mm;
+      padding-left: 3.2mm;
     }
     .practice-grid li { margin-bottom: 0; }
 
@@ -424,7 +431,7 @@ sitemap: false
 
     .resume-teaching-grid {
       display: grid;
-      grid-template-columns: 1.12fr 1.12fr 0.76fr;
+      grid-template-columns: 1.06fr 1.22fr 0.72fr;
       gap: 4.5mm;
       align-items: start;
     }
@@ -612,10 +619,10 @@ sitemap: false
           <ul class="compact-list">
             <li><strong>《等一个蛋》</strong>（Steam 已开售，v2.9）：自研像素风桌面学术牧场，入选 2027 Steam 桌面伴侣节，支持 8 家出版社小鸡伴打、暖暗夜工作台、离线轻音乐、校友串门、年报卡与 5 语种。</li>
             <li><strong>《等一个蛋 · 词蛋工坊》</strong>（Steam 审核中 · Demo 就绪）：同世界观像素风弹珠肉鸽背词游戏，融合 16 本词书（1.57 万+ 离线读音）、FSRS 记忆曲线、8 大流派、18 节点天赋树与专注屋电台。</li>
-            <li><strong>《三国推演志》</strong>（sanguo.349050532.xyz，v1.0.1）：Godot 免费网页/itch.io 三国案头兵图沙盘，含 693 位史载人物、89 城、72 开局、7 卷典藏战史（35 幕）与同镜双案对照出图。</li>
-            <li><strong>等一个蛋 · 研审台</strong>（review.science-hub.cn）：课题组专属学术研审与阅稿协作社区，支持多轮次送审、2D/3D 牧场与羊皮纸批注、科研诚信签署及 10 套免费投稿信 Word 模板库。</li>
-            <li><strong>未来教育棱镜 &amp; 未来教育枢纽</strong>（radar.science-hub.cn / science-hub.cn）：参与设计/开发的学术情报知识图谱（3.66 万+ 学者、88 核刊、4,209 篇 C 刊文献）与 K-12 全学科互动创作平台。</li>
-            <li><strong>数字竞技潜能测评系统</strong>（esports-data.online，服务全球 16 国）：参与设计/开发的电竞与人机协同测评平台，涵盖 12 项体验任务、CBTI 趣味人格与三维专业测评反馈。</li>
+            <li><strong>《三国推演志》</strong>（<span class="nowrap">sanguo.349050532.xyz</span>，v1.0.1）：基于 Godot 的免费<span class="nowrap">网页 / itch.io</span> 三国案头兵图沙盘，含 693 位史载人物、89 城、72 开局、7 卷典藏战史（35 幕）与同镜双案对照出图。</li>
+            <li><strong>等一个蛋 · 研审台</strong>（<span class="nowrap">review.science-hub.cn</span>）：课题组专属学术研审与阅稿协作社区，支持多轮次送审、2D/3D 牧场与羊皮纸批注、科研诚信签署及 10 套免费投稿信 Word 模板库。</li>
+            <li><strong>未来教育棱镜 &amp; 未来教育枢纽</strong>（<span class="nowrap">radar.science-hub.cn</span> / <span class="nowrap">science-hub.cn</span>）：参与设计/开发的学术情报知识图谱（3.66 万+ 学者、88 核刊、4,209 篇 C 刊文献）与 K-12 全学科互动创作平台。</li>
+            <li><strong>数字竞技潜能测评系统</strong>（<span class="nowrap">esports-data.online</span>，服务全球 16 国）：参与设计/开发的电竞与人机协同测评平台，涵盖 12 项体验任务、CBTI 趣味人格与三维专业测评反馈。</li>
             <li><strong>开源与在研孵化</strong>：爱弥斯学术桌宠、WeddingSeats 婚礼排座与 3D 抽奖、《小树芽出发》《百年穿梭机》及 5 项在研原型（松一下 3D、Esporter、奇幻墙来了等）。</li>
           </ul>
         </div>
@@ -638,7 +645,7 @@ sitemap: false
               <li>中小学研学申报优化与实践课程（2025–2026）</li>
               <li>吉利汽车工业科创实践教育基地（2024–2025）</li>
               <li>动作技能 / 数智园林智能学习空间（2023–2025）</li>
-              <li>中央电教馆“学科课程中的德育”案例（2022–2024）</li>
+              <li>中央电教馆“学科德育”教学案例（2022–2024）</li>
               <li>成长博物馆：虚实融合四美育人空间（2022–2024）</li>
             </ul>
           </div>
@@ -668,12 +675,12 @@ sitemap: false
               <em>Computers &amp; Education Open</em>、<em>Computers &amp; Education: X Reality</em>、<em>Discover Sustainability</em>、<em>Frontiers in Rehabilitation Sciences</em>、<em>Data in Brief</em>、<em>SoftwareX</em>、<em>Discover Psychology</em>、<em>Computers in Human Behavior: Artificial Humans</em>、<em>International Journal of Educational Research Open</em>、<em>Discover Artificial Intelligence</em>、<em>Social Sciences &amp; Humanities Open</em>。
             </div>
           </div>
-          <div class="two-col" style="margin-top: 2mm; padding-top: 1.8mm; border-top: 1px dashed #d8ceb8;">
+          <div class="two-col" style="grid-template-columns: 1.08fr 0.92fr; gap: 4.5mm; margin-top: 2.2mm; padding-top: 2mm; border-top: 1px dashed #d8ceb8;">
             <div>
-              <strong>其他专业服务</strong>：微信公众号“数字游戏学习研究”负责人；深度参编《浙江省数字教育发展蓝皮书》与《浙江省新型综合实践教育场所发展报告》。
+              <strong>其他专业服务</strong>：微信公众号“数字游戏学习研究”负责人；参编《浙江省数字教育发展蓝皮书》与《浙江省新型综合实践教育场所发展报告》。
             </div>
             <div>
-              <strong>会议与行业交流（8 项）</strong>：联合国大学澳门 AI 大会（2026）、全球南方国家 AI 素养共创营（培训保障）、第 20 届亚运会电竞国家集训队（科研保障）、中国教育技术学术大会（会议保障）、濮院电竞峰会、“科技+电竞”亚洲青年领袖沙龙、AG 电竞华东总部启用仪式、全国首届 AI 赋能跨学科 PBL 会议（2024）。
+              <strong>会议与行业交流（8 项）</strong>：联合国大学澳门 AI 大会（2026）、全球南方国家 AI 素养共创营（培训保障）、第 20 届亚运会电竞国家集训队（科研保障）、中国教育技术学术大会（会议保障）、濮院电竞峰会、<span class="nowrap">“科技+电竞”</span>亚洲青年领袖沙龙、AG 电竞华东总部启用仪式、全国首届 AI 赋能跨学科 PBL 会议（2024）。
             </div>
           </div>
         </div>

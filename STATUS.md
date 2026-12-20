@@ -1,15 +1,15 @@
 # 当前状态
 
 - 项目：`D:\learning\minkaiwang\minkaiwang.github.io`，Jekyll 个人学术主页。
-- 当前任务（2026-12-19，资源版本 `20261219a`，PDF 版本 `20261219a`）：
+- 当前任务（2026-12-19，资源版本 `20261219a`，PDF 版本 `20261219b`）：
   - ① **顶栏导航与五栏切换台 1:1 严格对齐**：将 `_data/navigation.yml` 中英文顶栏由原先 7 项精简对齐为与五栏卡片完全同名、同序的 5 项（中文 `履历与教学 | 学术论文 | 项目与作品 | 科研项目 | 服务与交流`，英文 `Background | Publications | Projects | Research | Service`）；升级 `_includes/home-enhancements.html` 与 `assets/js/pub_media_rotator.js`（`cv:statechange` 同步事件），分栏模式下顶栏高亮与当前激活卡片严格 1:1 锁定，全景模式下滚动亦归并至 5 大栏目，保留 `#awards` / `#teaching` 旧锚点兼容。
   - ② **新增录用论文（总数 12 → 13 篇）**：顶部新增 *Interactive Learning Environments* 录用论文《AI-Supported Project-Based Learning: Contrasting AI-Related and Collaboration Self-Report Patterns》（Gong, Y., **Wang, M.**, Yu, Y., Wang, Z., Chen, Q., & Gu, H., 2026；`ILE` + `Accepted` 徽章，SSCI JCR Q1，IF = 6.7），中英文页（含筛选 `全部 13 / 2026 6`）、切换台徽章与 PDF 简历同步。
   - ③ **三大游戏作品更新与排位升级（总计 16 项：上线 7 · 开源 4 · 在研 5）**：
     - `《等一个蛋》` 更新至 **`Steam 已开售 · v2.9`**，补充入选 2027 Steam 桌面伴侣节、暖暗夜工作台、一键氛围与离线本地轻音乐、衣橱/记忆/校友串门、拎小鸡与雨天荷叶伞互动、桌角回忆录像素年报卡与 5 语种支持；
     - `《等一个蛋 · 词蛋工坊》` 由在研孵化正式提拔至「01 已上线平台与商业发行」第 2 位（状态 `Steam 审核中 · Demo 就绪`），新增 4 张 1440×810 Steam 实机 WebP 图（`project-wordegg-{battle,lobby,talent,focus}-20261219.webp`）；
     - `《三国推演志》` 升级至 **`网页直玩 · v1.0.1`** 并提拔至「01」第 3 位，更新为 693 人 / 89 城 / 72 开局 / 7 卷典藏（35 幕）/ 14 路改写题与三套古籍纸面，新增 4 张 1440×810 实机 WebP 图（`project-sanguo-{title,guandu,jieting,xiangfan}-20261219.webp`），撤除已私有的旧 GitHub 链接并改为公网直玩入口 `https://sanguo.349050532.xyz` 与 `https://charmpoint.itch.io/sanguo-sandtable`；同步将「02 独立游戏与开源工具（4 项）」改为 2×2 网格、「03 在研孵化（5 项）」改为 3+2 均衡网格。
-  - ④ **4 套 WOFF2 字体重建与两页排满 A4 PDF 重生成**：重建 `egg-display-cn.woff2` 与 `egg-body-{regular,medium,bold}.woff2`（全数真 `wOF2` 头）；重排 `_pages/resume.html` 纳入第 13 篇论文与最新项目，导出 `files/Minkai_Wang_Resume_CN.pdf` 并同步至 `docs/files/`（`236,747` 字节，严格 2 页 A4，饱满度 91.8% / 93.6%，清理全部导出元数据与 XMP）。
-- 当前阶段：经用户确认提交并推送至 `main` 上线。
+  - ④ **4 套 WOFF2 字体重建与两页排满 A4 PDF 重生成 + 印刷级微排版精修（`20261219b`）**：重建 `egg-display-cn.woff2` 与 `egg-body-{regular,medium,bold}.woff2`（全数真 `wOF2` 头）；重排 `_pages/resume.html` 纳入第 13 篇论文与最新项目，将「研究关键词」升级为严格两行 3×2 等宽网格，顺手消除「浙大智慧绿洲—网龙电竞国际教育联合研发中心」单字换行、「硕士阶段」孤字、`JCR Q2, IF=2.9` 悬垂行、项目网址跨行截断、「其他专业服务」单字孤行、「“科技+电竞”」断词及「支教」孤行；导出 `files/Minkai_Wang_Resume_CN.pdf` 并同步至 `docs/files/`（`234,707` 字节，严格 2 页 A4，饱满度 91.2% / 92.8%，清理全部导出元数据与 XMP）。
+- 当前阶段：经用户确认提交并推送至 `main` 上线（PDF 版本 `20261219b`）。
 - 上一线上基线：`1f2ba8c`（2026-12-12 31 刊分级目录 + 两页排满 PDF + 4 项项目更新，Pages 工作流 `48977611850` 成功）。
 - 2026-12-12 完成（提交 `1f2ba8c`，资源版本 `20261212a`，PDF 版本 `20261212a`）：
   - ① **项目巡检与实机图文同步**：同步《等一个蛋》至 `Steam 已开售 · v2.6`（校友串门、四季小鸡互动彩蛋、16-bit 绘本像素背景）；更新「未来教育棱镜」新版首页截图（`project-prism-home-20261212.webp`）及 3.66 万+ 学者 / 672 高校 / 9,019 认证师资 / 88 核心刊 / 4,209 C 刊 / 1,466 课题与 35 秒互动带练、组会 Markdown 周报口径；更新「数字竞技潜能测评系统」新版首页截图（`project-assessment-home-20261212.webp`）及已服务全球 16 国与 CBTI（12 题+3 小游戏）口径；「等一个蛋 · 研审台」补充 10 套免费投稿信 Word 模板库。
