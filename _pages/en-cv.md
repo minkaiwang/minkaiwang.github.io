@@ -8,7 +8,7 @@ seo_title: "Full Academic CV · Minkai Wang"
 description: "Minkai Wang's full academic CV featuring education, 13 publications, 18 projects & games, 15 grants, 31 peer-reviewed journals, and teaching experience."
 stylesheets:
   - /assets/css/home.css?v=20261125c
-  - /assets/css/egg-pasture.css?v=20261222f
+  - /assets/css/egg-pasture.css?v=20261222g
   - /assets/css/research-motion.css?v=20261222c
 ---
 
@@ -757,5 +757,5 @@ stylesheets:
 </section>
 {% include cv-pager.html %}
 <script src="/assets/js/research-home.js?v=20261208a" defer></script>
-<script src="/assets/js/research-controls.js?v=20261222f" defer></script>
+<script src="/assets/js/research-controls.js?v=20261222g" defer></script>
 <script src="/assets/js/research-gallery.js?v=20261222a" defer></script>

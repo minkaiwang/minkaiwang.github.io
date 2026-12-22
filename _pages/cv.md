@@ -6,7 +6,7 @@ seo_title: "完整学术简历 CV · 王珉锴 Minkai Wang"
 description: "王珉锴的完整学术简历（CV），包含教育研究经历、13 篇论文成果、18 项软件与游戏作品、15 项科研项目、31 本国际期刊审稿与教学公益经历。"
 stylesheets:
   - /assets/css/home.css?v=20261125c
-  - /assets/css/egg-pasture.css?v=20261222f
+  - /assets/css/egg-pasture.css?v=20261222g
   - /assets/css/research-motion.css?v=20261222c
 ---
 
@@ -765,5 +765,5 @@ stylesheets:
 </section>
 {% include cv-pager.html %}
 <script src="/assets/js/research-home.js?v=20261208a" defer></script>
-<script src="/assets/js/research-controls.js?v=20261222f" defer></script>
+<script src="/assets/js/research-controls.js?v=20261222g" defer></script>
 <script src="/assets/js/research-gallery.js?v=20261222a" defer></script>

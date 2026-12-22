@@ -403,10 +403,36 @@ document.addEventListener('DOMContentLoaded', function () {
     else if (wanted) resumeAudioContext();
     syncSpectrum();
   });
+  const motionToggleBtn = settings.querySelector('[data-motion-toggle]');
+  function syncMotionButton() {
+    if (!motionToggleBtn) return;
+    const isReduced = reducedMotion.matches;
+    const isOn = !isReduced && root.dataset.motion !== 'paused';
+    motionToggleBtn.classList.toggle('is-on', isOn);
+    motionToggleBtn.disabled = isReduced;
+    motionToggleBtn.setAttribute('aria-pressed', String(isOn));
+    if (isReduced) {
+      motionToggleBtn.textContent = english ? 'Reduced' : '系统减弱';
+    } else {
+      motionToggleBtn.textContent = isOn ? (english ? 'On' : '开启') : (english ? 'Off' : '已关');
+    }
+  }
+  if (motionToggleBtn) {
+    motionToggleBtn.addEventListener('click', function () {
+      if (reducedMotion.matches) return;
+      const nextPaused = root.dataset.motion !== 'paused';
+      root.dataset.motion = nextPaused ? 'paused' : 'full';
+      save('nightcity-effects', nextPaused ? 'off' : 'on');
+      syncMotionButton();
+      root.dispatchEvent(new CustomEvent('homepage:motionchange'));
+    });
+  }
   function syncMotion() {
     if (!motionEnabled()) clearThemeMotion();
+    syncMotionButton();
     syncSpectrum();
   }
+  syncMotionButton();
   root.addEventListener('homepage:motionchange', syncMotion);
   reducedMotion.addEventListener('change', syncMotion);
 

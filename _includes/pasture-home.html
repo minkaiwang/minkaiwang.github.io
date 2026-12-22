@@ -33,7 +33,8 @@
 
     <!-- Row 2: Centerpiece Wide 16-bit Pixel Panorama Stage (with Perched Desktop Companion Chick) -->
     <div class="panorama-wrap">
-      <button type="button" class="hero-meadow-chick" id="hero-meadow-chick" aria-label="{% if is_en %}Say hi to the pixel chick{% else %}和牧场小鸡打招呼{% endif %}" title="{% if is_en %}Click me to hop!{% else %}点我跳跃！{% endif %}">
+      <button type="button" class="hero-meadow-chick" id="hero-meadow-chick" aria-label="{% if is_en %}Say hi to the pixel chick{% else %}和牧场小鸡打招呼{% endif %}" title="{% if is_en %}Click me to hop!{% else %}点我跳跃掉落金蛋！{% endif %}">
+        <span class="hero-meadow-chick__fx" id="hero-chick-fx" aria-hidden="true"></span>
         <span class="hero-meadow-chick__tip" id="hero-chick-tip" aria-live="polite">{% if is_en %}{{ default_ms.chick_name_en }}{% else %}{{ default_ms.chick_name_zh }}{% endif %}</span>
         <span class="hero-meadow-chick__sprite" id="hero-chick-sprite" style="background-image: url('{{ base_path }}{{ default_ms.chick_sprite }}');"></span>
       </button>
@@ -43,6 +44,7 @@
           <img class="yearbook__img is-current" id="yearbook-img-a" src="{{ base_path }}{{ default_ms.image }}" alt="{% if is_en %}{{ default_ms.year }} {{ default_ms.title_en }}{% else %}{{ default_ms.year }} {{ default_ms.title_zh }}{% endif %}" width="1440" height="810">
           <img class="yearbook__img is-standby" id="yearbook-img-b" src="{{ base_path }}{{ default_ms.image }}" alt="" aria-hidden="true" width="1440" height="810">
         </div>
+        <canvas class="panorama-fx-canvas" id="panorama-fx-canvas" aria-hidden="true"></canvas>
 
       <!-- Subtle Horizon Scrim + Editorial Caption + Interactive Timeline Scrub Bar -->
       <div class="panorama-hud">

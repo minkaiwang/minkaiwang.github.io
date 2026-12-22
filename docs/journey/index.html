@@ -138,9 +138,10 @@
 
 <!-- end custom head snippets -->
 
-    <link rel="stylesheet" href="/assets/css/pasture-studio.css?v=20261222f">
+    <link rel="stylesheet" href="/assets/css/pasture-studio.css?v=20261222g">
   </head>
   <body class="studio-body">
+    <canvas class="margin-ambient-canvas" id="margin-ambient-canvas" aria-hidden="true"></canvas>
     
 
 
@@ -195,6 +196,10 @@
           <button class="music-mute" type="button" aria-pressed="false" aria-label="静音背景音乐" title="静音背景音乐"><i class="fas fa-volume-low" aria-hidden="true"></i></button>
           <input id="music-volume" type="range" min="0" max="100" value="25" aria-label="背景音乐音量">
           <output class="music-volume-value" for="music-volume">25%</output>
+        </div>
+        <div class="music-motion-row">
+          <span class="music-motion-label"><i class="fas fa-leaf" aria-hidden="true"></i>场景飘落动效</span>
+          <button type="button" class="music-motion-btn is-on" data-motion-toggle aria-pressed="true">开启</button>
         </div>
       </div>
     </details>
@@ -404,8 +409,8 @@
       </div>
     </footer>
 
-    <script src="/assets/js/research-controls.js?v=20261222f" defer></script>
-    <script src="/assets/js/pasture-studio.js?v=20261222f" defer></script>
+    <script src="/assets/js/research-controls.js?v=20261222g" defer></script>
+    <script src="/assets/js/pasture-studio.js?v=20261222g" defer></script>
     
   </body>
 </html>

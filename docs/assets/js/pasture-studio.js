@@ -13,6 +13,530 @@
   "use strict";
 
   const isEn = (document.documentElement.lang || "").toLowerCase().startsWith("en");
+  const reducedMotionMQ = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  function isMotionActive() {
+    if (reducedMotionMQ && reducedMotionMQ.matches) return false;
+    const m = document.documentElement.dataset.motion;
+    return m !== "paused" && m !== "reduced";
+  }
+  function isMusicPlaying() {
+    const w = document.querySelector(".music-widget");
+    return !!(w && w.dataset.state === "playing");
+  }
+
+  // =========================================================================
+  // 0B. Shared 16-bit Pixel Storybook Seasonal Atmosphere Engine
+  //     (Powers Home Panorama, /journey/ 5 Seasonal Plates, & Watercolor Margins)
+  // =========================================================================
+  function createSeasonState(season, w, h, isNight, scale) {
+    const mobile = window.innerWidth <= 720;
+    const density = (scale || 1) * (mobile ? 0.52 : 1);
+    const pts = [];
+    const effective = (season === "meadow" && isNight) ? "meadow-night" : season;
+
+    if (effective === "meadow") {
+      // Sunlit golden dust motes + drifting dandelion seeds + 2-3 fluttering pixel butterflies
+      const motes = Math.max(8, Math.round(16 * density));
+      for (let i = 0; i < motes; i++) {
+        pts.push({
+          kind: "mote",
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: 0.14 + Math.random() * 0.22,
+          vy: -0.08 - Math.random() * 0.16,
+          s: i % 3 === 0 ? 3 : 2,
+          ph: Math.random() * Math.PI * 2,
+          spd: 0.035 + Math.random() * 0.03
+        });
+      }
+      const seeds = Math.max(4, Math.round(9 * density));
+      for (let i = 0; i < seeds; i++) {
+        pts.push({
+          kind: "dandelion",
+          x: Math.random() * w,
+          y: Math.random() * h * 0.82,
+          vx: 0.34 + Math.random() * 0.38,
+          vy: -0.06 + Math.random() * 0.18,
+          s: 2,
+          ph: Math.random() * Math.PI * 2,
+          spd: 0.042 + Math.random() * 0.025
+        });
+      }
+      const bflies = mobile ? 1 : Math.max(2, Math.round(3 * (scale || 1)));
+      for (let i = 0; i < bflies; i++) {
+        pts.push({
+          kind: "butterfly",
+          x: w * (0.14 + Math.random() * 0.72),
+          y: h * (0.24 + Math.random() * 0.50),
+          vx: (i % 2 === 0 ? 1 : -1) * (0.52 + Math.random() * 0.36),
+          vy: 0,
+          ph: Math.random() * Math.PI * 2,
+          flap: Math.random() * Math.PI * 2,
+          tint: i % 3 === 0 ? "#ffd84d" : i % 3 === 1 ? "#fff4c8" : "#ffb774"
+        });
+      }
+    } else if (effective === "meadow-night") {
+      // Glowing pixel fireflies + twinkling sky stars + occasional shooting star
+      const flies = Math.max(9, Math.round(18 * density));
+      for (let i = 0; i < flies; i++) {
+        pts.push({
+          kind: "firefly",
+          x: Math.random() * w,
+          y: h * 0.22 + Math.random() * h * 0.72,
+          vx: (Math.random() - 0.5) * 0.32,
+          vy: -0.10 - Math.random() * 0.22,
+          ph: Math.random() * Math.PI * 2,
+          spd: 0.045 + Math.random() * 0.035,
+          mint: i % 4 === 0
+        });
+      }
+      const stars = Math.max(8, Math.round(16 * density));
+      for (let i = 0; i < stars; i++) {
+        pts.push({
+          kind: "star",
+          x: Math.random() * w,
+          y: Math.random() * h * 0.44,
+          s: i % 3 === 0 ? 2 : 1,
+          ph: Math.random() * Math.PI * 2,
+          spd: 0.04 + Math.random() * 0.04
+        });
+      }
+    } else if (effective === "canal") {
+      // Rising dusk lantern embers + shimmering canal water glints
+      const lanterns = Math.max(8, Math.round(16 * density));
+      for (let i = 0; i < lanterns; i++) {
+        pts.push({
+          kind: "lantern",
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.22,
+          vy: -0.24 - Math.random() * 0.30,
+          s: i % 4 === 0 ? 4 : 3,
+          ph: Math.random() * Math.PI * 2,
+          spd: 0.045 + Math.random() * 0.03
+        });
+      }
+      const glints = Math.max(6, Math.round(13 * density));
+      for (let i = 0; i < glints; i++) {
+        pts.push({
+          kind: "glint",
+          x: Math.random() * w,
+          y: h * 0.64 + Math.random() * h * 0.32,
+          w: 6 + (i % 4) * 3,
+          ph: Math.random() * Math.PI * 2,
+          spd: 0.055 + Math.random() * 0.04
+        });
+      }
+    } else if (effective === "bamboo") {
+      // Diagonal drifting 2-tone pixel bamboo leaves + soft jade sun flecks
+      const leaves = Math.max(8, Math.round(16 * density));
+      for (let i = 0; i < leaves; i++) {
+        pts.push({
+          kind: "bamboo",
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: -0.42 - Math.random() * 0.42,
+          vy: 0.32 + Math.random() * 0.38,
+          s: 2 + (i % 2),
+          ph: Math.random() * Math.PI * 2,
+          spd: 0.05 + Math.random() * 0.03
+        });
+      }
+      const flecks = Math.max(4, Math.round(8 * density));
+      for (let i = 0; i < flecks; i++) {
+        pts.push({
+          kind: "mote",
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: -0.10,
+          vy: 0.06,
+          s: 2,
+          ph: Math.random() * Math.PI * 2,
+          spd: 0.035,
+          jade: true
+        });
+      }
+    } else if (effective === "sakura") {
+      // Swaying 2-tone stepped pixel sakura petals
+      const petals = Math.max(11, Math.round(22 * density));
+      for (let i = 0; i < petals; i++) {
+        pts.push({
+          kind: "sakura",
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: -0.36 - Math.random() * 0.42,
+          vy: 0.34 + Math.random() * 0.42,
+          s: i % 3 === 0 ? 3 : 2,
+          ph: Math.random() * Math.PI * 2,
+          spd: 0.05 + Math.random() * 0.035,
+          deep: i % 3 === 0
+        });
+      }
+    } else {
+      // 2018 Starry Outpost: twinkling pixel cross-stars + outpost sparks + shooting stars
+      const stars = Math.max(12, Math.round(24 * density));
+      for (let i = 0; i < stars; i++) {
+        pts.push({
+          kind: "star",
+          x: Math.random() * w,
+          y: Math.random() * h * 0.68,
+          s: i % 4 === 0 ? 2 : 1,
+          ph: Math.random() * Math.PI * 2,
+          spd: 0.04 + Math.random() * 0.05
+        });
+      }
+      const sparks = Math.max(4, Math.round(7 * density));
+      for (let i = 0; i < sparks; i++) {
+        pts.push({
+          kind: "lantern",
+          x: w * (0.2 + Math.random() * 0.6),
+          y: h * (0.62 + Math.random() * 0.36),
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -0.22 - Math.random() * 0.24,
+          s: 2,
+          ph: Math.random() * Math.PI * 2,
+          spd: 0.06
+        });
+      }
+    }
+
+    return {
+      season,
+      effective,
+      isNight: !!isNight,
+      w,
+      h,
+      pts,
+      meteor: null,
+      nextMeteorAt: performance.now() + 2600 + Math.random() * 3200
+    };
+  }
+
+  function stepAndDrawSeason(ctx, st, ts, pointer) {
+    ctx.clearRect(0, 0, st.w, st.h);
+    ctx.imageSmoothingEnabled = false;
+
+    const hasPtr = pointer && pointer.active;
+    const px = hasPtr ? pointer.x : -999;
+    const py = hasPtr ? pointer.y : -999;
+
+    for (let i = 0; i < st.pts.length; i++) {
+      const p = st.pts[i];
+      p.ph += p.spd || 0.05;
+
+      if (p.kind === "star") {
+        const a = 0.22 + 0.72 * (0.5 + 0.5 * Math.sin(p.ph));
+        const rx = Math.round(p.x);
+        const ry = Math.round(p.y);
+        ctx.fillStyle = `rgba(255, 249, 224, ${a.toFixed(2)})`;
+        ctx.fillRect(rx, ry, 2, 2);
+        if (p.s > 1 && a > 0.55) {
+          ctx.fillStyle = `rgba(255, 246, 206, ${(a * 0.65).toFixed(2)})`;
+          ctx.fillRect(rx - 2, ry, 6, 2);
+          ctx.fillRect(rx, ry - 2, 2, 6);
+        }
+        continue;
+      }
+
+      if (p.kind === "glint") {
+        const a = 0.08 + 0.52 * Math.max(0, Math.sin(p.ph));
+        ctx.fillStyle = `rgba(255, 224, 146, ${a.toFixed(2)})`;
+        ctx.fillRect(Math.round(p.x), Math.round(p.y), p.w, 2);
+        continue;
+      }
+
+      if (p.kind === "butterfly") {
+        p.flap += 0.24;
+        p.x += p.vx;
+        p.y += Math.sin(p.ph * 1.4) * 0.62;
+        if (p.x < -20) { p.x = st.w + 14; p.y = st.h * (0.22 + Math.random() * 0.50); }
+        if (p.x > st.w + 20) { p.x = -14; p.y = st.h * (0.22 + Math.random() * 0.50); }
+        const rx = Math.round(p.x);
+        const ry = Math.round(p.y);
+        const open = Math.sin(p.flap) > 0;
+        // Soft warm shadow rim for crisp legibility against bright sunlit sky
+        ctx.fillStyle = "rgba(74, 52, 24, 0.38)";
+        if (open) {
+          ctx.fillRect(rx - 6, ry - 3, 5, 5);
+          ctx.fillRect(rx + 2, ry - 3, 5, 5);
+        } else {
+          ctx.fillRect(rx - 3, ry - 4, 3, 6);
+          ctx.fillRect(rx + 1, ry - 4, 3, 6);
+        }
+        ctx.fillStyle = p.tint;
+        if (open) {
+          ctx.fillRect(rx - 5, ry - 3, 4, 3);
+          ctx.fillRect(rx + 2, ry - 3, 4, 3);
+          ctx.fillRect(rx - 4, ry + 1, 3, 2);
+          ctx.fillRect(rx + 2, ry + 1, 3, 2);
+        } else {
+          ctx.fillRect(rx - 2, ry - 4, 2, 5);
+          ctx.fillRect(rx + 1, ry - 4, 2, 5);
+        }
+        ctx.fillStyle = "rgba(58, 40, 18, 0.88)";
+        ctx.fillRect(rx, ry - 2, 1, 5);
+        continue;
+      }
+
+      // Apply subtle localized pointer breeze swirl on interactive Home panorama
+      let bvx = 0;
+      let bvy = 0;
+      if (hasPtr) {
+        const dx = p.x - px;
+        const dy = p.y - py;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < 9600 && d2 > 4) {
+          const push = (1 - Math.sqrt(d2) / 98) * 1.15;
+          bvx = (dx / Math.sqrt(d2)) * push + (pointer.vx || 0) * 0.08;
+          bvy = (dy / Math.sqrt(d2)) * push * 0.65;
+        }
+      }
+
+      p.x += p.vx + Math.sin(p.ph) * (p.kind === "sakura" ? 0.45 : 0.24) + bvx;
+      p.y += p.vy + bvy;
+
+      if (p.x < -12) p.x = st.w + 8;
+      if (p.x > st.w + 12) p.x = -8;
+      if (p.y < -12) p.y = st.h + 8;
+      if (p.y > st.h + 12) p.y = -8;
+
+      const rx = Math.round(p.x);
+      const ry = Math.round(p.y);
+      const pulse = 0.5 + 0.5 * Math.sin(p.ph);
+
+      if (p.kind === "mote") {
+        const a = 0.34 + 0.46 * pulse;
+        ctx.fillStyle = p.jade
+          ? `rgba(182, 238, 178, ${(a * 0.38).toFixed(2)})`
+          : `rgba(255, 232, 148, ${(a * 0.34).toFixed(2)})`;
+        ctx.fillRect(rx - 2, ry - 2, p.s + 4, p.s + 4);
+        ctx.fillStyle = p.jade
+          ? `rgba(218, 252, 212, ${a.toFixed(2)})`
+          : `rgba(255, 248, 206, ${a.toFixed(2)})`;
+        ctx.fillRect(rx, ry, p.s, p.s);
+      } else if (p.kind === "dandelion") {
+        const a = 0.68 + 0.28 * pulse;
+        ctx.fillStyle = `rgba(116, 100, 68, ${(a * 0.26).toFixed(2)})`;
+        ctx.fillRect(rx - 2, ry - 3, 5, 4);
+        ctx.fillStyle = `rgba(255, 253, 244, ${a.toFixed(2)})`;
+        ctx.fillRect(rx - 2, ry - 2, 5, 2);
+        ctx.fillRect(rx - 1, ry - 3, 3, 1);
+        ctx.fillStyle = `rgba(210, 198, 166, ${(a * 0.84).toFixed(2)})`;
+        ctx.fillRect(rx, ry, 1, 3);
+        ctx.fillRect(rx - 1, ry + 2, 1, 2);
+      } else if (p.kind === "firefly") {
+        const a = 0.24 + 0.72 * pulse;
+        const glow = p.mint ? "142, 242, 192" : "255, 216, 98";
+        const core = p.mint ? "214, 255, 232" : "255, 249, 214";
+        ctx.fillStyle = `rgba(${glow}, ${(a * 0.28).toFixed(2)})`;
+        ctx.fillRect(rx - 3, ry - 3, 8, 8);
+        ctx.fillStyle = `rgba(${glow}, ${(a * 0.58).toFixed(2)})`;
+        ctx.fillRect(rx - 1, ry - 1, 4, 4);
+        ctx.fillStyle = `rgba(${core}, ${a.toFixed(2)})`;
+        ctx.fillRect(rx, ry, 2, 2);
+      } else if (p.kind === "lantern") {
+        const a = 0.42 + 0.48 * pulse;
+        ctx.fillStyle = `rgba(255, 170, 64, ${(a * 0.32).toFixed(2)})`;
+        ctx.fillRect(rx - 2, ry - 2, p.s + 4, p.s + 4);
+        ctx.fillStyle = `rgba(255, 196, 88, ${a.toFixed(2)})`;
+        ctx.fillRect(rx, ry, p.s, p.s);
+        ctx.fillStyle = `rgba(255, 248, 212, ${a.toFixed(2)})`;
+        ctx.fillRect(rx, ry, Math.max(1, p.s - 1), Math.max(1, p.s - 1));
+      } else if (p.kind === "bamboo") {
+        const a = 0.56 + 0.32 * pulse;
+        const flip = Math.sin(p.ph) > 0;
+        ctx.fillStyle = `rgba(74, 152, 92, ${a.toFixed(2)})`;
+        ctx.fillRect(rx, ry, 4, 2);
+        ctx.fillRect(rx + (flip ? -2 : 2), ry + 2, 4, 2);
+        ctx.fillStyle = `rgba(154, 224, 150, ${(a * 0.9).toFixed(2)})`;
+        ctx.fillRect(rx + 1, ry, 2, 1);
+      } else if (p.kind === "sakura") {
+        const a = 0.66 + 0.30 * pulse;
+        const flip = Math.sin(p.ph * 1.2) > 0;
+        ctx.fillStyle = p.deep
+          ? `rgba(238, 128, 166, ${a.toFixed(2)})`
+          : `rgba(248, 168, 196, ${a.toFixed(2)})`;
+        ctx.fillRect(rx, ry, p.s + 2, p.s);
+        ctx.fillStyle = `rgba(255, 232, 242, ${(a * 0.96).toFixed(2)})`;
+        ctx.fillRect(rx + (flip ? p.s : -1), ry + 1, 2, 2);
+      }
+    }
+
+    // Occasional pixel shooting star on starry night scenes
+    if (st.effective === "meadow-night" || st.effective === "stars") {
+      if (!st.meteor && ts > st.nextMeteorAt) {
+        st.meteor = {
+          x: st.w * (0.28 + Math.random() * 0.62),
+          y: st.h * (0.06 + Math.random() * 0.20),
+          vx: -6.5 - Math.random() * 3.0,
+          vy: 2.3 + Math.random() * 1.3,
+          life: 1
+        };
+      }
+      if (st.meteor) {
+        const m = st.meteor;
+        m.x += m.vx;
+        m.y += m.vy;
+        m.life -= 0.042;
+        if (m.life <= 0) {
+          st.meteor = null;
+          st.nextMeteorAt = ts + 4200 + Math.random() * 4200;
+        } else {
+          for (let seg = 0; seg < 6; seg++) {
+            const sa = m.life * (1 - seg * 0.16);
+            if (sa <= 0) break;
+            ctx.fillStyle = `rgba(255, 250, 226, ${sa.toFixed(2)})`;
+            ctx.fillRect(
+              Math.round(m.x - m.vx * seg * 0.45),
+              Math.round(m.y - m.vy * seg * 0.45),
+              seg === 0 ? 3 : 2,
+              seg === 0 ? 3 : 2
+            );
+          }
+        }
+      }
+    }
+  }
+
+  // =========================================================================
+  // 0C. Watercolor ZJU Campus Margins Ambient Breeze (Strictly Outside Folio!)
+  // =========================================================================
+  (function initMarginAmbient() {
+    const canvas = document.getElementById("margin-ambient-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let W = 0;
+    let H = 0;
+    let sheetLeft = 0;
+    let sheetRight = 0;
+    let leaves = [];
+    let scrollBoost = 0;
+    let lastScrollY = window.scrollY;
+    let rafId = 0;
+    let lastTick = 0;
+
+    function seedMargin() {
+      const isNight = document.documentElement.dataset.theme === "night";
+      leaves = [];
+      const count = isNight ? 18 : 16;
+      for (let i = 0; i < count; i++) {
+        const onLeft = i % 2 === 0;
+        const bandW = Math.max(40, onLeft ? sheetLeft : (W - sheetRight));
+        const x = onLeft ? Math.random() * bandW : sheetRight + Math.random() * bandW;
+        leaves.push({
+          onLeft,
+          x,
+          y: Math.random() * H,
+          vx: isNight ? (Math.random() - 0.5) * 0.25 : (onLeft ? 0.16 : -0.16) + (Math.random() - 0.5) * 0.14,
+          vy: isNight ? -0.14 - Math.random() * 0.20 : 0.30 + Math.random() * 0.34,
+          ph: Math.random() * Math.PI * 2,
+          spd: 0.032 + Math.random() * 0.025,
+          size: i % 3 === 0 ? 4 : 3,
+          tone: i % 3
+        });
+      }
+    }
+
+    function resizeMargin() {
+      W = window.innerWidth;
+      H = window.innerHeight;
+      const bodyRect = document.body.getBoundingClientRect();
+      sheetLeft = Math.max(0, Math.floor(bodyRect.left));
+      sheetRight = Math.min(W, Math.ceil(bodyRect.right));
+      const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (W > 1280) seedMargin();
+    }
+
+    function drawMargin(ts) {
+      rafId = 0;
+      if (document.hidden || !isMotionActive() || W <= 1280 || (sheetLeft < 24 && W - sheetRight < 24)) {
+        ctx.clearRect(0, 0, W, H);
+        return;
+      }
+      if (ts - lastTick >= 33) {
+        lastTick = ts;
+        const isNight = document.documentElement.dataset.theme === "night";
+        scrollBoost *= 0.88;
+
+        ctx.clearRect(0, 0, W, H);
+        ctx.save();
+        // Clip strictly to the left & right watercolor wings — zero pixels ever cross onto the cotton-paper folio!
+        ctx.beginPath();
+        if (sheetLeft > 0) ctx.rect(0, 0, sheetLeft, H);
+        if (W - sheetRight > 0) ctx.rect(sheetRight, 0, W - sheetRight, H);
+        ctx.clip();
+        ctx.imageSmoothingEnabled = false;
+
+        for (let i = 0; i < leaves.length; i++) {
+          const p = leaves[i];
+          p.ph += p.spd;
+          p.x += p.vx + Math.sin(p.ph) * 0.28;
+          p.y += p.vy + scrollBoost;
+
+          const minX = p.onLeft ? -10 : sheetRight - 6;
+          const maxX = p.onLeft ? sheetLeft + 6 : W + 10;
+          if (p.y > H + 12) { p.y = -10; p.x = minX + 12 + Math.random() * Math.max(20, maxX - minX - 24); }
+          if (p.y < -12) { p.y = H + 10; p.x = minX + 12 + Math.random() * Math.max(20, maxX - minX - 24); }
+          if (p.x < minX) p.x = maxX - 6;
+          if (p.x > maxX) p.x = minX + 6;
+
+          // Softly feather opacity near the cotton-paper rim so leaves glide gently under the folio edge
+          const distEdge = p.onLeft ? (sheetLeft - p.x) : (p.x - sheetRight);
+          const edgeFade = Math.max(0, Math.min(1, distEdge / 20));
+          const pulse = 0.5 + 0.5 * Math.sin(p.ph);
+          const rx = Math.round(p.x);
+          const ry = Math.round(p.y);
+
+          if (isNight) {
+            const a = (0.22 + 0.66 * pulse) * edgeFade;
+            const col = p.tone === 0 ? "132, 232, 184" : "248, 206, 98";
+            ctx.fillStyle = `rgba(${col}, ${(a * 0.28).toFixed(2)})`;
+            ctx.fillRect(rx - 3, ry - 3, 8, 8);
+            ctx.fillStyle = `rgba(${col}, ${a.toFixed(2)})`;
+            ctx.fillRect(rx, ry, 2, 2);
+          } else {
+            const a = (0.58 + 0.32 * pulse) * edgeFade;
+            // Autumn ZJU ginkgo-gold & warm terracotta-apricot pixel leaves with subtle stem
+            const colors = ["216, 158, 42", "202, 118, 44", "236, 190, 78"];
+            ctx.fillStyle = `rgba(${colors[p.tone]}, ${a.toFixed(2)})`;
+            const flip = Math.sin(p.ph * 1.1) > 0;
+            ctx.fillRect(rx, ry, p.size + 2, p.size);
+            ctx.fillRect(rx + (flip ? 2 : -2), ry + 2, p.size + 1, p.size - 1);
+            ctx.fillStyle = `rgba(138, 84, 32, ${(a * 0.65).toFixed(2)})`;
+            ctx.fillRect(rx + (flip ? 1 : p.size + 1), ry - 1, 1, 2);
+          }
+        }
+        ctx.restore();
+      }
+      rafId = window.requestAnimationFrame(drawMargin);
+    }
+
+    function ensureMarginLoop() {
+      if (!rafId && !document.hidden && isMotionActive() && W > 1280) {
+        rafId = window.requestAnimationFrame(drawMargin);
+      } else if (!isMotionActive()) {
+        ctx.clearRect(0, 0, W, H);
+      }
+    }
+
+    resizeMargin();
+    ensureMarginLoop();
+    window.addEventListener("resize", () => { resizeMargin(); ensureMarginLoop(); }, { passive: true });
+    window.addEventListener("scroll", () => {
+      const dy = window.scrollY - lastScrollY;
+      lastScrollY = window.scrollY;
+      scrollBoost = Math.max(-1.6, Math.min(1.6, -dy * 0.035));
+    }, { passive: true });
+    document.addEventListener("visibilitychange", ensureMarginLoop);
+    document.documentElement.addEventListener("homepage:motionchange", ensureMarginLoop);
+    new MutationObserver(() => { seedMargin(); ensureMarginLoop(); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  })();
 
   // 0. Legacy bookmark compatibility: /#publications etc. -> /cv/#publications
   const legacyHashes = new Set([
@@ -67,12 +591,23 @@
           }
           return (parseInt(a.dataset.chronoIdx, 10) || 0) - (parseInt(b.dataset.chronoIdx, 10) || 0);
         });
+        let shownIdx = 0;
         sorted.forEach((row) => {
           let show = true;
           if (mode === "featured") show = row.dataset.featured === "true";
           else if (mode === "lead") show = row.dataset.lead === "true";
           else if (mode === "2026") show = row.dataset.year === "2026";
           row.hidden = !show;
+          row.classList.remove("is-filter-in");
+          if (show) {
+            row.classList.add("is-revealed");
+            if (isMotionActive()) {
+              row.style.setProperty("--filter-delay", Math.min(220, shownIdx * 32) + "ms");
+              void row.offsetWidth;
+              row.classList.add("is-filter-in");
+              shownIdx += 1;
+            }
+          }
           paperList.appendChild(row);
         });
       }
@@ -101,11 +636,22 @@
             b.classList.toggle("is-active", act);
             b.setAttribute("aria-selected", String(act));
           });
+          let shownIdx = 0;
           workCards.forEach((card) => {
             let show = true;
             if (mode === "featured") show = card.dataset.featured === "true";
             else if (mode !== "all") show = card.dataset.group === mode;
             card.hidden = !show;
+            card.classList.remove("is-filter-in");
+            if (show) {
+              card.classList.add("is-revealed");
+              if (isMotionActive()) {
+                card.style.setProperty("--filter-delay", Math.min(280, shownIdx * 34) + "ms");
+                void card.offsetWidth;
+                card.classList.add("is-filter-in");
+                shownIdx += 1;
+              }
+            }
           });
         });
       });
@@ -133,6 +679,8 @@
       const heroChickBtn = document.getElementById("hero-meadow-chick");
       const heroChickSprite = document.getElementById("hero-chick-sprite");
       const heroChickTip = document.getElementById("hero-chick-tip");
+      const heroChickFx = document.getElementById("hero-chick-fx");
+      const panoFxCanvas = document.getElementById("panorama-fx-canvas");
       let heroQuoteIdx = 0;
 
       // Preload all 5 milestone plates
@@ -141,11 +689,27 @@
         pre.src = m.image;
       });
 
+      function spawnHeroChickBurst() {
+        if (!heroChickFx || !isMotionActive()) return;
+        for (let i = 0; i < 7; i++) {
+          const sp = document.createElement("span");
+          const isEgg = i === 0;
+          sp.className = isEgg ? "hero-spark hero-spark--egg" : "hero-spark";
+          const ang = (Math.PI * 2 * i) / 7 - Math.PI * 0.5;
+          const dist = isEgg ? 34 : 20 + Math.random() * 14;
+          sp.style.setProperty("--dx", (Math.cos(ang) * dist).toFixed(1) + "px");
+          sp.style.setProperty("--dy", (Math.sin(ang) * dist - 12).toFixed(1) + "px");
+          heroChickFx.appendChild(sp);
+          window.setTimeout(() => sp.remove(), 650);
+        }
+      }
+
       if (heroChickBtn) {
         heroChickBtn.addEventListener("click", () => {
           heroChickBtn.classList.remove("is-hopping");
           void heroChickBtn.offsetWidth;
           heroChickBtn.classList.add("is-hopping");
+          spawnHeroChickBurst();
           window.setTimeout(() => heroChickBtn.classList.remove("is-hopping"), 540);
           const ms = milestones[activeMs];
           if (ms && heroChickTip) {
@@ -159,6 +723,75 @@
             }
           }
         });
+      }
+
+      // Live Seasonal Pixel Atmosphere inside Home Panorama Stage
+      let panoState = null;
+      let panoVisible = true;
+      let panoRaf = 0;
+      let panoLastTs = 0;
+      let lastHeroNoteAt = 0;
+      const panoPointer = { active: false, x: 0, y: 0, vx: 0 };
+
+      function syncPanoramaAtmosphere() {
+        if (!panoFxCanvas || !canvasEl) return;
+        const w = Math.max(300, Math.round(canvasEl.clientWidth || 1100));
+        const h = Math.max(180, Math.round(canvasEl.clientHeight || 460));
+        panoFxCanvas.width = w;
+        panoFxCanvas.height = h;
+        const ms = milestones[activeMs] || { season: "meadow" };
+        const isNight = document.documentElement.dataset.theme === "night";
+        panoState = createSeasonState(ms.season || "meadow", w, h, isNight, 1.15);
+      }
+
+      function tickPanoramaFx(ts) {
+        panoRaf = 0;
+        if (document.hidden || !panoVisible || !isMotionActive() || !panoFxCanvas) {
+          if (panoFxCanvas && !isMotionActive()) {
+            const c = panoFxCanvas.getContext("2d");
+            if (c) c.clearRect(0, 0, panoFxCanvas.width, panoFxCanvas.height);
+          }
+          return;
+        }
+        if (ts - panoLastTs >= 32) {
+          panoLastTs = ts;
+          if (!panoState) syncPanoramaAtmosphere();
+          const ctx = panoFxCanvas.getContext("2d");
+          if (ctx && panoState) stepAndDrawSeason(ctx, panoState, ts, panoPointer);
+          // Float a gentle golden musical note above the perched chick when BGM is playing!
+          if (heroChickFx && isMusicPlaying() && ts - lastHeroNoteAt > 1850) {
+            lastHeroNoteAt = ts;
+            const note = document.createElement("span");
+            note.className = "chick-note";
+            note.textContent = Math.random() > 0.45 ? "♪" : "♫";
+            heroChickFx.appendChild(note);
+            window.setTimeout(() => note.remove(), 2150);
+          }
+        }
+        panoRaf = window.requestAnimationFrame(tickPanoramaFx);
+      }
+
+      function ensurePanoramaLoop() {
+        if (!panoRaf && panoFxCanvas && panoVisible && !document.hidden && isMotionActive()) {
+          panoRaf = window.requestAnimationFrame(tickPanoramaFx);
+        } else if (panoFxCanvas && !isMotionActive()) {
+          const c = panoFxCanvas.getContext("2d");
+          if (c) c.clearRect(0, 0, panoFxCanvas.width, panoFxCanvas.height);
+        }
+      }
+
+      if (panoFxCanvas && canvasEl) {
+        syncPanoramaAtmosphere();
+        ensurePanoramaLoop();
+        if (typeof IntersectionObserver !== "undefined") {
+          new IntersectionObserver((entries) => {
+            panoVisible = !!(entries[0] && entries[0].isIntersecting);
+            ensurePanoramaLoop();
+          }, { threshold: 0.05 }).observe(canvasEl);
+        }
+        window.addEventListener("resize", () => { syncPanoramaAtmosphere(); ensurePanoramaLoop(); }, { passive: true });
+        document.addEventListener("visibilitychange", ensurePanoramaLoop);
+        document.documentElement.addEventListener("homepage:motionchange", ensurePanoramaLoop);
       }
 
       function showMilestone(idx, animate, syncPulse) {
@@ -233,12 +866,16 @@
           }
         }
 
+        if (typeof syncPanoramaAtmosphere === "function") {
+          syncPanoramaAtmosphere();
+          ensurePanoramaLoop();
+        }
         if (syncPulse !== false && typeof syncPulseToYear === "function") {
           syncPulseToYear(ms.year);
         }
       }
 
-      // Sync night-mode artwork when theme toggles on 2026
+      // Sync night-mode artwork & seasonal atmosphere when theme toggles
       new MutationObserver(() => {
         const ms = milestones[activeMs];
         if (ms && ms.image_night) {
@@ -246,6 +883,8 @@
           const cur = frontSlot === "a" ? imgA : imgB;
           if (cur) cur.src = isNight ? ms.image_night : ms.image;
         }
+        syncPanoramaAtmosphere();
+        ensurePanoramaLoop();
       }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
       if (prevBtn) prevBtn.addEventListener("click", () => showMilestone(activeMs - 1, true, true));
@@ -268,14 +907,32 @@
         });
       });
 
-      // Pointer hover soft-light tracking on postcard
+      // Pointer hover soft-light tracking + gentle breeze swirl + whisper-subtle parallax on panorama
       if (canvasEl) {
         canvasEl.addEventListener("pointermove", (ev) => {
           const rect = canvasEl.getBoundingClientRect();
-          const mx = ((ev.clientX - rect.left) / rect.width) * 100;
-          const my = ((ev.clientY - rect.top) / rect.height) * 100;
-          canvasEl.style.setProperty("--mx", mx.toFixed(1) + "%");
-          canvasEl.style.setProperty("--my", my.toFixed(1) + "%");
+          const relX = ev.clientX - rect.left;
+          const relY = ev.clientY - rect.top;
+          const nx = relX / Math.max(1, rect.width);
+          const ny = relY / Math.max(1, rect.height);
+          canvasEl.style.setProperty("--mx", (nx * 100).toFixed(1) + "%");
+          canvasEl.style.setProperty("--my", (ny * 100).toFixed(1) + "%");
+          panoPointer.vx = panoPointer.active ? (relX - panoPointer.x) : 0;
+          panoPointer.x = relX;
+          panoPointer.y = relY;
+          panoPointer.active = true;
+          if (layers && isMotionActive() && window.innerWidth > 860) {
+            layers.style.setProperty("--px", ((0.5 - nx) * 10).toFixed(1) + "px");
+            layers.style.setProperty("--py", ((0.5 - ny) * 6).toFixed(1) + "px");
+          }
+        });
+        canvasEl.addEventListener("pointerleave", () => {
+          panoPointer.active = false;
+          panoPointer.vx = 0;
+          if (layers) {
+            layers.style.setProperty("--px", "0px");
+            layers.style.setProperty("--py", "0px");
+          }
         });
       }
 
@@ -430,6 +1087,40 @@
       }
 
       renderPulseChart(false);
+
+      // Auto-trace output pulse curves smoothly the first time Section 03 enters the viewport
+      const pulseEl = document.getElementById("studio-pulse");
+      if (pulseEl && typeof IntersectionObserver !== "undefined" && isMotionActive()) {
+        let pulseTraced = false;
+        const pObs = new IntersectionObserver((entries) => {
+          if (!pulseTraced && entries[0] && entries[0].isIntersecting) {
+            pulseTraced = true;
+            renderPulseChart(true);
+            pObs.disconnect();
+          }
+        }, { threshold: 0.25 });
+        pObs.observe(pulseEl);
+      }
+
+      // Crisp 600ms cubic-out count-up on the 4-column hero academic ledger (13 / 18 / 15 / 31)
+      if (isMotionActive()) {
+        const statNums = Array.from(document.querySelectorAll(".ledger-stat strong"));
+        const targets = statNums.map((el) => parseInt(el.textContent, 10) || 0);
+        if (statNums.length && targets.some((n) => n > 0)) {
+          const startTs = performance.now();
+          const dur = 640;
+          function stepCount(now) {
+            const t = Math.min(1, (now - startTs) / dur);
+            const eased = 1 - Math.pow(1 - t, 3);
+            statNums.forEach((el, i) => {
+              el.textContent = String(t >= 1 ? targets[i] : Math.max(1, Math.round(targets[i] * eased)));
+            });
+            if (t < 1 && isMotionActive()) window.requestAnimationFrame(stepCount);
+            else statNums.forEach((el, i) => { el.textContent = String(targets[i]); });
+          }
+          window.requestAnimationFrame(stepCount);
+        }
+      }
 
       // ---------------------------------------------------------------------
       // Native Paper Modals (Products, Honors, About, Share)
@@ -1261,10 +1952,12 @@
       }
     }, { passive: true });
 
-    // Unified 30fps / 60fps animation loop for both the Center Pixel Trail and Seasonal Painting Particles
+    // Unified 30fps / 60fps animation loop for Center Pixel Trail + Handcrafted Seasonal Painting Particles
     const fxCanvases = Array.from(chapterList.querySelectorAll(".plate-fx-canvas"));
     const visibleSet = new Set();
     const fxStates = new Map();
+    const trailNotes = [];
+    let lastTrailNoteAt = 0;
 
     function initParticles(canvas) {
       const w = canvas.clientWidth || 480;
@@ -1272,22 +1965,11 @@
       canvas.width = Math.round(w);
       canvas.height = Math.round(h);
       const season = canvas.dataset.season || "meadow";
-      const count = season === "stars" ? 24 : 16;
-      const pts = [];
-      for (let i = 0; i < count; i++) {
-        pts.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          vx: season === "sakura" ? -0.45 - Math.random() * 0.4 : season === "bamboo" ? -0.35 - Math.random() * 0.35 : (Math.random() - 0.5) * 0.22,
-          vy: season === "canal" ? -0.22 - Math.random() * 0.28 : season === "sakura" || season === "bamboo" ? 0.32 + Math.random() * 0.42 : (Math.random() - 0.5) * 0.18,
-          s: season === "stars" ? 2 + (i % 2) : 3 + (i % 2),
-          ph: Math.random() * Math.PI * 2
-        });
-      }
-      fxStates.set(canvas, { season, pts, w, h });
+      const isNight = document.documentElement.dataset.theme === "night";
+      fxStates.set(canvas, createSeasonState(season, w, h, isNight, 0.85));
     }
 
-    if (!reduceMotion && fxCanvases.length) {
+    if (fxCanvases.length && typeof IntersectionObserver !== "undefined") {
       const fxObs = new IntersectionObserver((entries) => {
         entries.forEach((en) => {
           if (en.isIntersecting) {
@@ -1299,45 +1981,63 @@
         });
       }, { threshold: 0.05 });
       fxCanvases.forEach((c) => fxObs.observe(c));
+      new MutationObserver(() => {
+        fxStates.clear();
+        visibleSet.forEach((c) => initParticles(c));
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     }
 
     let lastFrame = 0;
     function tickJourney(ts) {
       if (!document.hidden) {
         const dt = lastFrame ? Math.min(50, ts - lastFrame) : 16;
+        const motionOn = isMotionActive();
         const activeMotion = Math.abs(targetChickY - chickY) > 0.4 || hopY < 0 || bursts.length > 0;
         if (activeMotion || ts - lastFrame >= 34) {
           lastFrame = ts;
           animClock += dt;
           renderTrailCanvas(ts);
 
-          if (!reduceMotion) {
+          // Spawn delicate floating pixel musical notes above the trail chick when BGM is playing!
+          if (motionOn && trailCanvas && window.innerWidth > 860 && isMusicPlaying() && ts - lastTrailNoteAt > 1700) {
+            lastTrailNoteAt = ts;
+            trailNotes.push({
+              x: pathX(chickY) + (Math.random() > 0.5 ? 20 : -20),
+              y: chickY - 46,
+              vy: -0.52,
+              ph: Math.random() * Math.PI * 2,
+              life: 1,
+              glyph: Math.random() > 0.45 ? "♪" : "♫"
+            });
+          }
+          if (trailCanvas && trailNotes.length && window.innerWidth > 860) {
+            const tctx = trailCanvas.getContext("2d");
+            if (tctx) {
+              const dpr = Math.min(2, window.devicePixelRatio || 1);
+              tctx.save();
+              tctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+              tctx.font = "700 14px Georgia, serif";
+              for (let i = trailNotes.length - 1; i >= 0; i--) {
+                const n = trailNotes[i];
+                n.ph += 0.08;
+                n.y += n.vy;
+                n.x += Math.sin(n.ph) * 0.45;
+                n.life -= 0.018;
+                if (n.life <= 0) { trailNotes.splice(i, 1); continue; }
+                tctx.fillStyle = `rgba(217, 138, 31, ${Math.min(0.95, n.life * 1.2).toFixed(2)})`;
+                tctx.fillText(n.glyph, Math.round(n.x), Math.round(n.y));
+              }
+              tctx.restore();
+            }
+          }
+
+          if (motionOn) {
             visibleSet.forEach((canvas) => {
-              const st = fxStates.get(canvas);
-              if (!st) return;
+              let st = fxStates.get(canvas);
+              if (!st) { initParticles(canvas); st = fxStates.get(canvas); }
               const ctx = canvas.getContext("2d");
-              if (!ctx) return;
-              ctx.clearRect(0, 0, st.w, st.h);
-              st.pts.forEach((p) => {
-                p.ph += 0.055;
-                if (st.season !== "stars") {
-                  p.x += p.vx + Math.sin(p.ph) * 0.22;
-                  p.y += p.vy;
-                  if (p.x < -8) p.x = st.w + 6;
-                  if (p.x > st.w + 8) p.x = -6;
-                  if (p.y < -8) p.y = st.h + 6;
-                  if (p.y > st.h + 8) p.y = -6;
-                }
-                const alpha = st.season === "stars"
-                  ? 0.28 + 0.62 * (0.5 + 0.5 * Math.sin(p.ph))
-                  : 0.42 + 0.36 * (0.5 + 0.5 * Math.sin(p.ph));
-                if (st.season === "sakura") ctx.fillStyle = `rgba(255, 198, 214, ${alpha.toFixed(2)})`;
-                else if (st.season === "bamboo") ctx.fillStyle = `rgba(148, 214, 146, ${alpha.toFixed(2)})`;
-                else if (st.season === "canal") ctx.fillStyle = `rgba(255, 204, 102, ${alpha.toFixed(2)})`;
-                else if (st.season === "stars") ctx.fillStyle = `rgba(255, 248, 214, ${alpha.toFixed(2)})`;
-                else ctx.fillStyle = `rgba(255, 232, 134, ${alpha.toFixed(2)})`;
-                ctx.fillRect(Math.round(p.x), Math.round(p.y), st.season === "sakura" || st.season === "bamboo" ? p.s + 2 : p.s, p.s);
-              });
+              if (!ctx || !st) return;
+              stepAndDrawSeason(ctx, st, ts, null);
             });
           }
         }
@@ -1458,4 +2158,41 @@
       window.setTimeout(() => input.focus(), 60);
     }
   }
+
+  // =========================================================================
+  // 4. Editorial Scroll Reveal Cascade (Graceful, Instant Above-the-Fold)
+  // =========================================================================
+  (function initEditorialReveals() {
+    if (!isMotionActive() || typeof IntersectionObserver === "undefined") return;
+    const targets = Array.from(document.querySelectorAll(
+      ".almanac-section .section-bar, .almanac-section .paper-entry:not([hidden]), .almanac-section .work-card:not([hidden]), .almanac-section .grant-row, .almanac-section .pulse-notebook, .almanac-section .honors-notebook"
+    ));
+    if (!targets.length) return;
+
+    const vh = window.innerHeight || 900;
+    targets.forEach((el) => {
+      el.classList.add("reveal-item");
+      const r = el.getBoundingClientRect();
+      if (r.top < vh * 0.94) {
+        el.classList.add("is-revealed");
+      }
+    });
+    document.documentElement.classList.add("motion-ready");
+
+    const revObs = new IntersectionObserver((entries) => {
+      let batch = 0;
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          en.target.style.setProperty("--reveal-delay", Math.min(200, batch * 42) + "ms");
+          en.target.classList.add("is-revealed");
+          revObs.unobserve(en.target);
+          batch += 1;
+        }
+      });
+    }, { threshold: 0.06, rootMargin: "0px 0px -24px 0px" });
+
+    targets.forEach((el) => {
+      if (!el.classList.contains("is-revealed")) revObs.observe(el);
+    });
+  })();
 })();

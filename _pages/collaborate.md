@@ -6,7 +6,7 @@ seo_title: "产品与合作 · 王珉锴 Minkai Wang"
 description: "王珉锴独立数字作品（《等一个蛋》《词蛋工坊》《三国推演志》）与严肃游戏、AI 教育课程、产学研团队联合对接入口。"
 stylesheets:
   - /assets/css/home.css?v=20261125c
-  - /assets/css/egg-pasture.css?v=20261222f
+  - /assets/css/egg-pasture.css?v=20261222g
   - /assets/css/research-motion.css?v=20261222c
 ---
 
@@ -187,7 +187,7 @@ stylesheets:
   </div>
 </section>
 
-<script src="/assets/js/research-controls.js?v=20261222f" defer></script>
+<script src="/assets/js/research-controls.js?v=20261222g" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   var nav = document.querySelector(".research-nav");

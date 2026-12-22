@@ -212,6 +212,11 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   background: #8fd0f2;
   overflow: hidden;
   flex-shrink: 0;
+  transition: transform 220ms var(--glide), border-color 180ms ease;
+}
+.almanac-brand:hover .almanac-brand__badge {
+  transform: rotate(-7deg) scale(1.07);
+  border-color: var(--color-accent);
 }
 .almanac-brand__badge img { width: 100%; height: 100%; image-rendering: pixelated; display: block; }
 .almanac-brand__text {
@@ -430,6 +435,55 @@ html[data-theme="night"] .almanac-nav .music-track-btn.is-active { color: #121a2
 .almanac-nav .music-volume-row .music-mute { border: 0; background: transparent; color: var(--color-ink); cursor: pointer; padding: 2px 4px; }
 .almanac-nav .music-volume-row input { width: 100%; accent-color: var(--color-accent); cursor: pointer; }
 .almanac-nav .music-volume-value { min-width: 32px; color: var(--color-muted); font-size: 11.5px; text-align: right; }
+.almanac-nav .music-motion-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--color-line);
+}
+.almanac-nav .music-motion-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.almanac-nav .music-motion-label > i { color: var(--color-accent); font-size: 11px; }
+.almanac-nav .music-motion-btn {
+  padding: 2px 10px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-muted);
+  font-family: var(--body-font);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.almanac-nav .music-motion-btn.is-on {
+  border-color: var(--color-accent);
+  background: var(--color-pine-soft);
+  color: var(--color-accent);
+}
+.almanac-nav .music-motion-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* Ambient Watercolor Margin Breeze Canvas (Draws strictly outside the 1240px cotton-paper folio) */
+.margin-ambient-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+@media (max-width: 1280px) {
+  .margin-ambient-canvas { display: none; }
+}
 
 /* Main Monograph Content Container */
 .almanac-main {
@@ -629,12 +683,25 @@ html[data-theme="night"] .panorama-stage {
 
 .yearbook__layers {
   position: absolute;
-  inset: 0;
+  inset: -8px;
   --side: 1;
-  transition: transform 0.9s var(--glide);
+  --px: 0px;
+  --py: 0px;
+  transform: translate3d(var(--px), var(--py), 0) scale(1.018);
+  transition: transform 0.72s var(--glide);
   transform-origin: var(--mx) var(--my);
 }
-.panorama-stage:hover .yearbook__layers { transform: scale(1.022); }
+.panorama-stage:hover .yearbook__layers {
+  transform: translate3d(var(--px), var(--py), 0) scale(1.032);
+}
+.panorama-fx-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
 .yearbook__layers[data-back="true"] { --side: -1; }
 
 .yearbook__img {
@@ -706,6 +773,48 @@ html[data-theme="night"] .panorama-stage {
   border: 0;
   background: transparent;
   cursor: pointer;
+}
+.hero-meadow-chick__fx {
+  position: absolute;
+  inset: -18px;
+  pointer-events: none;
+  overflow: visible;
+}
+@keyframes note-float-up {
+  0%   { opacity: 0; transform: translate(0, 6px) scale(0.75) rotate(-8deg); }
+  22%  { opacity: 0.95; transform: translate(-5px, -8px) scale(1) rotate(6deg); }
+  75%  { opacity: 0.78; transform: translate(6px, -28px) scale(1.04) rotate(-5deg); }
+  100% { opacity: 0; transform: translate(-2px, -42px) scale(0.9) rotate(4deg); }
+}
+.chick-note {
+  position: absolute;
+  right: 16px;
+  top: 12px;
+  color: var(--color-gold-bright);
+  font-family: var(--display-en);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 1px 4px rgba(30, 22, 10, 0.28);
+  animation: note-float-up 2.1s ease-out forwards;
+}
+.hero-spark {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--color-gold-bright);
+  box-shadow: 0 0 6px rgba(244, 194, 79, 0.65);
+  animation: spark-pop 620ms ease-out forwards;
+}
+.hero-spark--egg {
+  width: 18px;
+  height: 18px;
+  background: url("../../images/sprites/egg-top.png") center/contain no-repeat;
+  box-shadow: none;
+  image-rendering: pixelated;
 }
 .panorama-wrap {
   position: relative;
@@ -2414,15 +2523,52 @@ html[lang="en"] .story-heading { font-family: var(--display-en); font-weight: 50
   .works-row__cat { display: none; }
 }
 
+/* Subtle Editorial Scroll Reveal & Filter Entrance Motion */
+html.motion-ready .reveal-item {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 460ms var(--glide), transform 480ms var(--glide);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+html.motion-ready .reveal-item.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+@keyframes filter-pop {
+  from { opacity: 0; transform: translateY(10px) scale(0.988); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.is-filter-in {
+  animation: filter-pop 280ms var(--glide) both;
+  animation-delay: var(--filter-delay, 0ms);
+}
+
+html[data-motion="paused"] .margin-ambient-canvas,
+html[data-motion="paused"] .panorama-fx-canvas,
+html[data-motion="paused"] .plate-fx-canvas,
+html[data-motion="reduced"] .margin-ambient-canvas,
+html[data-motion="reduced"] .panorama-fx-canvas,
+html[data-motion="reduced"] .plate-fx-canvas { display: none !important; }
+html[data-motion="paused"] .reveal-item,
+html[data-motion="reduced"] .reveal-item { opacity: 1 !important; transform: none !important; transition: none !important; }
+html[data-motion="paused"] .hero-meadow-chick__sprite,
+html[data-motion="paused"] .chick-actor__sprite,
+html[data-motion="paused"] .is-filter-in { animation: none !important; }
+html[data-motion="paused"] .yearbook__layers { transform: none !important; }
+
 @media (prefers-reduced-motion: reduce) {
   .yearbook__img.is-incoming,
   .yearbook__img.is-outgoing,
   .panorama-caption.is-entering,
   .pulse-curves.is-tracing,
   .hero-meadow-chick__sprite,
-  .chick-actor__sprite { animation: none !important; }
+  .chick-actor__sprite,
+  .is-filter-in { animation: none !important; }
   .panorama-stage:hover .yearbook__layers,
   .work-card:hover .work-card__media img { transform: none; }
-  .plate-fx-canvas { display: none; }
+  .plate-fx-canvas,
+  .panorama-fx-canvas,
+  .margin-ambient-canvas { display: none !important; }
+  .reveal-item { opacity: 1 !important; transform: none !important; transition: none !important; }
   .story-art__mask img { opacity: 1 !important; filter: none !important; transform: none !important; }
 }

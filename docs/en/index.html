@@ -141,9 +141,10 @@
 
 <!-- end custom head snippets -->
 
-    <link rel="stylesheet" href="/assets/css/pasture-studio.css?v=20261222f">
+    <link rel="stylesheet" href="/assets/css/pasture-studio.css?v=20261222g">
   </head>
   <body class="studio-body">
+    <canvas class="margin-ambient-canvas" id="margin-ambient-canvas" aria-hidden="true"></canvas>
     
 
 
@@ -199,6 +200,10 @@
           <input id="music-volume" type="range" min="0" max="100" value="25" aria-label="Music volume">
           <output class="music-volume-value" for="music-volume">25%</output>
         </div>
+        <div class="music-motion-row">
+          <span class="music-motion-label"><i class="fas fa-leaf" aria-hidden="true"></i>Ambient FX</span>
+          <button type="button" class="music-motion-btn is-on" data-motion-toggle aria-pressed="true">On</button>
+        </div>
       </div>
     </details>
     <audio id="background-music" src="/assets/audio/pasture-morning.mp3" loop preload="metadata"></audio>
@@ -242,6 +247,7 @@
     <!-- Row 2: Centerpiece Wide 16-bit Pixel Panorama Stage (with Perched Desktop Companion Chick) -->
     <div class="panorama-wrap">
       <button type="button" class="hero-meadow-chick" id="hero-meadow-chick" aria-label="Say hi to the pixel chick" title="Click me to hop!">
+        <span class="hero-meadow-chick__fx" id="hero-chick-fx" aria-hidden="true"></span>
         <span class="hero-meadow-chick__tip" id="hero-chick-tip" aria-live="polite">Ph.D. Cap Chick</span>
         <span class="hero-meadow-chick__sprite" id="hero-chick-sprite" style="background-image: url('/images/sprites/chick-2026-springer.png');"></span>
       </button>
@@ -251,6 +257,7 @@
           <img class="yearbook__img is-current" id="yearbook-img-a" src="/images/egg-hero-desktop-v23.webp" alt="2026 Zhejiang University &amp; Academic Pasture" width="1440" height="810" />
           <img class="yearbook__img is-standby" id="yearbook-img-b" src="/images/egg-hero-desktop-v23.webp" alt="" aria-hidden="true" width="1440" height="810" />
         </div>
+        <canvas class="panorama-fx-canvas" id="panorama-fx-canvas" aria-hidden="true"></canvas>
 
       <!-- Subtle Horizon Scrim + Editorial Caption + Interactive Timeline Scrub Bar -->
       <div class="panorama-hud">
@@ -1174,8 +1181,8 @@
       </div>
     </footer>
 
-    <script src="/assets/js/research-controls.js?v=20261222f" defer></script>
-    <script src="/assets/js/pasture-studio.js?v=20261222f" defer></script>
+    <script src="/assets/js/research-controls.js?v=20261222g" defer></script>
+    <script src="/assets/js/pasture-studio.js?v=20261222g" defer></script>
     
   </body>
 </html>
