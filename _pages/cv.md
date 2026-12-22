@@ -19,7 +19,7 @@ stylesheets:
       <p class="cv-page-banner__sub">浙江大学教育技术学博士研究生 · 游戏化学习、自适应游戏与电竞教育</p>
     </div>
     <div class="cv-page-banner__actions">
-      <a class="collab-btn collab-btn--primary" href="/files/Minkai_Wang_Resume_CN.pdf?v=20261219b" download><i class="fas fa-download" aria-hidden="true"></i>导出 2 页 A4 PDF</a>
+      <a class="collab-btn collab-btn--primary" href="/files/Minkai_Wang_Resume_CN.pdf?v=20261222a" download><i class="fas fa-download" aria-hidden="true"></i>导出 2 页 A4 PDF</a>
       <a class="collab-btn collab-btn--gold" href="/collaborate/"><i class="fas fa-handshake" aria-hidden="true"></i>产品与合作</a>
       <a class="collab-btn collab-btn--soft" href="/"><i class="fas fa-home" aria-hidden="true"></i>返回首页</a>
     </div>
@@ -72,7 +72,7 @@ stylesheets:
   </article>
 
   <article class="experience-card">
-    <div class="experience-date">现任</div>
+    <div class="experience-date">2026.03 - 至今</div>
     <div class="experience-info">
       <strong>浙江大学长三角智慧绿洲—网龙电竞国际教育联合研发中心</strong>
       <span class="experience-role">研发工程师</span>
