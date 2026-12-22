@@ -7,6 +7,7 @@
     &copy; {{ site.time | date: '%Y' }} {% if footer_is_english %}Minkai Wang{% else %}王珉锴 Minkai Wang{% endif %}
   </div>
   <ul class="research-footer__links">
+    <li><a href="{% if footer_is_english %}/en/collaborate/{% else %}/collaborate/{% endif %}"><i class="fas fa-handshake" aria-hidden="true"></i>{% if footer_is_english %}Products &amp; Collab{% else %}产品与合作{% endif %}</a></li>
     {% if site.author.email %}
       <li><a href="mailto:{{ site.author.email }}"><i class="fas fa-envelope" aria-hidden="true"></i>{% if footer_is_english %}Email{% else %}邮箱{% endif %}</a></li>
     {% endif %}
@@ -20,9 +21,9 @@
       <li><a href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a></li>
     {% endif %}
     {% if footer_is_english %}
-      <li><a href="/" hreflang="zh-CN" lang="zh-CN"><i class="fas fa-language" aria-hidden="true"></i>中文</a></li>
+      <li><a href="{% if page.url contains '/collaborate' %}/collaborate/{% else %}/{% endif %}" hreflang="zh-CN" lang="zh-CN"><i class="fas fa-language" aria-hidden="true"></i>中文</a></li>
     {% else %}
-      <li><a href="/en/" hreflang="en" lang="en"><i class="fas fa-language" aria-hidden="true"></i>English</a></li>
+      <li><a href="{% if page.url contains '/collaborate' %}/en/collaborate/{% else %}/en/{% endif %}" hreflang="en" lang="en"><i class="fas fa-language" aria-hidden="true"></i>English</a></li>
     {% endif %}
   </ul>
 </div>

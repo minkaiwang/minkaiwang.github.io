@@ -1,7 +1,14 @@
 # 当前状态
 
 - 项目：`D:\learning\minkaiwang\minkaiwang.github.io`，Jekyll 个人学术主页。
-- 当前任务（2026-12-19，资源版本 `20261219a`，PDF 版本 `20261219b`）：
+- 当前任务（2026-12-21，资源版本 `20261221a`，PDF 保持 `20261219b` 纯学术 2 页 A4 不变）：
+  - **新增中英文「产品与合作」独立入口页（`/collaborate/` 与 `/en/collaborate/`）及主页三处轻导流**：
+    - 保留原有 5 栏学术主页与 2 页 A4 PDF 简历的纯学术纯净感，在首屏操作区（`产品与合作` 暖金胶囊）、顶栏末端（独立暖金入口，不破坏 5 栏 1:1 对齐）与极简页脚补齐轻量入口，同时支持微信公众号底部菜单直连 `https://minkaiwang.github.io/collaborate/`。
+    - 页面分三大区块：① 独立数字作品（《等一个蛋》Steam ¥18 买断直达与玩家群复制、《等一个蛋 · 词蛋工坊》发售与 Demo 通知、免费体验条含《三国推演志》v1.0.1 与团队共建平台）；② 合作方向与边界（明确区分「01 严肃游戏与 AI 互动学习原型」「02 AI 素养/PBL 课程与专题讲座」与「03 电竞教育测评与数智教育平台——依托浙大智慧绿洲—网龙电竞联合研发中心及所在课题组团队联合对接，非个人单干」）；③ 直接联系（`wmkhappy7@gmail.com` 预设主题邮件 + 一键复制 + 三行来信指引 + 公众号「数字游戏学习研究」与玩家群 `161678003`）。
+    - 同步重建 4 套 WOFF2 字体子集（真 `wOF2` 头）覆盖所有新增字符。
+- 当前阶段：经用户确认提交并推送至 `main` 上线（资源版本 `20261221a`）。
+- 上一线上基线：`c0e552a`（2026-12-19 两页 A4 PDF 微排版精修版，Pages 工作流 `50559371568` 成功）。
+- 2026-12-19 完成（提交 `dec2202` + `c0e552a`，资源版本 `20261219a`，PDF 版本 `20261219b`）：
   - ① **顶栏导航与五栏切换台 1:1 严格对齐**：将 `_data/navigation.yml` 中英文顶栏由原先 7 项精简对齐为与五栏卡片完全同名、同序的 5 项（中文 `履历与教学 | 学术论文 | 项目与作品 | 科研项目 | 服务与交流`，英文 `Background | Publications | Projects | Research | Service`）；升级 `_includes/home-enhancements.html` 与 `assets/js/pub_media_rotator.js`（`cv:statechange` 同步事件），分栏模式下顶栏高亮与当前激活卡片严格 1:1 锁定，全景模式下滚动亦归并至 5 大栏目，保留 `#awards` / `#teaching` 旧锚点兼容。
   - ② **新增录用论文（总数 12 → 13 篇）**：顶部新增 *Interactive Learning Environments* 录用论文《AI-Supported Project-Based Learning: Contrasting AI-Related and Collaboration Self-Report Patterns》（Gong, Y., **Wang, M.**, Yu, Y., Wang, Z., Chen, Q., & Gu, H., 2026；`ILE` + `Accepted` 徽章，SSCI JCR Q1，IF = 6.7），中英文页（含筛选 `全部 13 / 2026 6`）、切换台徽章与 PDF 简历同步。
   - ③ **三大游戏作品更新与排位升级（总计 16 项：上线 7 · 开源 4 · 在研 5）**：

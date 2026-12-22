@@ -12,6 +12,9 @@
       {%- for link in nav_links %}
       <li><a href="{% unless link.url contains 'http' %}{{ base_path }}{% endunless %}{{ link.url }}">{{ link.title }}</a></li>
       {%- endfor %}
+      <li class="research-nav__collab">
+        <a href="{{ base_path }}{% if page.locale == 'en-US' %}/en/collaborate/{% else %}/collaborate/{% endif %}"{% if page.url contains '/collaborate' %} class="is-active" aria-current="page"{% endif %}>{% if page.locale == 'en-US' %}Products &amp; Collab{% else %}产品与合作{% endif %}</a>
+      </li>
       <li class="research-nav__motion" hidden></li>
       <li class="research-nav__top" hidden></li>
     </ul>
