@@ -6,13 +6,13 @@ document.addEventListener('DOMContentLoaded', function () {
   const english = root.lang === 'en';
   const labels = english ? {
     day: 'Switch to day theme', night: 'Switch to night theme',
-    play: 'Play background music V', pause: 'Pause background music V',
-    blocked: 'Click to play V', error: 'Retry background music V',
+    play: 'Play pastoral soundtrack', pause: 'Pause pastoral soundtrack',
+    blocked: 'Click to play soundtrack', error: 'Retry soundtrack',
     mute: 'Mute background music', unmute: 'Unmute background music'
   } : {
     day: '切换为日间配色', night: '切换为夜间配色',
-    play: '播放背景音乐 V', pause: '暂停背景音乐 V',
-    blocked: '点击播放 V', error: '重试播放背景音乐 V',
+    play: '播放原声配乐（词蛋工坊）', pause: '暂停原声配乐',
+    blocked: '点击播放原声配乐', error: '重试播放背景音乐',
     mute: '静音背景音乐', unmute: '取消背景音乐静音'
   };
 
@@ -75,7 +75,44 @@ document.addEventListener('DOMContentLoaded', function () {
   const settings = widget.querySelector('.music-settings');
   const spectrum = widget.querySelector('.music-spectrum');
   const bars = Array.from(widget.querySelectorAll('.music-spectrum > span'));
+  const trackTitleEl = widget.querySelector('.music-track-title');
+  const trackBtns = Array.from(widget.querySelectorAll('.music-track-btn'));
   let wanted = read('music-enabled', 'on') !== 'off';
+
+  function selectTrack(trackId, autoplay) {
+    const match = trackBtns.find(function (b) { return b.dataset.trackId === trackId; }) || trackBtns[0];
+    if (!match) return;
+    trackBtns.forEach(function (b) {
+      const act = b === match;
+      b.classList.toggle('is-active', act);
+      b.setAttribute('aria-pressed', String(act));
+    });
+    if (trackTitleEl && match.dataset.title) trackTitleEl.textContent = match.dataset.title;
+    const nextSrc = match.dataset.src;
+    if (nextSrc && audio.getAttribute('src') !== nextSrc) {
+      const wasPlaying = !audio.paused;
+      restorePosition = 0;
+      audio.setAttribute('src', nextSrc);
+      audio.load();
+      save('music-track', match.dataset.trackId);
+      save('music-position', 0);
+      if (autoplay || wasPlaying) {
+        wanted = true;
+        save('music-enabled', 'on');
+        startMusic();
+      }
+    }
+  }
+  if (trackBtns.length) {
+    const savedTrack = read('music-track', 'morning');
+    selectTrack(savedTrack, false);
+    trackBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        resumeAudioContext();
+        selectTrack(btn.dataset.trackId, true);
+      });
+    });
+  }
   let activationNeeded = false;
   let requestPending = false;
   let lastSavedAt = 0;
@@ -375,7 +412,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function positionSettings() {
     if (!settings.open) return;
-    const bottom = document.querySelector('.masthead').getBoundingClientRect().bottom;
+    const hdr = document.querySelector('.almanac-masthead, .masthead');
+    const bottom = hdr ? hdr.getBoundingClientRect().bottom : 61;
     settings.style.setProperty('--music-panel-top', (bottom + 10) + 'px');
   }
   settings.addEventListener('toggle', function () {

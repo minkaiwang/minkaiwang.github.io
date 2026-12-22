@@ -7,7 +7,7 @@
    - Independent Lab-Notebook Output Pulse SVG Chart (Cum / Annual, crosshair scrub, synced softly with postcard)
    - Native <dialog> cotton-paper modals + clipboard copy
    - /journey/ chapter spy tabs
-   - /works/ 44-entry instant search & category filter
+   - /works/ 46-entry instant search & category filter
 */
 (function () {
   "use strict";
@@ -89,7 +89,7 @@
       });
     }
 
-    // 1B. Homepage Works Category Filter (Selected 6 | Live 7 | Indie 4 | WIP 5 | All 16)
+    // 1B. Homepage Works Category Filter (Selected 6 | Live 7 | Indie 4 | WIP 7 | All 18)
     const workBtns = Array.from(document.querySelectorAll("[data-work-filter]"));
     const workCards = Array.from(document.querySelectorAll("#home-works-grid .work-card"));
     if (workBtns.length && workCards.length) {
@@ -443,6 +443,11 @@
         return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
       }
 
+      function safeRichHtml(s) {
+        return escHtml(s)
+          .replace(/&lt;(\/?)(em|strong)&gt;/gi, "<$1$2>");
+      }
+
       function openDialog(dlg) {
         if (!dlg) return;
         if (typeof dlg.showModal === "function") dlg.showModal();
@@ -472,14 +477,14 @@
           const isExtP = pUrl && pUrl.startsWith("http");
           const isExtS = sUrl && sUrl.startsWith("http");
           const allUrl = isEn ? "/en/works/?tab=projects" : "/works/?tab=projects";
-          const allLbl = isEn ? "Browse all 16 projects →" : "查看全部 16 项作品 →";
+          const allLbl = isEn ? "Browse all 18 projects →" : "查看全部 18 项作品 →";
 
           detailContent.innerHTML =
             `<p class="paper-modal__kicker">${escHtml(p.date || p.year)} / ${escHtml(cat)}</p>` +
-            `<h2 id="detail-modal-title">${escHtml(name)}</h2>` +
+            `<h2 id="detail-modal-title">${safeRichHtml(name)}</h2>` +
             `<span class="paper-modal__status${p.status_kind === "soon" || p.status_kind === "wip" ? " paper-modal__status--soon" : ""}">${escHtml(status)}</span>` +
             `<div class="paper-modal__media"><img src="${escHtml(imgSrc)}" alt="${escHtml(name)}" width="1440" height="810"></div>` +
-            `<p class="paper-modal__text">${escHtml(desc)}</p>` +
+            `<p class="paper-modal__text">${safeRichHtml(desc)}</p>` +
             `<div class="paper-modal__actions">` +
               `<a class="paper-btn paper-btn--primary" href="${escHtml(pUrl)}"${isExtP ? ' target="_blank" rel="noopener"' : ""}>${escHtml(pLbl)}${isExtP ? " ↗" : " →"}</a>` +
               (sUrl ? `<a class="paper-btn paper-btn--soft" href="${escHtml(sUrl)}"${isExtS ? ' target="_blank" rel="noopener"' : ""}>${escHtml(sLbl)}</a>` : "") +
@@ -500,8 +505,8 @@
           const lLbl = isEn ? h.link_label_en : h.link_label_zh;
           detailContent.innerHTML =
             `<p class="paper-modal__kicker">${escHtml(meta)}</p>` +
-            `<h2 id="detail-modal-title">${escHtml(title)}</h2>` +
-            `<p class="paper-modal__text">${escHtml(desc)}</p>` +
+            `<h2 id="detail-modal-title">${safeRichHtml(title)}</h2>` +
+            `<p class="paper-modal__text">${safeRichHtml(desc)}</p>` +
             `<div class="paper-modal__links"><a href="${escHtml(lUrl)}">${escHtml(lLbl)} ↗</a></div>`;
           openDialog(detailModal);
         });
@@ -603,6 +608,7 @@
     let mobileBubbleTimer = 0;
     let autoWalkRaf = 0;
     let isAutoWalking = false;
+    let hasClickedChick = false;
 
     // Trail & live chick physics state (Wide 360px sweeping S-curve storybook trail!)
     const TRAIL_W = 360;
@@ -735,6 +741,7 @@
     // Click / Tap Pixel Chick interaction: physics hop + golden egg burst + reveal speech whisper!
     if (chickActor) {
       chickActor.addEventListener("click", () => {
+        hasClickedChick = true;
         hopVel = -8.4;
         spawnCanvasBurst(pathX(chickY), chickY, true);
         spawnDomSparkles(true);
@@ -1183,6 +1190,18 @@
           drawChickSize
         );
         ctx.restore();
+
+        // Delicate pulsing golden pixel sparkle above the idle chick before first click
+        if (!hasClickedChick && !walking && !reduceMotion) {
+          const pulse = 0.5 + 0.5 * Math.sin(ts * 0.0048);
+          const sx = Math.round(cx + 22);
+          const sy = Math.round(chickY - 50 - pulse * 3);
+          ctx.fillStyle = `rgba(244, 194, 79, ${(0.35 + pulse * 0.55).toFixed(2)})`;
+          ctx.fillRect(sx - 1, sy - 4, 2, 8);
+          ctx.fillRect(sx - 4, sy - 1, 8, 2);
+          ctx.fillStyle = `rgba(255, 250, 230, ${(0.45 + pulse * 0.5).toFixed(2)})`;
+          ctx.fillRect(sx - 1, sy - 1, 2, 2);
+        }
       }
 
       // 6. Click/Morph Golden Egg & Pixel Sparkle Bursts on the Trail

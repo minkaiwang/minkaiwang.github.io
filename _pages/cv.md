@@ -3,10 +3,10 @@ permalink: /cv/
 layout: research
 author_profile: true
 seo_title: "完整学术简历 CV · 王珉锴 Minkai Wang"
-description: "王珉锴的完整学术简历（CV），包含教育研究经历、13 篇论文成果、16 项软件与游戏作品、15 项科研项目、31 本国际期刊审稿与教学公益经历。"
+description: "王珉锴的完整学术简历（CV），包含教育研究经历、13 篇论文成果、18 项软件与游戏作品、15 项科研项目、31 本国际期刊审稿与教学公益经历。"
 stylesheets:
   - /assets/css/home.css?v=20261125c
-  - /assets/css/egg-pasture.css?v=20261222d
+  - /assets/css/egg-pasture.css?v=20261222f
   - /assets/css/research-motion.css?v=20261222c
 ---
 
@@ -19,7 +19,7 @@ stylesheets:
       <p class="cv-page-banner__sub">浙江大学教育技术学博士研究生 · 游戏化学习、自适应游戏与电竞教育</p>
     </div>
     <div class="cv-page-banner__actions">
-      <a class="collab-btn collab-btn--primary" href="/files/Minkai_Wang_Resume_CN.pdf?v=20261222a" download><i class="fas fa-download" aria-hidden="true"></i>导出 2 页 A4 PDF</a>
+      <a class="collab-btn collab-btn--primary" href="/files/Minkai_Wang_Resume_CN.pdf?v=20261222b" download><i class="fas fa-download" aria-hidden="true"></i>导出 2 页 A4 PDF</a>
       <a class="collab-btn collab-btn--gold" href="/collaborate/"><i class="fas fa-handshake" aria-hidden="true"></i>产品与合作</a>
       <a class="collab-btn collab-btn--soft" href="/"><i class="fas fa-home" aria-hidden="true"></i>返回首页</a>
     </div>
@@ -35,7 +35,7 @@ stylesheets:
 </p>
 
 <p>
-  他的研究聚焦游戏化学习、自适应游戏与玩家体验，已在 <em>npj Digital Medicine</em>、<em>Journal of Computer Assisted Learning</em>、<em>Journal of Educational Computing Research</em> 等期刊发表论文十余篇；担任 <em>Journal of Games, Technology &amp; Interaction</em> 编委，并为三十余本国际学术期刊（含 20 本 SCI/SSCI 核心期刊）承担同行评审工作。同时负责运营微信公众号“数字游戏学习研究”，持续传播游戏化学习相关知识。
+  他的研究聚焦游戏化学习、自适应游戏与玩家体验，已在 <em>npj Digital Medicine</em>、<em>Journal of Computer Assisted Learning</em>、<em>Journal of Educational Computing Research</em> 等期刊发表论文十余篇；担任 <a class="advisor-link" href="https://journals.weyoungpress.com/jgti/en/about/editorialMasthead" target="_blank" rel="noopener"><em>Journal of Games, Technology &amp; Interaction</em></a> 编委，并为三十余本国际学术期刊（含 20 本 SCI/SSCI 核心期刊）承担同行评审工作。同时负责运营微信公众号“数字游戏学习研究”，持续传播游戏化学习相关知识。
 </p>
 
 <div class="research-tags" aria-label="研究关键词">
@@ -150,10 +150,10 @@ stylesheets:
 <div class="project-shelf-header">
   <h2 id="projects">项目与作品</h2>
   <div class="project-filter-bar" role="group" aria-label="按类型筛选项目与作品">
-    <button type="button" class="project-filter-btn is-active" data-filter="all" aria-pressed="true">全部 <span class="pub-filter-count">16</span></button>
+    <button type="button" class="project-filter-btn is-active" data-filter="all" aria-pressed="true">全部 <span class="pub-filter-count">18</span></button>
     <button type="button" class="project-filter-btn" data-filter="live" aria-pressed="false">已上线平台与游戏 <span class="pub-filter-count">7</span></button>
     <button type="button" class="project-filter-btn" data-filter="indie" aria-pressed="false">独立游戏与开源工具 <span class="pub-filter-count">4</span></button>
-    <button type="button" class="project-filter-btn" data-filter="wip" aria-pressed="false">在研孵化 <span class="pub-filter-count">5</span></button>
+    <button type="button" class="project-filter-btn" data-filter="wip" aria-pressed="false">在研孵化 <span class="pub-filter-count">7</span></button>
   </div>
 </div>
 
@@ -387,6 +387,58 @@ stylesheets:
   </div>
   <div class="project-grid project-grid--wip">
 
+    <div class="project-card project-card--wip project-card--wip-lead" id="wip-cameragame">
+      <div class="publication-row">
+        <div class="pub-media-rotator" data-compact="true">
+          <img src="/images/project-wip-cameragame-20261222.webp" alt="《光影体感游乐场》5 款浏览器离线视觉体感互动游戏合集大厅" width="1440" height="810" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <div class="project-title-row">
+            <strong>《光影体感游乐场》</strong>
+            <span class="project-status project-status--wip">在研孵化 · 5 作合集</span>
+          </div>
+          <p class="wip-desc">纯浏览器端本地离线视觉识别驱动的教育体感互动游戏合集（视频零上传，默认开启公共展厅隐私模式），支持摄像头手势/全身剪影与键鼠双模态体验。</p>
+          <div class="wip-subgames" aria-label="合集收录作品">
+            <span>心念魔法庭院</span>
+            <span>身体造字·奇幻墙来了</span>
+            <span>光影手影戏</span>
+            <span>入画蹴鞠</span>
+            <span>凌空编钟</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card project-card--wip" id="wip-charmworld">
+      <div class="publication-row">
+        <div class="pub-media-rotator" data-compact="true">
+          <img src="/images/project-wip-charmworld-20261222.webp" alt="CharmWorld 二维校园课堂 2D 像素虚拟校园与 AI 导览 NPC 预览图" width="1440" height="810" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <div class="project-title-row">
+            <strong>CharmWorld 二维校园课堂</strong>
+            <span class="project-status project-status--wip">在研孵化</span>
+          </div>
+          <p class="wip-desc">面向课堂协作与数字展厅的 2D 像素校园虚拟学习空间，支持空间语音课堂、分组讨论、AI 导览 NPC 与像素便签展区。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card project-card--wip" id="wip-onmygame">
+      <div class="publication-row">
+        <div class="pub-media-rotator" data-compact="true">
+          <img src="/images/project-wip-onmygame-20261222.webp" alt="数字游戏学习平台浏览器端 AI 游戏自学创作主页预览图" width="1440" height="810" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <div class="project-title-row">
+            <strong>数字游戏学习平台</strong>
+            <span class="project-status project-status--wip">在研孵化</span>
+          </div>
+          <p class="wip-desc">面向学生的零门槛 AI 游戏自学创作平台（基于开源 <em>OhMyGame</em> 定制），支持纯浏览器对话做游戏、离线语音带练与一键导出。</p>
+        </div>
+      </div>
+    </div>
+
     <div class="project-card project-card--wip">
       <div class="publication-row">
         <div class="pub-media-rotator" data-compact="true">
@@ -395,7 +447,7 @@ stylesheets:
         <div>
           <div class="project-title-row">
             <strong>《松一下》</strong>
-            <span class="project-status project-status--wip">开发中</span>
+            <span class="project-status project-status--wip">在研孵化</span>
           </div>
           <p class="wip-desc">基于 WebGL 的 3D 微缩海角互动减压应用，融合划沙、放灯、声景与多模态交互体验。</p>
         </div>
@@ -410,7 +462,7 @@ stylesheets:
         <div>
           <div class="project-title-row">
             <strong>《Esporter · 电竞选手模拟器》</strong>
-            <span class="project-status project-status--wip">开发中</span>
+            <span class="project-status project-status--wip">在研孵化</span>
           </div>
           <p class="wip-desc">中英文电竞职业生涯叙事与竞技决策模拟游戏。</p>
         </div>
@@ -425,24 +477,9 @@ stylesheets:
         <div>
           <div class="project-title-row">
             <strong>《AG 训练生活模拟器》</strong>
-            <span class="project-status project-status--wip">开发中</span>
+            <span class="project-status project-status--wip">在研孵化</span>
           </div>
           <p class="wip-desc">面向电竞俱乐部与青训场景的训练生活模拟互动体验。</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="project-card project-card--wip">
-      <div class="publication-row">
-        <div class="pub-media-rotator" data-compact="true">
-          <img src="/images/project-wip-wall-20261208.webp" alt="《奇幻墙来了》浏览器体感穿墙游戏标题预览图" width="1280" height="720" loading="lazy" decoding="async">
-        </div>
-        <div>
-          <div class="project-title-row">
-            <strong>《奇幻墙来了》</strong>
-            <span class="project-status project-status--wip">开发中</span>
-          </div>
-          <p class="wip-desc">纯浏览器端本地摄像头全身剪影体感穿墙互动游戏，支持象形造字与趣味挑战。</p>
         </div>
       </div>
     </div>
@@ -455,7 +492,7 @@ stylesheets:
         <div>
           <div class="project-title-row">
             <strong>《本草与处方》</strong>
-            <span class="project-status project-status--wip">开发中</span>
+            <span class="project-status project-status--wip">在研孵化</span>
           </div>
           <p class="wip-desc">面向合理用药教育的中西医情境严肃游戏原型。</p>
         </div>
@@ -728,5 +765,5 @@ stylesheets:
 </section>
 {% include cv-pager.html %}
 <script src="/assets/js/research-home.js?v=20261208a" defer></script>
-<script src="/assets/js/research-controls.js?v=20261106a" defer></script>
+<script src="/assets/js/research-controls.js?v=20261222f" defer></script>
 <script src="/assets/js/research-gallery.js?v=20261222a" defer></script>

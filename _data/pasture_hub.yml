@@ -10,8 +10,8 @@ milestones:
     place_zh: "中国人民解放军 · 战略支援部队"
     place_en: "PLA Strategic Support Force"
     image: "/images/milestone-2018-stars.webp"
-    note_zh: "两年军旅历练，担任新兵班长，获评优秀义务兵、优秀新兵与嘉奖，也练出了后来写论文、打磨产品时的沉稳韧性。"
-    note_en: "Two years of military service as a recruit squad leader—earning Outstanding Conscript and commendation awards that shaped lasting discipline."
+    note_zh: "两年军旅历练，担任<strong>新兵班长</strong>，获评<strong>优秀义务兵</strong>、优秀新兵与嘉奖，也练出了后来写论文、打磨产品时的沉稳韧性。"
+    note_en: "Two years of military service as a <strong>recruit squad leader</strong>—earning <strong>Outstanding Conscript</strong> and commendation awards that shaped lasting discipline."
     tags_zh: ["战略支援部队", "优秀义务兵", "嘉奖"]
     tags_en: ["Strategic Support Force", "Outstanding Conscript", "Commendation"]
     chick_sprite: "/images/sprites/chick-2018-wiley.png"
@@ -46,8 +46,8 @@ milestones:
     place_zh: "浙江树人学院 · 数字媒体技术"
     place_en: "Zhejiang Shuren University · Digital Media Tech"
     image: "/images/milestone-2021-campus.webp"
-    note_zh: "主持浙江省大创项目《小树芽出发》，参与国家级大创《百年穿梭机》，在数字媒体与教育交互的交叉口埋下第一颗游戏化学习的种子。"
-    note_en: "Led provincial and national educational game projects (Sprout's Journey & Centennial Shuttle), planting the first seeds of game-based learning."
+    note_zh: "主持<strong>浙江省大创项目</strong>《小树芽出发》，参与<strong>国家级大创</strong>《百年穿梭机》，在数字媒体与教育交互的交叉口埋下第一颗游戏化学习的种子。"
+    note_en: "Led a <strong>Zhejiang Provincial</strong> innovation grant (<em>Sprout's Journey</em>) and joined a <strong>National</strong> game grant (<em>Centennial Shuttle</em>), planting the first seeds of game-based learning."
     tags_zh: ["数媒学士", "校优秀毕业生", "小树芽出发"]
     tags_en: ["B.Eng. Digital Media", "Outstanding Graduate", "Sprout's Journey"]
     chick_sprite: "/images/sprites/chick-2021-sage.png"
@@ -86,8 +86,8 @@ milestones:
     place_zh: "浙江工业大学 · 教育技术学硕士"
     place_en: "Zhejiang Univ. of Technology · M.Ed. EdTech"
     image: "/images/milestone-2023-lab.webp"
-    note_zh: "进入浙工大攻读教育技术学硕士，接连主持两项“运河杯”重点项目，围绕大语言模型虚拟代理与自适应情境游戏发表首批 SCI 论文。"
-    note_en: "Entered ZJUT to pursue Educational Technology, leading two key university grants on LLM virtual agents and adaptive contextual games."
+    note_zh: "进入浙工大攻读教育技术学硕士，接连主持两项<strong>“运河杯”重点项目</strong>，围绕大语言模型虚拟代理与自适应情境游戏在 <em>Applied Sciences</em> 发表首批 SCI 论文。"
+    note_en: "Entered ZJUT to pursue Educational Technology, leading two <strong>Yunhe Cup Key Grants</strong> on LLM virtual agents and publishing first SCI papers in <em>Applied Sciences</em>."
     tags_zh: ["浙工大硕士", "2 项运河杯重点", "LLM 教育游戏"]
     tags_en: ["ZJUT Master's", "2 Key Grants", "LLM Learning Games"]
     chick_sprite: "/images/sprites/chick-2023-ieee.png"
@@ -128,8 +128,8 @@ milestones:
     place_zh: "杭州运河 · 学术爆发年"
     place_en: "Hangzhou · Breakthrough Research Year"
     image: "/images/milestone-2025-canal.webp"
-    note_zh: "全年以第一作者发表 JCAL、JECR（入选 ESI 高被引）与两篇 Entertainment Computing 论文；获国家奖学金、省优秀毕业生与校研究生学术之星。"
-    note_en: "Published four first-author papers across JCAL, JECR (ESI Highly Cited), and Entertainment Computing; awarded National Scholarship and Academic Star."
+    note_zh: "全年以第一作者发表 <em>JCAL</em>、<em>JECR</em>（入选 <strong>ESI 高被引</strong>）与两篇 <em>Entertainment Computing</em> 论文；获<strong>国家奖学金</strong>、<strong>省优秀毕业生</strong>与校研究生学术之星。"
+    note_en: "Published four first-author papers in <em>JCAL</em>, <em>JECR</em> (<strong>ESI Highly Cited</strong>), and <em>Entertainment Computing</em>; awarded the <strong>National Scholarship</strong> and Academic Star."
     tags_zh: ["ESI 高被引", "国家奖学金", "省优秀毕业生"]
     tags_en: ["ESI Highly Cited", "National Scholarship", "Academic Star"]
     chick_sprite: "/images/sprites/chick-2025-elsevier.png"
@@ -173,8 +173,8 @@ milestones:
     place_en: "Zhejiang University · Ph.D. Student"
     image: "/images/egg-hero-desktop-v23.webp"
     image_night: "/images/egg-hero-night-v23.webp"
-    note_zh: "入学浙江大学攻读博士，发表 npj Digital Medicine（共一）、CSSCI 及 EAIT / ILE 录用论文；自研桌面游戏《等一个蛋》Steam 正式开售并入选 2027 桌面伴侣节，《词蛋工坊》《三国推演志》相继亮相。"
-    note_en: "Started Ph.D. at Zhejiang University; published in npj Digital Medicine (co-first) and accepted at EAIT & ILE; launched Waiting for an Egg on Steam alongside Word Egg Workshop and Three Kingdoms Sandtable."
+    note_zh: "入学浙江大学攻读博士，发表 <em>npj Digital Medicine</em>（<strong>共一，IF 18.0</strong>）、CSSCI 及 <em>EAIT</em> / <em>ILE</em> 录用论文；自研桌面游戏《等一个蛋》<strong>Steam 正式开售</strong>并入选 2027 桌面伴侣节，《词蛋工坊》《三国推演志》相继亮相。"
+    note_en: "Started Ph.D. at Zhejiang University; published in <em>npj Digital Medicine</em> (<strong>co-first, IF 18.0</strong>) and accepted at <em>EAIT</em> &amp; <em>ILE</em>; launched <em>Waiting for an Egg</em> on <strong>Steam</strong> alongside <em>Word Egg Workshop</em> and <em>Three Kingdoms Sandtable</em>."
     tags_zh: ["浙大博士", "npj DM 共一", "Steam 独立发售"]
     tags_en: ["ZJU Ph.D.", "npj DM Co-first", "Steam Release"]
     chick_sprite: "/images/sprites/chick-2026-springer.png"
@@ -210,7 +210,7 @@ milestones:
         url_en: "/en/collaborate/"
 
 # Verified cumulative & annual output pulse (2020-2026)
-# Research = 13 papers + 15 grants (28 total); Creations = 16 projects + 31 peer-review journals milestone growth
+# Research = 13 papers + 15 grants (28 total); Creations = 18 projects + 31 peer-review journals milestone growth
 pulse_series:
   - year: "2020"
     research_cum: 0
@@ -256,11 +256,11 @@ pulse_series:
     summary_en: "2025 · 5 papers (ESI Cited) + 3 grants · 4 platforms"
   - year: "2026"
     research_cum: 28
-    works_cum: 16
+    works_cum: 18
     research_add: 8
-    works_add: 7
-    summary_zh: "2026 · 6 篇论文（npj DM/EAIT/ILE）+ 省重大计划 · 7 项新作"
-    summary_en: "2026 · 6 papers (npj DM/EAIT/ILE) + Major Grant · 7 works"
+    works_add: 9
+    summary_zh: "2026 · 6 篇论文（npj DM/EAIT/ILE）+ 省重大计划 · 9 项新作与孵化"
+    summary_en: "2026 · 6 papers (npj DM/EAIT/ILE) + Major Grant · 9 new works"
 
 # 6 Flagship products shown on right rail (click opens paper-textured modal)
 featured_products:
@@ -413,12 +413,12 @@ featured_honors:
     link_url_en: "/en/cv/#awards"
 
   - id: "honor-papers"
-    title_zh: "npj Digital Medicine 共一 · ESI 高被引"
-    title_en: "npj Digital Medicine Co-first · ESI Highly Cited"
+    title_zh: "<em>npj Digital Medicine</em> 共一 · ESI 高被引"
+    title_en: "<em>npj Digital Medicine</em> Co-first · ESI Highly Cited"
     meta_zh: "13 篇论文 · 5 篇第一 / 共同一作"
     meta_en: "13 Papers · 5 First / Co-first Author"
-    desc_zh: "已在 npj Digital Medicine（IF=18.0，共同一作）、Journal of Educational Computing Research（ESI 高被引，IF=8.5）、Journal of Computer Assisted Learning（IF=4.6）、Education and Information Technologies（IF=7.2）、Interactive Learning Environments（IF=6.7）及《开放教育研究》（CSSCI）等期刊发表或录用论文 13 篇。"
-    desc_en: "13 published or accepted papers across npj Digital Medicine (IF=18.0, co-first), JECR (ESI Highly Cited, IF=8.5), JCAL (IF=4.6), EAIT (IF=7.2), Interactive Learning Environments (IF=6.7), and Open Education Research (CSSCI)."
+    desc_zh: "已在 <em>npj Digital Medicine</em>（IF=18.0，共同一作）、<em>Journal of Educational Computing Research</em>（ESI 高被引，IF=8.5）、<em>Journal of Computer Assisted Learning</em>（IF=4.6）、<em>Education and Information Technologies</em>（IF=7.2）、<em>Interactive Learning Environments</em>（IF=6.7）及《开放教育研究》（CSSCI）等期刊发表或录用论文 13 篇。"
+    desc_en: "13 published or accepted papers across <em>npj Digital Medicine</em> (IF=18.0, co-first), <em>Journal of Educational Computing Research</em> (ESI Highly Cited, IF=8.5), <em>Journal of Computer Assisted Learning</em> (IF=4.6), <em>Education and Information Technologies</em> (IF=7.2), <em>Interactive Learning Environments</em> (IF=6.7), and <em>Open Education Research</em> (CSSCI)."
     link_label_zh: "浏览 13 篇完整论文"
     link_label_en: "Browse All 13 Papers"
     link_url_zh: "/works/?tab=papers"
@@ -436,7 +436,7 @@ featured_honors:
     link_url_zh: "/cv/#grants"
     link_url_en: "/en/cv/#grants"
 
-# Full searchable archive (13 papers + 16 projects + 15 grants = 44 verified entries)
+# Full searchable archive (13 papers + 18 projects + 15 grants = 46 verified entries)
 archive_papers:
   - year: "2026"
     badge: "ILE"
@@ -872,6 +872,78 @@ archive_projects:
     url: "https://charmpoint.itch.io/xiaoshuya-chufa"
     thumb: "/images/project-sprout-station.webp"
 
+  - id: "wip-cameragame"
+    group: "wip"
+    featured: false
+    year: "2026"
+    date: "2026 · 5 作合集"
+    tier_zh: "在研孵化"
+    tier_en: "Incubating"
+    cat_zh: "体感教育游戏合集"
+    cat_en: "Embodied Game Suite"
+    status_zh: "在研孵化 · 5 作合集"
+    status_en: "Incubating · 5 Titles"
+    status_kind: "wip"
+    name_zh: "《光影体感游乐场》"
+    name_en: "CameraGame Arcade"
+    desc_zh: "纯浏览器离线视觉识别驱动的 5 款教育体感互动游戏合集（含《心念魔法庭院》《身体造字·奇幻墙来了》《光影手影戏》《入画蹴鞠》《凌空编钟》）。"
+    desc_en: "A 5-title browser-native offline computer-vision game collection (MindCleave, Wall is Coming, Shadow Puppet, Ink Cuju, and Air Chimes)."
+    full_desc_zh: "纯浏览器端本地离线视觉识别驱动的教育体感互动游戏合集（视频零上传，默认开启公共展厅隐私保护），单端口集成<strong>《心念魔法庭院》</strong>、<strong>《身体造字·奇幻墙来了》</strong>、<strong>《光影手影戏》</strong>、<strong>《入画蹴鞠》</strong>、<strong>《凌空编钟》</strong> 5 款风格各异的具身互动剧场，支持摄像头手势/全身剪影与键鼠双模态试玩。"
+    full_desc_en: "A unified browser-based offline computer-vision game collection (zero video upload, public-exhibition privacy mode) integrating five embodied interactive titles—<strong>MindCleave</strong>, <strong>Wall is Coming</strong>, <strong>Shadow Puppet</strong>, <strong>Ink Cuju</strong>, and <strong>Air Chimes</strong>—supporting both webcam and keyboard-mouse play."
+    primary_label_zh: "在简历中查看"
+    primary_label_en: "View in CV"
+    url: "/cv/#wip-cameragame"
+    url_en: "/en/cv/#wip-cameragame"
+    thumb: "/images/project-wip-cameragame-20261222.webp"
+
+  - id: "wip-charmworld"
+    group: "wip"
+    featured: false
+    year: "2026"
+    date: "2026 · 在研孵化"
+    tier_zh: "在研孵化"
+    tier_en: "Incubating"
+    cat_zh: "2D 虚拟校园课堂"
+    cat_en: "2D Virtual Campus"
+    status_zh: "在研孵化 · 虚拟校园"
+    status_en: "Incubating · Campus"
+    status_kind: "wip"
+    name_zh: "CharmWorld 二维校园课堂"
+    name_en: "CharmWorld 2D Campus"
+    desc_zh: "面向课堂协作与数字展厅的 2D 像素校园虚拟学习空间，支持空间语音课堂、分组讨论、AI 导览 NPC 与像素便签展区。"
+    desc_en: "A 2D pixel-art virtual campus learning space with spatial voice classrooms, breakout rooms, AI docent NPCs, and interactive exhibit galleries."
+    full_desc_zh: "面向课堂协作、小组研讨与数字展厅的 2D 像素校园虚拟学习空间，融合<strong>空间实时音视频课堂</strong>、讲台广播与举手连麦、分组讨论室、离线/在线双模 <strong>AI 导览 NPC</strong> 及校园互动像素便签展厅。"
+    full_desc_en: "A 2D pixel-art virtual campus space built for collaborative classrooms and digital exhibitions, combining <strong>spatial audio/video rooms</strong>, podium broadcasting, <strong>AI campus guide NPCs</strong>, and interactive pixel sticky-note exhibit halls."
+    primary_label_zh: "在简历中查看"
+    primary_label_en: "View in CV"
+    url: "/cv/#wip-charmworld"
+    url_en: "/en/cv/#wip-charmworld"
+    thumb: "/images/project-wip-charmworld-20261222.webp"
+
+  - id: "wip-onmygame"
+    group: "wip"
+    featured: false
+    year: "2026"
+    date: "2026 · 在研孵化"
+    tier_zh: "在研孵化"
+    tier_en: "Incubating"
+    cat_zh: "AI 游戏自学创作平台"
+    cat_en: "AI Game Learning Studio"
+    status_zh: "在研孵化 · AI 创作"
+    status_en: "Incubating · AI Studio"
+    status_kind: "wip"
+    name_zh: "数字游戏学习平台"
+    name_en: "Digital Game Learning Studio"
+    desc_zh: "面向学生的零门槛 AI 游戏自学创作平台（基于 OhMyGame 定制），支持纯浏览器对话做游戏、离线语音带练与一键导出。"
+    desc_en: "A browser-based student AI game-creation studio customized from OhMyGame, with conversational prototyping, offline voice-guided tutorials, and one-click export."
+    full_desc_zh: "基于开源 <em>OhMyGame</em> 二次定制的零门槛学生 AI 游戏自学创作平台，支持在纯浏览器内通过<strong>自然语言对话生成、试玩与迭代网页游戏</strong>，内置 3 集离线拟真人声互动带练剧本、代码/画布视图与一键 ZIP 导出，适配本地单机与自有域名托管部署。"
+    full_desc_en: "A zero-barrier student AI game-making studio customized from <em>OhMyGame</em>, enabling <strong>conversational game prototyping and live playtesting</strong>, 3-episode offline voice-guided tutorials, code/canvas inspection, and one-click ZIP export."
+    primary_label_zh: "在简历中查看"
+    primary_label_en: "View in CV"
+    url: "/cv/#wip-onmygame"
+    url_en: "/en/cv/#wip-onmygame"
+    thumb: "/images/project-wip-onmygame-20261222.webp"
+
   - id: "wip-songyixia"
     group: "wip"
     featured: false
@@ -881,8 +953,8 @@ archive_projects:
     tier_en: "In Progress"
     cat_zh: "3D 微缩减压应用"
     cat_en: "3D Relaxation App"
-    status_zh: "开发中 · 研发预览"
-    status_en: "In Development"
+    status_zh: "在研孵化 · 3D 减压"
+    status_en: "Incubating · 3D App"
     status_kind: "wip"
     name_zh: "《松一下》"
     name_en: "Songyixia (Unwind 3D)"
@@ -905,8 +977,8 @@ archive_projects:
     tier_en: "In Progress"
     cat_zh: "电竞叙事模拟"
     cat_en: "Esports Narrative Sim"
-    status_zh: "开发中 · 研发预览"
-    status_en: "In Development"
+    status_zh: "在研孵化 · 电竞叙事"
+    status_en: "Incubating · Narrative"
     status_kind: "wip"
     name_zh: "《Esporter · 电竞选手模拟器》"
     name_en: "Esporter: Pro Player Simulator"
@@ -929,8 +1001,8 @@ archive_projects:
     tier_en: "In Progress"
     cat_zh: "青训场景模拟"
     cat_en: "Academy Training Sim"
-    status_zh: "开发中 · 研发预览"
-    status_en: "In Development"
+    status_zh: "在研孵化 · 青训模拟"
+    status_en: "Incubating · Academy"
     status_kind: "wip"
     name_zh: "《AG 训练生活模拟器》"
     name_en: "AG Training Life Simulator"
@@ -944,30 +1016,6 @@ archive_projects:
     url_en: "/en/cv/#projects-wip"
     thumb: "/images/project-wip-ag-20261208.webp"
 
-  - id: "wip-wall"
-    group: "wip"
-    featured: false
-    year: "2026"
-    date: "2026 · 在研预览"
-    tier_zh: "在研孵化"
-    tier_en: "In Progress"
-    cat_zh: "体感穿墙造字游戏"
-    cat_en: "Body-Motion Puzzle"
-    status_zh: "开发中 · 研发预览"
-    status_en: "In Development"
-    status_kind: "wip"
-    name_zh: "《奇幻墙来了》"
-    name_en: "Wall is Coming"
-    desc_zh: "纯浏览器端本地摄像头全身剪影体感穿墙互动游戏，支持象形造字挑战。"
-    desc_en: "Browser-native local webcam silhouette body-motion puzzle game supporting pictograph word challenges."
-    full_desc_zh: "纯浏览器端本地视觉识别的全身剪影体感穿墙游戏原型（视频零上传），支持趣味象形造字与具身认知互动挑战。"
-    full_desc_en: "Browser-native local webcam silhouette body-motion puzzle game prototype (zero video upload) exploring embodied pictograph word challenges."
-    primary_label_zh: "在简历中查看"
-    primary_label_en: "View in CV"
-    url: "/cv/#projects-wip"
-    url_en: "/en/cv/#projects-wip"
-    thumb: "/images/project-wip-wall-20261208.webp"
-
   - id: "wip-pharmacy"
     group: "wip"
     featured: false
@@ -977,8 +1025,8 @@ archive_projects:
     tier_en: "In Progress"
     cat_zh: "药学严肃游戏"
     cat_en: "Pharmacy Serious Game"
-    status_zh: "开发中 · 研发预览"
-    status_en: "In Development"
+    status_zh: "在研孵化 · 严肃游戏"
+    status_en: "Incubating · Serious Game"
     status_kind: "wip"
     name_zh: "《本草与处方》"
     name_en: "Herbs & Prescriptions"

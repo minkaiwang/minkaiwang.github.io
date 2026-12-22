@@ -8,7 +8,7 @@
     <div class="works-header__left">
       <p class="flow-eyebrow">{% if is_en %}COMPLETE INDEX · {{ total_items }} ENTRIES{% else %}全量检索档案 · 共 {{ total_items }} 项{% endif %}</p>
       <h1 class="flow-title">{% if is_en %}Works &amp; Publications{% else %}作品与论文档案{% endif %}</h1>
-      <p class="flow-desc">{% if is_en %}All 13 academic papers, 16 software/game works, and 15 research grants—filter by category or search instantaneously.{% else %}汇集全部 13 篇学术论文、16 项软件与游戏作品、15 项科研项目，支持实时关键词检索与分类筛选。{% endif %}</p>
+      <p class="flow-desc">{% if is_en %}All 13 academic papers, 18 software/game works, and 15 research grants—filter by category or search instantaneously.{% else %}汇集全部 13 篇学术论文、18 项软件与游戏作品、15 项科研项目，支持实时关键词检索与分类筛选。{% endif %}</p>
     </div>
     <div class="works-search-box">
       <i class="fas fa-search" aria-hidden="true"></i>
@@ -57,7 +57,7 @@
       <span class="works-row__badge{% if paper.lead %} is-lead{% endif %}">{{ paper.badge }}</span>
       <div class="works-row__main">
         <a class="works-row__title" href="{{ p_href }}"{% if p_ext %} target="_blank" rel="noopener"{% endif %}>{{ paper.title }}</a>
-        <p class="works-row__sub">{{ paper.authors }} · <em>{{ paper.venue }}</em></p>
+        <p class="works-row__sub">{{ paper.authors | replace: "Wang, M.†", "<strong>Wang, M.†</strong>" | replace: "Wang, M.", "<strong>Wang, M.</strong>" | replace: "王珉锴", "<strong>王珉锴</strong>" }} · <em>{{ paper.venue }}</em></p>
       </div>
       <span class="works-row__cat">{% if is_en %}{{ paper.tag_en }}{% else %}{{ paper.tag_zh }}{% endif %}</span>
       <a class="works-row__go" href="{{ p_href }}"{% if p_ext %} target="_blank" rel="noopener"{% endif %} aria-label="{% if is_en %}Open paper{% else %}查看论文{% endif %}">{% if p_ext %}↗{% else %}→{% endif %}</a>

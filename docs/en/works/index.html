@@ -53,12 +53,12 @@
 
 
 
-  <meta property="og:description" content="Searchable archive of Minkai Wang’s 13 academic papers, 16 games &amp; software platforms, and 15 research grants.">
+  <meta property="og:description" content="Searchable archive of Minkai Wang’s 13 academic papers, 18 games &amp; software platforms, and 15 research grants.">
 
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Archive · Minkai Wang">
-<meta name="twitter:description" content="Searchable archive of Minkai Wang’s 13 academic papers, 16 games &amp; software platforms, and 15 research grants.">
+<meta name="twitter:description" content="Searchable archive of Minkai Wang’s 13 academic papers, 18 games &amp; software platforms, and 15 research grants.">
 <meta name="twitter:url" content="https://minkaiwang.github.io/en/works/">
 
   <meta name="twitter:image" content="https://minkaiwang.github.io/images/social-card.png">
@@ -138,7 +138,7 @@
 
 <!-- end custom head snippets -->
 
-    <link rel="stylesheet" href="/assets/css/pasture-studio.css?v=20261222e">
+    <link rel="stylesheet" href="/assets/css/pasture-studio.css?v=20261222f">
   </head>
   <body class="studio-body">
     
@@ -176,11 +176,19 @@
 <div class="site-controls" role="group" aria-label="Appearance and music">
   <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to night theme" title="Switch to night theme"><i class="fas fa-moon" aria-hidden="true"></i></button>
   <div class="music-widget" data-state="idle">
-    <button class="music-toggle" type="button" aria-label="Play background music V" title="Play background music V"><i class="fas fa-music" aria-hidden="true"></i></button>
+    <button class="music-toggle" type="button" aria-label="Play pastoral music: Pasture Morning" title="Play pastoral music: Pasture Morning"><i class="fas fa-music" aria-hidden="true"></i></button>
     <details class="music-settings">
-      <summary aria-label="Music volume settings" title="Music volume settings"><i class="fas fa-sliders" aria-hidden="true"></i></summary>
+      <summary aria-label="Music track and volume settings" title="Music track and volume settings"><i class="fas fa-sliders" aria-hidden="true"></i></summary>
       <div class="music-panel">
-        <div class="music-panel__track"><i class="fas fa-music" aria-hidden="true"></i><strong>V</strong><span class="music-clock" aria-hidden="true">0:00 / 2:34</span></div>
+        <div class="music-panel__track">
+          <i class="fas fa-music" aria-hidden="true"></i>
+          <strong class="music-track-title">Pasture Morning</strong>
+          <span class="music-clock" aria-hidden="true">0:00 / 1:20</span>
+        </div>
+        <div class="music-track-picker" role="group" aria-label="Select soundtrack">
+          <button type="button" class="music-track-btn is-active" data-track-id="morning" data-src="/assets/audio/pasture-morning.mp3" data-title="Pasture Morning" aria-pressed="true">Morning</button>
+          <button type="button" class="music-track-btn" data-track-id="study" data-src="/assets/audio/pasture-study.mp3" data-title="Quiet Study" aria-pressed="false">Study</button>
+        </div>
         <div class="music-spectrum" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
         <progress class="music-progress" max="1" value="0" aria-label="Background music playback progress"></progress>
         <div class="music-volume-row">
@@ -190,7 +198,7 @@
         </div>
       </div>
     </details>
-    <audio id="background-music" src="/assets/audio/V.mp3" loop preload="metadata"></audio>
+    <audio id="background-music" src="/assets/audio/pasture-morning.mp3" loop preload="metadata"></audio>
   </div>
 </div>
 
@@ -204,9 +212,9 @@
 <div class="almanac-subpage works-page" id="works-archive">
   <header class="works-header">
     <div class="works-header__left">
-      <p class="flow-eyebrow">COMPLETE INDEX · 44 ENTRIES</p>
+      <p class="flow-eyebrow">COMPLETE INDEX · 46 ENTRIES</p>
       <h1 class="flow-title">Works &amp; Publications</h1>
-      <p class="flow-desc">All 13 academic papers, 16 software/game works, and 15 research grants—filter by category or search instantaneously.</p>
+      <p class="flow-desc">All 13 academic papers, 18 software/game works, and 15 research grants—filter by category or search instantaneously.</p>
     </div>
     <div class="works-search-box">
       <i class="fas fa-search" aria-hidden="true"></i>
@@ -216,9 +224,9 @@
   </header>
 
   <div class="works-tabs" role="tablist" aria-label="Filter archive">
-    <button type="button" class="works-tab is-active" role="tab" data-archive-tab="all" aria-selected="true">ALL <span>44</span></button>
+    <button type="button" class="works-tab is-active" role="tab" data-archive-tab="all" aria-selected="true">ALL <span>46</span></button>
     <button type="button" class="works-tab" role="tab" data-archive-tab="papers" aria-selected="false">Papers <span>13</span></button>
-    <button type="button" class="works-tab" role="tab" data-archive-tab="projects" aria-selected="false">Projects &amp; Games <span>16</span></button>
+    <button type="button" class="works-tab" role="tab" data-archive-tab="projects" aria-selected="false">Projects &amp; Games <span>18</span></button>
     <button type="button" class="works-tab" role="tab" data-archive-tab="grants" aria-selected="false">Research Grants <span>15</span></button>
     <span class="works-result-count" id="works-result-count" aria-live="polite"></span>
   </div>
@@ -356,6 +364,42 @@
       <span class="works-row__cat">Indie Game</span>
       <a class="works-row__go" href="https://charmpoint.itch.io/xiaoshuya-chufa" target="_blank" rel="noopener" aria-label="Open Sprout's Journey">↗</a>
     </li>
+    <li class="works-row" data-kind="projects" data-search="2026 《光影体感游乐场》 CameraGame Arcade 纯浏览器离线视觉识别驱动的 5 款教育体感互动游戏合集（含《心念魔法庭院》《身体造字·奇幻墙来了》《光影手影戏》《入画蹴鞠》《凌空编钟》）。 A 5-title browser-native offline computer-vision game collection (MindCleave, Wall is Coming, Shadow Puppet, Ink Cuju, and Air Chimes). 在研孵化 Incubating">
+      <span class="works-row__year">2026</span>
+      <a class="works-row__thumb" href="/en/cv/#wip-cameragame" tabindex="-1" aria-hidden="true">
+        <img src="/images/project-wip-cameragame-20261222.webp" alt="" width="72" height="45" loading="lazy" decoding="async" />
+      </a>
+      <div class="works-row__main">
+        <a class="works-row__title" href="/en/cv/#wip-cameragame">CameraGame Arcade</a>
+        <p class="works-row__sub">A 5-title browser-native offline computer-vision game collection (MindCleave, Wall is Coming, Shadow Puppet, Ink Cuju, and Air Chimes).</p>
+      </div>
+      <span class="works-row__cat">Incubating</span>
+      <a class="works-row__go" href="/en/cv/#wip-cameragame" aria-label="Open CameraGame Arcade">→</a>
+    </li>
+    <li class="works-row" data-kind="projects" data-search="2026 CharmWorld 二维校园课堂 CharmWorld 2D Campus 面向课堂协作与数字展厅的 2D 像素校园虚拟学习空间，支持空间语音课堂、分组讨论、AI 导览 NPC 与像素便签展区。 A 2D pixel-art virtual campus learning space with spatial voice classrooms, breakout rooms, AI docent NPCs, and interactive exhibit galleries. 在研孵化 Incubating">
+      <span class="works-row__year">2026</span>
+      <a class="works-row__thumb" href="/en/cv/#wip-charmworld" tabindex="-1" aria-hidden="true">
+        <img src="/images/project-wip-charmworld-20261222.webp" alt="" width="72" height="45" loading="lazy" decoding="async" />
+      </a>
+      <div class="works-row__main">
+        <a class="works-row__title" href="/en/cv/#wip-charmworld">CharmWorld 2D Campus</a>
+        <p class="works-row__sub">A 2D pixel-art virtual campus learning space with spatial voice classrooms, breakout rooms, AI docent NPCs, and interactive exhibit galleries.</p>
+      </div>
+      <span class="works-row__cat">Incubating</span>
+      <a class="works-row__go" href="/en/cv/#wip-charmworld" aria-label="Open CharmWorld 2D Campus">→</a>
+    </li>
+    <li class="works-row" data-kind="projects" data-search="2026 数字游戏学习平台 Digital Game Learning Studio 面向学生的零门槛 AI 游戏自学创作平台（基于 OhMyGame 定制），支持纯浏览器对话做游戏、离线语音带练与一键导出。 A browser-based student AI game-creation studio customized from OhMyGame, with conversational prototyping, offline voice-guided tutorials, and one-click export. 在研孵化 Incubating">
+      <span class="works-row__year">2026</span>
+      <a class="works-row__thumb" href="/en/cv/#wip-onmygame" tabindex="-1" aria-hidden="true">
+        <img src="/images/project-wip-onmygame-20261222.webp" alt="" width="72" height="45" loading="lazy" decoding="async" />
+      </a>
+      <div class="works-row__main">
+        <a class="works-row__title" href="/en/cv/#wip-onmygame">Digital Game Learning Studio</a>
+        <p class="works-row__sub">A browser-based student AI game-creation studio customized from OhMyGame, with conversational prototyping, offline voice-guided tutorials, and one-click export.</p>
+      </div>
+      <span class="works-row__cat">Incubating</span>
+      <a class="works-row__go" href="/en/cv/#wip-onmygame" aria-label="Open Digital Game Learning Studio">→</a>
+    </li>
     <li class="works-row" data-kind="projects" data-search="2026 《松一下》 Songyixia (Unwind 3D) 基于 WebGL 的 3D 微缩海角互动减压应用，融合划沙、放灯、声景与多模态体验。 WebGL 3D miniature headland relaxation app blending sand raking, lantern floating, and soundscapes. 在研孵化 In Progress">
       <span class="works-row__year">2026</span>
       <a class="works-row__thumb" href="/en/cv/#projects-wip" tabindex="-1" aria-hidden="true">
@@ -392,18 +436,6 @@
       <span class="works-row__cat">In Progress</span>
       <a class="works-row__go" href="/en/cv/#projects-wip" aria-label="Open AG Training Life Simulator">→</a>
     </li>
-    <li class="works-row" data-kind="projects" data-search="2026 《奇幻墙来了》 Wall is Coming 纯浏览器端本地摄像头全身剪影体感穿墙互动游戏，支持象形造字挑战。 Browser-native local webcam silhouette body-motion puzzle game supporting pictograph word challenges. 在研孵化 In Progress">
-      <span class="works-row__year">2026</span>
-      <a class="works-row__thumb" href="/en/cv/#projects-wip" tabindex="-1" aria-hidden="true">
-        <img src="/images/project-wip-wall-20261208.webp" alt="" width="72" height="45" loading="lazy" decoding="async" />
-      </a>
-      <div class="works-row__main">
-        <a class="works-row__title" href="/en/cv/#projects-wip">Wall is Coming</a>
-        <p class="works-row__sub">Browser-native local webcam silhouette body-motion puzzle game supporting pictograph word challenges.</p>
-      </div>
-      <span class="works-row__cat">In Progress</span>
-      <a class="works-row__go" href="/en/cv/#projects-wip" aria-label="Open Wall is Coming">→</a>
-    </li>
     <li class="works-row" data-kind="projects" data-search="2026 《本草与处方》 Herbs &amp; Prescriptions 面向合理用药教育的中西医情境严肃游戏原型。 Contextual serious game prototype for rational medication education blending traditional and modern medicine. 在研孵化 In Progress">
       <span class="works-row__year">2026</span>
       <a class="works-row__thumb" href="/en/cv/#projects-wip" tabindex="-1" aria-hidden="true">
@@ -420,7 +452,7 @@
       <span class="works-row__badge">ILE</span>
       <div class="works-row__main">
         <a class="works-row__title" href="/en/cv/#publications">AI-Supported Project-Based Learning: Contrasting AI-Related and Collaboration Self-Report Patterns</a>
-        <p class="works-row__sub">Gong, Y., Wang, M., Yu, Y., Wang, Z., Chen, Q., &amp; Gu, H. · <em>Interactive Learning Environments</em></p>
+        <p class="works-row__sub">Gong, Y., <strong>Wang, M.</strong>, Yu, Y., Wang, Z., Chen, Q., &amp; Gu, H. · <em>Interactive Learning Environments</em></p>
       </div>
       <span class="works-row__cat">Accepted · JCR Q1 (IF 6.7)</span>
       <a class="works-row__go" href="/en/cv/#publications" aria-label="Open paper">→</a>
@@ -429,7 +461,7 @@
       <span class="works-row__badge">EAIT</span>
       <div class="works-row__main">
         <a class="works-row__title" href="/en/cv/#publications">Investigating the effectiveness and boundary conditions of generative AI scaffolding in science game-based learning</a>
-        <p class="works-row__sub">Gong, Y., Wang, M., Li, W., Gu, H., Peng, H., Chi, H., &amp; Qian, Y. · <em>Education and Information Technologies</em></p>
+        <p class="works-row__sub">Gong, Y., <strong>Wang, M.</strong>, Li, W., Gu, H., Peng, H., Chi, H., &amp; Qian, Y. · <em>Education and Information Technologies</em></p>
       </div>
       <span class="works-row__cat">Accepted · JCR Q1 (IF 7.2)</span>
       <a class="works-row__go" href="/en/cv/#publications" aria-label="Open paper">→</a>
@@ -438,7 +470,7 @@
       <span class="works-row__badge is-lead">npj DM</span>
       <div class="works-row__main">
         <a class="works-row__title" href="https://doi.org/10.1038/s41746-026-03182-4" target="_blank" rel="noopener">Intervention fidelity and competency translation of serious games in pharmacy education: a scoping umbrella review</a>
-        <p class="works-row__sub">Yu, Y.†, Wang, M.†, Gong, Y., Zhang, D., Wu, F., &amp; Gu, H. · <em>npj Digital Medicine</em></p>
+        <p class="works-row__sub">Yu, Y.†, <strong><strong>Wang, M.</strong>†</strong>, Gong, Y., Zhang, D., Wu, F., &amp; Gu, H. · <em>npj Digital Medicine</em></p>
       </div>
       <span class="works-row__cat">Co-first · Published · IF 18.0</span>
       <a class="works-row__go" href="https://doi.org/10.1038/s41746-026-03182-4" target="_blank" rel="noopener" aria-label="Open paper">↗</a>
@@ -447,7 +479,7 @@
       <span class="works-row__badge">CSSCI</span>
       <div class="works-row__main">
         <a class="works-row__title" href="https://openedu.sou.edu.cn/frontsite/series_details.aspx?id=2800" target="_blank" rel="noopener">智能时代，教育何为——2026 世界数字教育大会综述</a>
-        <p class="works-row__sub">翟雪松, 王珉锴, 程莉莉, 赵川 · <em>开放教育研究, 32(3), 59-66</em></p>
+        <p class="works-row__sub">翟雪松, <strong>王珉锴</strong>, 程莉莉, 赵川 · <em>开放教育研究, 32(3), 59-66</em></p>
       </div>
       <span class="works-row__cat">CSSCI · Composite IF 11.401</span>
       <a class="works-row__go" href="https://openedu.sou.edu.cn/frontsite/series_details.aspx?id=2800" target="_blank" rel="noopener" aria-label="Open paper">↗</a>
@@ -456,7 +488,7 @@
       <span class="works-row__badge">JECR</span>
       <div class="works-row__main">
         <a class="works-row__title" href="https://doi.org/10.1177/07356331261474369" target="_blank" rel="noopener">Generative Scaffolding in Pre-Trip Games: Effects of a GenAI-Chatbot on Inquiry-Based Learning</a>
-        <p class="works-row__sub">Chen, Q., Gong, Y., Wang, M., Lin, J., Gu, H., Peng, H., &amp; Chi, H. · <em>Journal of Educational Computing Research</em></p>
+        <p class="works-row__sub">Chen, Q., Gong, Y., <strong>Wang, M.</strong>, Lin, J., Gu, H., Peng, H., &amp; Chi, H. · <em>Journal of Educational Computing Research</em></p>
       </div>
       <span class="works-row__cat">JCR Q1 · IF 8.5</span>
       <a class="works-row__go" href="https://doi.org/10.1177/07356331261474369" target="_blank" rel="noopener" aria-label="Open paper">↗</a>
@@ -465,7 +497,7 @@
       <span class="works-row__badge">EC</span>
       <div class="works-row__main">
         <a class="works-row__title" href="https://www.sciencedirect.com/science/article/pii/S1875952126000042" target="_blank" rel="noopener">Beyond pre-scripted interactions: Mapping the integration of LLMs in digital game-based learning - a scoping review</a>
-        <p class="works-row__sub">Gong, Y., Wang, M., Tu, Y., Huang, C., &amp; Zhang, D. · <em>Entertainment Computing, 56, 101082</em></p>
+        <p class="works-row__sub">Gong, Y., <strong>Wang, M.</strong>, Tu, Y., Huang, C., &amp; Zhang, D. · <em>Entertainment Computing, 56, 101082</em></p>
       </div>
       <span class="works-row__cat">JCR Q2 · IF 2.4</span>
       <a class="works-row__go" href="https://www.sciencedirect.com/science/article/pii/S1875952126000042" target="_blank" rel="noopener" aria-label="Open paper">↗</a>
@@ -474,7 +506,7 @@
       <span class="works-row__badge is-lead">JECR</span>
       <div class="works-row__main">
         <a class="works-row__title" href="https://journals.sagepub.com/doi/abs/10.1177/07356331251321719" target="_blank" rel="noopener">Effects of Incorporating a Large Language Model-Based Adaptive Mechanism Into Contextual Games on Students' Academic Performance, Flow Experience, Cognitive Load and Behavioral Patterns</a>
-        <p class="works-row__sub">Wang, M., Zhang, D., Zhu, J., &amp; Gu, H. · <em>Journal of Educational Computing Research, 63(3), 662-694</em></p>
+        <p class="works-row__sub"><strong>Wang, M.</strong>, Zhang, D., Zhu, J., &amp; Gu, H. · <em>Journal of Educational Computing Research, 63(3), 662-694</em></p>
       </div>
       <span class="works-row__cat">First Author · ESI Highly Cited · IF 8.5</span>
       <a class="works-row__go" href="https://journals.sagepub.com/doi/abs/10.1177/07356331251321719" target="_blank" rel="noopener" aria-label="Open paper">↗</a>
@@ -483,7 +515,7 @@
       <span class="works-row__badge is-lead">JCAL</span>
       <div class="works-row__main">
         <a class="works-row__title" href="https://onlinelibrary.wiley.com/doi/abs/10.1111/jcal.70139" target="_blank" rel="noopener">Boosting Student Engagement in STEM: Integrating Large Language Model-Based Virtual Agents Into Alternate Reality Games</a>
-        <p class="works-row__sub">Wang, M., Zhu, J., Hwang, G., Chang, S., Yang, Q., &amp; Zhang, D. · <em>Journal of Computer Assisted Learning, 41(6)</em></p>
+        <p class="works-row__sub"><strong>Wang, M.</strong>, Zhu, J., Hwang, G., Chang, S., Yang, Q., &amp; Zhang, D. · <em>Journal of Computer Assisted Learning, 41(6)</em></p>
       </div>
       <span class="works-row__cat">First Author · JCR Q1 · IF 4.6</span>
       <a class="works-row__go" href="https://onlinelibrary.wiley.com/doi/abs/10.1111/jcal.70139" target="_blank" rel="noopener" aria-label="Open paper">↗</a>
@@ -492,7 +524,7 @@
       <span class="works-row__badge is-lead">EC</span>
       <div class="works-row__main">
         <a class="works-row__title" href="https://www.sciencedirect.com/science/article/pii/S1875952125000400" target="_blank" rel="noopener">Optimizing experiential learning in science education: The role of two-tier testing in digital game-based learning</a>
-        <p class="works-row__sub">Wang, M., Zhu, J., Gu, H., Zhang, J., Wu, D., &amp; Wang, P. · <em>Entertainment Computing, 54, 100960</em></p>
+        <p class="works-row__sub"><strong>Wang, M.</strong>, Zhu, J., Gu, H., Zhang, J., Wu, D., &amp; Wang, P. · <em>Entertainment Computing, 54, 100960</em></p>
       </div>
       <span class="works-row__cat">First Author · JCR Q2 · IF 2.4</span>
       <a class="works-row__go" href="https://www.sciencedirect.com/science/article/pii/S1875952125000400" target="_blank" rel="noopener" aria-label="Open paper">↗</a>
@@ -501,7 +533,7 @@
       <span class="works-row__badge is-lead">EC</span>
       <div class="works-row__main">
         <a class="works-row__title" href="https://www.sciencedirect.com/science/article/pii/S1875952125000916" target="_blank" rel="noopener">Integrating artificial intelligence and gamification in rehabilitation: A scoping review</a>
-        <p class="works-row__sub">Wang, M., Zhu, J., Qian, W., &amp; Gu, H. · <em>Entertainment Computing, 55, 101011</em></p>
+        <p class="works-row__sub"><strong>Wang, M.</strong>, Zhu, J., Qian, W., &amp; Gu, H. · <em>Entertainment Computing, 55, 101011</em></p>
       </div>
       <span class="works-row__cat">First Author · JCR Q2 · IF 2.4</span>
       <a class="works-row__go" href="https://www.sciencedirect.com/science/article/pii/S1875952125000916" target="_blank" rel="noopener" aria-label="Open paper">↗</a>
@@ -510,7 +542,7 @@
       <span class="works-row__badge">JECR</span>
       <div class="works-row__main">
         <a class="works-row__title" href="https://journals.sagepub.com/doi/abs/10.1177/07356331251396354" target="_blank" rel="noopener">Asking, Playing, Learning: Investigating Large Language Model-Based Scaffolding in Digital Game-Based Learning for Elementary Artificial Intelligence Education</a>
-        <p class="works-row__sub">Gong, Y., Wang, M., He, L., Xu, C., &amp; Yu, Y. · <em>Journal of Educational Computing Research, 64(2), 311-343</em></p>
+        <p class="works-row__sub">Gong, Y., <strong>Wang, M.</strong>, He, L., Xu, C., &amp; Yu, Y. · <em>Journal of Educational Computing Research, 64(2), 311-343</em></p>
       </div>
       <span class="works-row__cat">JCR Q1 · IF 8.5</span>
       <a class="works-row__go" href="https://journals.sagepub.com/doi/abs/10.1177/07356331251396354" target="_blank" rel="noopener" aria-label="Open paper">↗</a>
@@ -519,7 +551,7 @@
       <span class="works-row__badge">AS</span>
       <div class="works-row__main">
         <a class="works-row__title" href="https://www.mdpi.com/2076-3417/14/15/6418" target="_blank" rel="noopener">The Impact of a Digital Game-Based AI Chatbot on Students' Academic Performance, Higher-Order Thinking, and Behavioral Patterns in an Information Technology Curriculum</a>
-        <p class="works-row__sub">Xu, Y., Zhu, J., Wang, M., Qian, F., Yang, Y., &amp; Zhang, J. · <em>Applied Sciences, 14(15): 6418</em></p>
+        <p class="works-row__sub">Xu, Y., Zhu, J., <strong>Wang, M.</strong>, Qian, F., Yang, Y., &amp; Zhang, J. · <em>Applied Sciences, 14(15): 6418</em></p>
       </div>
       <span class="works-row__cat">JCR Q2 · IF 2.9</span>
       <a class="works-row__go" href="https://www.mdpi.com/2076-3417/14/15/6418" target="_blank" rel="noopener" aria-label="Open paper">↗</a>
@@ -528,7 +560,7 @@
       <span class="works-row__badge">AS</span>
       <div class="works-row__main">
         <a class="works-row__title" href="https://www.mdpi.com/2076-3417/14/15/6484" target="_blank" rel="noopener">The Effectiveness of a Digital Twin Learning System in Assisting Engineering Education Courses: A Case of Landscape Architecture</a>
-        <p class="works-row__sub">Zhang, J., Zhu, J., Tu, W., Wang, M., Yang, Y., Qian, F., &amp; Xu, Y. · <em>Applied Sciences, 14(15): 6484</em></p>
+        <p class="works-row__sub">Zhang, J., Zhu, J., Tu, W., <strong>Wang, M.</strong>, Yang, Y., Qian, F., &amp; Xu, Y. · <em>Applied Sciences, 14(15): 6484</em></p>
       </div>
       <span class="works-row__cat">JCR Q2 · IF 2.9</span>
       <a class="works-row__go" href="https://www.mdpi.com/2076-3417/14/15/6484" target="_blank" rel="noopener" aria-label="Open paper">↗</a>
@@ -695,8 +727,8 @@
       </div>
     </footer>
 
-    <script src="/assets/js/research-controls.js?v=20261106a" defer></script>
-    <script src="/assets/js/pasture-studio.js?v=20261222e" defer></script>
+    <script src="/assets/js/research-controls.js?v=20261222f" defer></script>
+    <script src="/assets/js/pasture-studio.js?v=20261222f" defer></script>
     
   </body>
 </html>

@@ -5,10 +5,10 @@ author_profile: true
 author: minkai-en
 locale: en-US
 seo_title: "Full Academic CV · Minkai Wang"
-description: "Minkai Wang's full academic CV featuring education, 13 publications, 16 projects & games, 15 grants, 31 peer-reviewed journals, and teaching experience."
+description: "Minkai Wang's full academic CV featuring education, 13 publications, 18 projects & games, 15 grants, 31 peer-reviewed journals, and teaching experience."
 stylesheets:
   - /assets/css/home.css?v=20261125c
-  - /assets/css/egg-pasture.css?v=20261222d
+  - /assets/css/egg-pasture.css?v=20261222f
   - /assets/css/research-motion.css?v=20261222c
 ---
 
@@ -21,7 +21,7 @@ stylesheets:
       <p class="cv-page-banner__sub">Ph.D. Student in Educational Technology, Zhejiang University · Game-Based Learning &amp; AI in Education</p>
     </div>
     <div class="cv-page-banner__actions">
-      <a class="collab-btn collab-btn--primary" href="/files/Minkai_Wang_Resume_CN.pdf?v=20261222a" download><i class="fas fa-download" aria-hidden="true"></i>Download 2-Page PDF</a>
+      <a class="collab-btn collab-btn--primary" href="/files/Minkai_Wang_Resume_CN.pdf?v=20261222b" download><i class="fas fa-download" aria-hidden="true"></i>Download 2-Page PDF</a>
       <a class="collab-btn collab-btn--gold" href="/en/collaborate/"><i class="fas fa-handshake" aria-hidden="true"></i>Products &amp; Collab</a>
       <a class="collab-btn collab-btn--soft" href="/en/"><i class="fas fa-home" aria-hidden="true"></i>Back to Home</a>
     </div>
@@ -37,7 +37,7 @@ stylesheets:
 </p>
 
 <p>
-  His research focuses on game-based learning, adaptive games, and player experience. He has published over ten papers in journals such as <em>npj Digital Medicine</em>, <em>Journal of Computer Assisted Learning</em>, and <em>Journal of Educational Computing Research</em>; serves on the editorial board of <em>Journal of Games, Technology &amp; Interaction</em>; and peer-reviews for more than thirty international journals (including 20 SCIE/SSCI titles). He also leads the WeChat Official Account &ldquo;Digital Game-Based Learning Research&rdquo; (数字游戏学习研究), sharing knowledge and insights on game-based learning.
+  His research focuses on game-based learning, adaptive games, and player experience. He has published over ten papers in journals such as <em>npj Digital Medicine</em>, <em>Journal of Computer Assisted Learning</em>, and <em>Journal of Educational Computing Research</em>; serves on the editorial board of <a class="advisor-link" href="https://journals.weyoungpress.com/jgti/en/about/editorialMasthead" target="_blank" rel="noopener"><em>Journal of Games, Technology &amp; Interaction</em></a>; and peer-reviews for more than thirty international journals (including 20 SCIE/SSCI titles). He also leads the WeChat Official Account &ldquo;Digital Game-Based Learning Research&rdquo; (数字游戏学习研究), sharing knowledge and insights on game-based learning.
 </p>
 
 <div class="research-tags" aria-label="Research focus keywords">
@@ -152,10 +152,10 @@ stylesheets:
 <div class="project-shelf-header">
   <h2 id="projects">Projects</h2>
   <div class="project-filter-bar" role="group" aria-label="Filter projects by category">
-    <button type="button" class="project-filter-btn is-active" data-filter="all" aria-pressed="true">All <span class="pub-filter-count">16</span></button>
+    <button type="button" class="project-filter-btn is-active" data-filter="all" aria-pressed="true">All <span class="pub-filter-count">18</span></button>
     <button type="button" class="project-filter-btn" data-filter="live" aria-pressed="false">Live Platforms &amp; Games <span class="pub-filter-count">7</span></button>
     <button type="button" class="project-filter-btn" data-filter="indie" aria-pressed="false">Indie &amp; Open-Source <span class="pub-filter-count">4</span></button>
-    <button type="button" class="project-filter-btn" data-filter="wip" aria-pressed="false">In Progress <span class="pub-filter-count">5</span></button>
+    <button type="button" class="project-filter-btn" data-filter="wip" aria-pressed="false">Incubating <span class="pub-filter-count">7</span></button>
   </div>
 </div>
 
@@ -389,6 +389,58 @@ stylesheets:
   </div>
   <div class="project-grid project-grid--wip">
 
+    <div class="project-card project-card--wip project-card--wip-lead" id="wip-cameragame">
+      <div class="publication-row">
+        <div class="pub-media-rotator" data-compact="true">
+          <img src="/images/project-wip-cameragame-20261222.webp" alt="CameraGame Arcade 5-title browser offline motion-sensing collection gallery" width="1440" height="810" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <div class="project-title-row">
+            <strong>CameraGame Arcade</strong>
+            <span class="project-status project-status--wip">Incubating · 5 Titles</span>
+          </div>
+          <p class="wip-desc">A browser-native offline computer-vision educational motion-sensing collection (zero video upload, exhibition privacy mode) supporting webcam and keyboard-mouse play.</p>
+          <div class="wip-subgames" aria-label="Included games">
+            <span>MindCleave</span>
+            <span>Wall is Coming</span>
+            <span>Shadow Puppet</span>
+            <span>Ink Cuju</span>
+            <span>Air Chimes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card project-card--wip" id="wip-charmworld">
+      <div class="publication-row">
+        <div class="pub-media-rotator" data-compact="true">
+          <img src="/images/project-wip-charmworld-20261222.webp" alt="CharmWorld 2D pixel virtual campus classroom and AI docent preview" width="1440" height="810" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <div class="project-title-row">
+            <strong>CharmWorld 2D Campus</strong>
+            <span class="project-status project-status--wip">Incubating</span>
+          </div>
+          <p class="wip-desc">A 2D pixel-art virtual campus learning space with spatial voice classrooms, breakout rooms, AI docent NPCs, and interactive exhibit galleries.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card project-card--wip" id="wip-onmygame">
+      <div class="publication-row">
+        <div class="pub-media-rotator" data-compact="true">
+          <img src="/images/project-wip-onmygame-20261222.webp" alt="Digital Game Learning Studio browser AI game creation workspace preview" width="1440" height="810" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <div class="project-title-row">
+            <strong>Digital Game Learning Studio</strong>
+            <span class="project-status project-status--wip">Incubating</span>
+          </div>
+          <p class="wip-desc">A browser-based student AI game-creation studio customized from <em>OhMyGame</em>, with conversational prototyping, offline voice tutorials, and one-click export.</p>
+        </div>
+      </div>
+    </div>
+
     <div class="project-card project-card--wip">
       <div class="publication-row">
         <div class="pub-media-rotator" data-compact="true">
@@ -397,7 +449,7 @@ stylesheets:
         <div>
           <div class="project-title-row">
             <strong>Songyixia (Unwind 3D)</strong>
-            <span class="project-status project-status--wip">In Progress</span>
+            <span class="project-status project-status--wip">Incubating</span>
           </div>
           <p class="wip-desc">A WebGL 3D miniature headland relaxation app blending sand raking, lantern floating, soundscapes, and multimodal interaction.</p>
         </div>
@@ -412,7 +464,7 @@ stylesheets:
         <div>
           <div class="project-title-row">
             <strong>Esporter: Pro Player Simulator</strong>
-            <span class="project-status project-status--wip">In Progress</span>
+            <span class="project-status project-status--wip">Incubating</span>
           </div>
           <p class="wip-desc">A bilingual esports career narrative and competitive decision-making simulation game.</p>
         </div>
@@ -427,24 +479,9 @@ stylesheets:
         <div>
           <div class="project-title-row">
             <strong>AG Training Life Simulator</strong>
-            <span class="project-status project-status--wip">In Progress</span>
+            <span class="project-status project-status--wip">Incubating</span>
           </div>
           <p class="wip-desc">An interactive esports club &amp; academy training-life simulation experience.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="project-card project-card--wip">
-      <div class="publication-row">
-        <div class="pub-media-rotator" data-compact="true">
-          <img src="/images/project-wip-wall-20261208.webp" alt="Wall is Coming browser camera silhouette game title preview" width="1280" height="720" loading="lazy" decoding="async">
-        </div>
-        <div>
-          <div class="project-title-row">
-            <strong>Wall is Coming</strong>
-            <span class="project-status project-status--wip">In Progress</span>
-          </div>
-          <p class="wip-desc">A local-inference browser camera full-body silhouette game featuring embodied pictograph calligraphy and party challenges.</p>
         </div>
       </div>
     </div>
@@ -457,7 +494,7 @@ stylesheets:
         <div>
           <div class="project-title-row">
             <strong>Herbs &amp; Prescriptions</strong>
-            <span class="project-status project-status--wip">In Progress</span>
+            <span class="project-status project-status--wip">Incubating</span>
           </div>
           <p class="wip-desc">A contextual serious game prototype supporting rational medication education across Western and traditional Chinese pharmacy.</p>
         </div>
@@ -720,5 +757,5 @@ stylesheets:
 </section>
 {% include cv-pager.html %}
 <script src="/assets/js/research-home.js?v=20261208a" defer></script>
-<script src="/assets/js/research-controls.js?v=20261106a" defer></script>
+<script src="/assets/js/research-controls.js?v=20261222f" defer></script>
 <script src="/assets/js/research-gallery.js?v=20261222a" defer></script>

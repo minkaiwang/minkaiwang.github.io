@@ -119,7 +119,7 @@
 <link rel="stylesheet" href="/assets/css/main.css">
 
     <link rel="stylesheet" href="/assets/css/home.css?v=20261125c">
-    <link rel="stylesheet" href="/assets/css/egg-pasture.css?v=20261222d">
+    <link rel="stylesheet" href="/assets/css/egg-pasture.css?v=20261222f">
     <link rel="stylesheet" href="/assets/css/research-motion.css?v=20261222c">
 
 
@@ -179,11 +179,19 @@
 <div class="site-controls" role="group" aria-label="Appearance and music">
   <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to night theme" title="Switch to night theme"><i class="fas fa-moon" aria-hidden="true"></i></button>
   <div class="music-widget" data-state="idle">
-    <button class="music-toggle" type="button" aria-label="Play background music V" title="Play background music V"><i class="fas fa-music" aria-hidden="true"></i></button>
+    <button class="music-toggle" type="button" aria-label="Play pastoral music: Pasture Morning" title="Play pastoral music: Pasture Morning"><i class="fas fa-music" aria-hidden="true"></i></button>
     <details class="music-settings">
-      <summary aria-label="Music volume settings" title="Music volume settings"><i class="fas fa-sliders" aria-hidden="true"></i></summary>
+      <summary aria-label="Music track and volume settings" title="Music track and volume settings"><i class="fas fa-sliders" aria-hidden="true"></i></summary>
       <div class="music-panel">
-        <div class="music-panel__track"><i class="fas fa-music" aria-hidden="true"></i><strong>V</strong><span class="music-clock" aria-hidden="true">0:00 / 2:34</span></div>
+        <div class="music-panel__track">
+          <i class="fas fa-music" aria-hidden="true"></i>
+          <strong class="music-track-title">Pasture Morning</strong>
+          <span class="music-clock" aria-hidden="true">0:00 / 1:20</span>
+        </div>
+        <div class="music-track-picker" role="group" aria-label="Select soundtrack">
+          <button type="button" class="music-track-btn is-active" data-track-id="morning" data-src="/assets/audio/pasture-morning.mp3" data-title="Pasture Morning" aria-pressed="true">Morning</button>
+          <button type="button" class="music-track-btn" data-track-id="study" data-src="/assets/audio/pasture-study.mp3" data-title="Quiet Study" aria-pressed="false">Study</button>
+        </div>
         <div class="music-spectrum" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
         <progress class="music-progress" max="1" value="0" aria-label="Background music playback progress"></progress>
         <div class="music-volume-row">
@@ -193,7 +201,7 @@
         </div>
       </div>
     </details>
-    <audio id="background-music" src="/assets/audio/V.mp3" loop preload="metadata"></audio>
+    <audio id="background-music" src="/assets/audio/pasture-morning.mp3" loop preload="metadata"></audio>
   </div>
 </div>
 
@@ -526,7 +534,7 @@ document.addEventListener("DOMContentLoaded", function () {
   </div>
 </section>
 
-<script src="/assets/js/research-controls.js?v=20261106a" defer=""></script>
+<script src="/assets/js/research-controls.js?v=20261222f" defer=""></script>
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
