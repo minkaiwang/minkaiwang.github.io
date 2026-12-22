@@ -138,10 +138,9 @@
 
 <!-- end custom head snippets -->
 
-    <link rel="stylesheet" href="/assets/css/pasture-studio.css?v=20261222b">
+    <link rel="stylesheet" href="/assets/css/pasture-studio.css?v=20261222e">
   </head>
   <body class="studio-body">
-    <div class="almanac-ribbon" aria-hidden="true"></div>
     
 
 
@@ -202,277 +201,163 @@
 
     <main id="main" class="almanac-main">
       
-<div class="almanac-subpage journey-almanac">
-  <header class="flow-header">
-    <div>
-      <p class="flow-eyebrow">像素手账成长档案 · 2017 – 2026</p>
-      <h1 class="flow-title">学术与创作年表</h1>
-      <p class="flow-desc">以五幅原创 16-bit 像素场景记录从军旅起步、树大第一款教育游戏、浙工大屏峰科研突破到浙大读博与独立发售的轨迹，每章均直连对应阶段的论文、课题与作品。</p>
+<div class="journey-storybook">
+  <!-- Whisper-light Floating Year Rail & Auto-Walk Pill (Zero Heavy Header Wall!) -->
+  <div class="story-toolbar" aria-label="年表导航与漫游控制">
+    <nav class="story-year-index" id="chapter-index" aria-label="按年份快速定位">
+      <a class="story-year-dot is-active" href="#chapter-2026" data-chapter-target="chapter-2026">2026</a>
+      <a class="story-year-dot" href="#chapter-2025" data-chapter-target="chapter-2025">2025</a>
+      <a class="story-year-dot" href="#chapter-2023" data-chapter-target="chapter-2023">2023</a>
+      <a class="story-year-dot" href="#chapter-2021" data-chapter-target="chapter-2021">2021</a>
+      <a class="story-year-dot" href="#chapter-2018" data-chapter-target="chapter-2018">2018</a>
+    </nav>
+    <button type="button" class="editorial-pill editorial-pill--warm story-tour-btn" id="chick-autowalk-btn" aria-pressed="false">
+      <i class="fas fa-shoe-prints" aria-hidden="true"></i>
+      <span data-idle-label="小鸡带我逛" data-active-label="暂停漫步">小鸡带我逛</span>
+    </button>
+  </div>
+
+  <!-- Living Sweeping S-Curve 16-bit Pixel Storybook Stage (Opens Immediately Under Navbar!) -->
+  <div class="storybook-stage" id="journey-stage">
+    <canvas class="storybook-trail-canvas" id="journey-trail-canvas" aria-hidden="true"></canvas>
+
+    <!-- Pure Uncluttered Interactive Chick Overlay (Bubble appears smoothly on click/hover/chapter change) -->
+    <div class="chick-overlay" id="chick-overlay">
+      <div class="chick-bubble" id="chick-bubble" role="status" aria-live="polite">
+        戴上博士帽啦！npj Digital Medicine 正式见刊～
+      </div>
+      <button type="button" class="chick-actor" id="chick-actor" aria-label="点击像素小鸡跳跃互动" title="点我跳跃掉落金蛋！">
+        <span class="chick-actor__sparkles" id="chick-sparkles" aria-hidden="true"></span>
+        <span class="chick-actor__sprite" id="chick-sprite" data-state="idle" style="background-image: url('/images/sprites/chick-2026-springer.png');"></span>
+      </button>
+      <span class="chick-actor__tag" id="chick-tag">求是博士小鸡</span>
     </div>
-    <div class="flow-header__actions">
-      <a class="almanac-btn almanac-btn--primary" href="/cv/">查看完整简历 →</a>
-      <a class="almanac-btn almanac-btn--soft" href="/works/">全量 44 项档案</a>
-    </div>
-  </header>
 
-  <!-- Original Horizontal Chapter Index Strip -->
-  <nav class="chapter-index" id="chapter-index" aria-label="按章节快速定位">
-    <a class="chapter-tab is-active" href="#chapter-2026" data-chapter-target="chapter-2026">
-      <span class="chapter-tab__num">01</span>
-      <strong class="chapter-tab__year">2026</strong>
-      <span class="chapter-tab__name">浙大求是与学术牧场开售</span>
-    </a>
-    <a class="chapter-tab" href="#chapter-2025" data-chapter-target="chapter-2025">
-      <span class="chapter-tab__num">02</span>
-      <strong class="chapter-tab__year">2025</strong>
-      <span class="chapter-tab__name">运河灯火与顶刊科研突破</span>
-    </a>
-    <a class="chapter-tab" href="#chapter-2023" data-chapter-target="chapter-2023">
-      <span class="chapter-tab__num">03</span>
-      <strong class="chapter-tab__year">2023</strong>
-      <span class="chapter-tab__name">屏峰竹影与 AI 游戏实验室</span>
-    </a>
-    <a class="chapter-tab" href="#chapter-2021" data-chapter-target="chapter-2021">
-      <span class="chapter-tab__num">04</span>
-      <strong class="chapter-tab__year">2021</strong>
-      <span class="chapter-tab__name">樱花小站与第一款教育游戏</span>
-    </a>
-    <a class="chapter-tab" href="#chapter-2018" data-chapter-target="chapter-2018">
-      <span class="chapter-tab__num">05</span>
-      <strong class="chapter-tab__year">2018</strong>
-      <span class="chapter-tab__name">星空哨所与迷彩行囊</span>
-    </a>
-  </nav>
+    <ol class="storybook-chapters" id="journey-chapters">
+      <li class="story-row is-art-left is-current-chapter" id="chapter-2026" data-chapter="chapter-2026" data-year="2026" data-season="meadow" style="--paint: 1;">
 
-  <!-- Five Original Editorial Bookplate Chapter Spreads -->
-  <ol class="chapter-stack" id="journey-chapters">
-    <li class="chapter-card" id="chapter-2026" data-chapter="chapter-2026">
-      <figure class="chapter-card__plate">
-        <div class="chapter-card__img-wrap">
-          <img src="/images/egg-hero-desktop-v23.webp" data-day-src="/images/egg-hero-desktop-v23.webp" data-night-src="/images/egg-hero-night-v23.webp" alt="2026 浙大求是与学术牧场开售" width="1440" height="810" loading="eager" decoding="async" />
-        </div>
-        <figcaption class="chapter-card__figcap">
-          <span>PLATE 01 · 2026</span>
-          <span>浙江大学 · 教育技术学博士研究生</span>
-        </figcaption>
-      </figure>
+        <figure class="story-art">
+          <div class="story-art__mask">
+            <img src="/images/egg-hero-desktop-v23.webp" data-day-src="/images/egg-hero-desktop-v23.webp" data-night-src="/images/egg-hero-night-v23.webp" alt="2026 浙大求是与学术牧场开售" width="1440" height="810" loading="eager" decoding="async" />
+            <canvas class="plate-fx-canvas" data-season="meadow" aria-hidden="true"></canvas>
+          </div>
+        </figure>
 
-      <div class="chapter-card__content">
-        <div class="chapter-card__eyebrow">
-          <span class="chapter-card__badge">CHAPTER 01</span>
-          <span class="chapter-card__span">2026.01 – 至今</span>
-        </div>
+        <div class="story-spine-gap" aria-hidden="true"></div>
 
-        <h2 class="chapter-card__title">
-          <span class="chapter-card__year">2026</span>
-          浙大求是与学术牧场开售
-        </h2>
-        <p class="chapter-card__place">浙江大学 · 教育技术学博士研究生</p>
-        <p class="chapter-card__note">入学浙江大学攻读博士，发表 npj Digital Medicine（共一）、CSSCI 及 EAIT / ILE 录用论文；自研桌面游戏《等一个蛋》Steam 正式开售并入选 2027 桌面伴侣节，《词蛋工坊》《三国推演志》相继亮相。</p>
-
-        <div class="chapter-card__ledger">
-          <h3>本阶段代表产出</h3>
-          <ul>
-            <li>发表 npj Digital Medicine（共一, IF=18.0）、CSSCI 及 EAIT / ILE 录用论文</li>
-            <li>参与 2027 省“尖兵领雁+X”科技计划；任 JGTI 编委、31 刊审稿人</li>
-            <li>《等一个蛋》Steam 发售入选 2027 桌面伴侣节；推出《词蛋工坊》《三国推演志》及三大科研平台</li>
-          </ul>
-          <div class="chapter-card__links">
+        <div class="story-copy">
+          <span class="story-year">2026</span>
+          <h2 class="story-heading">浙大求是与学术牧场开售</h2>
+          <p class="story-place">浙江大学 · 教育技术学博士研究生 · 2026.01 – 至今</p>
+          <p class="story-note">入学浙江大学攻读博士，发表 npj Digital Medicine（共一）、CSSCI 及 EAIT / ILE 录用论文；自研桌面游戏《等一个蛋》Steam 正式开售并入选 2027 桌面伴侣节，《词蛋工坊》《三国推演志》相继亮相。</p>
+          <div class="story-links">
             <a href="https://doi.org/10.1038/s41746-026-03182-4" target="_blank" rel="noopener">阅读 npj Digital Medicine ↗</a>
             <a href="https://store.steampowered.com/app/4145110/__Waiting_for_an_Egg/" target="_blank" rel="noopener">Steam《等一个蛋》 ↗</a>
             <a href="/collaborate/">产品与合作 →</a>
           </div>
         </div>
+      </li>
+      <li class="story-row is-art-right" id="chapter-2025" data-chapter="chapter-2025" data-year="2025" data-season="canal" style="--paint: 0.22;">
 
-        <div class="chapter-card__tags">
-          <span>浙大博士</span>
-          <span>npj DM 共一</span>
-          <span>Steam 独立发售</span>
-        </div>
-      </div>
-    </li>
-    <li class="chapter-card" id="chapter-2025" data-chapter="chapter-2025">
-      <figure class="chapter-card__plate">
-        <div class="chapter-card__img-wrap">
-          <img src="/images/milestone-2025-canal.webp" alt="2025 运河灯火与顶刊科研突破" width="1440" height="810" loading="lazy" decoding="async" />
-        </div>
-        <figcaption class="chapter-card__figcap">
-          <span>PLATE 02 · 2025</span>
-          <span>杭州运河 · 学术爆发年</span>
-        </figcaption>
-      </figure>
+        <figure class="story-art">
+          <div class="story-art__mask">
+            <img src="/images/milestone-2025-canal.webp" alt="2025 运河灯火与顶刊科研突破" width="1440" height="810" loading="eager" decoding="async" />
+            <canvas class="plate-fx-canvas" data-season="canal" aria-hidden="true"></canvas>
+          </div>
+        </figure>
 
-      <div class="chapter-card__content">
-        <div class="chapter-card__eyebrow">
-          <span class="chapter-card__badge">CHAPTER 02</span>
-          <span class="chapter-card__span">2025.01 – 2025.12</span>
-        </div>
+        <div class="story-spine-gap" aria-hidden="true"></div>
 
-        <h2 class="chapter-card__title">
-          <span class="chapter-card__year">2025</span>
-          运河灯火与顶刊科研突破
-        </h2>
-        <p class="chapter-card__place">杭州运河 · 学术爆发年</p>
-        <p class="chapter-card__note">全年以第一作者发表 JCAL、JECR（入选 ESI 高被引）与两篇 Entertainment Computing 论文；获国家奖学金、省优秀毕业生与校研究生学术之星。</p>
-
-        <div class="chapter-card__ledger">
-          <h3>本阶段代表产出</h3>
-          <ul>
-            <li>一作发表 JCAL、JECR（入选 ESI 高被引）与 2 篇 Entertainment Computing</li>
-            <li>获国家奖学金、浙江省优秀毕业生与校研究生学术之星</li>
-            <li>开源《爱弥斯学术桌面助手》与《WeddingSeats》工具链</li>
-          </ul>
-          <div class="chapter-card__links">
+        <div class="story-copy">
+          <span class="story-year">2025</span>
+          <h2 class="story-heading">运河灯火与顶刊科研突破</h2>
+          <p class="story-place">杭州运河 · 学术爆发年 · 2025.01 – 2025.12</p>
+          <p class="story-note">全年以第一作者发表 JCAL、JECR（入选 ESI 高被引）与两篇 Entertainment Computing 论文；获国家奖学金、省优秀毕业生与校研究生学术之星。</p>
+          <div class="story-links">
             <a href="https://journals.sagepub.com/doi/abs/10.1177/07356331251321719" target="_blank" rel="noopener">阅读 JECR ESI 高被引 ↗</a>
             <a href="https://onlinelibrary.wiley.com/doi/abs/10.1111/jcal.70139" target="_blank" rel="noopener">阅读 JCAL 一作论文 ↗</a>
             <a href="/cv/#awards">查看荣誉奖项 →</a>
           </div>
         </div>
+      </li>
+      <li class="story-row is-art-left" id="chapter-2023" data-chapter="chapter-2023" data-year="2023" data-season="bamboo" style="--paint: 0.22;">
 
-        <div class="chapter-card__tags">
-          <span>ESI 高被引</span>
-          <span>国家奖学金</span>
-          <span>省优秀毕业生</span>
-        </div>
-      </div>
-    </li>
-    <li class="chapter-card" id="chapter-2023" data-chapter="chapter-2023">
-      <figure class="chapter-card__plate">
-        <div class="chapter-card__img-wrap">
-          <img src="/images/milestone-2023-lab.webp" alt="2023 屏峰竹影与 AI 游戏实验室" width="1440" height="810" loading="lazy" decoding="async" />
-        </div>
-        <figcaption class="chapter-card__figcap">
-          <span>PLATE 03 · 2023</span>
-          <span>浙江工业大学 · 教育技术学硕士</span>
-        </figcaption>
-      </figure>
+        <figure class="story-art">
+          <div class="story-art__mask">
+            <img src="/images/milestone-2023-lab.webp" alt="2023 屏峰竹影与 AI 游戏实验室" width="1440" height="810" loading="eager" decoding="async" />
+            <canvas class="plate-fx-canvas" data-season="bamboo" aria-hidden="true"></canvas>
+          </div>
+        </figure>
 
-      <div class="chapter-card__content">
-        <div class="chapter-card__eyebrow">
-          <span class="chapter-card__badge">CHAPTER 03</span>
-          <span class="chapter-card__span">2023.09 – 2024.12</span>
-        </div>
+        <div class="story-spine-gap" aria-hidden="true"></div>
 
-        <h2 class="chapter-card__title">
-          <span class="chapter-card__year">2023</span>
-          屏峰竹影与 AI 游戏实验室
-        </h2>
-        <p class="chapter-card__place">浙江工业大学 · 教育技术学硕士</p>
-        <p class="chapter-card__note">进入浙工大攻读教育技术学硕士，接连主持两项“运河杯”重点项目，围绕大语言模型虚拟代理与自适应情境游戏发表首批 SCI 论文。</p>
-
-        <div class="chapter-card__ledger">
-          <h3>本阶段代表产出</h3>
-          <ul>
-            <li>连续主持两项浙江工业大学“运河杯”重点科研项目</li>
-            <li>发表首批 2 篇 SCI 论文（Applied Sciences），参研省级课题</li>
-            <li>落地吉利汽车基地、动作技能与数智园林等实践空间项目</li>
-          </ul>
-          <div class="chapter-card__links">
+        <div class="story-copy">
+          <span class="story-year">2023</span>
+          <h2 class="story-heading">屏峰竹影与 AI 游戏实验室</h2>
+          <p class="story-place">浙江工业大学 · 教育技术学硕士 · 2023.09 – 2024.12</p>
+          <p class="story-note">进入浙工大攻读教育技术学硕士，接连主持两项“运河杯”重点项目，围绕大语言模型虚拟代理与自适应情境游戏发表首批 SCI 论文。</p>
+          <div class="story-links">
             <a href="/cv/#grants">查看运河杯等 15 项课题 →</a>
             <a href="/works/?tab=papers">查看全部 13 篇论文 →</a>
           </div>
         </div>
+      </li>
+      <li class="story-row is-art-right" id="chapter-2021" data-chapter="chapter-2021" data-year="2021" data-season="sakura" style="--paint: 0.22;">
 
-        <div class="chapter-card__tags">
-          <span>浙工大硕士</span>
-          <span>2 项运河杯重点</span>
-          <span>LLM 教育游戏</span>
-        </div>
-      </div>
-    </li>
-    <li class="chapter-card" id="chapter-2021" data-chapter="chapter-2021">
-      <figure class="chapter-card__plate">
-        <div class="chapter-card__img-wrap">
-          <img src="/images/milestone-2021-campus.webp" alt="2021 樱花小站与第一款教育游戏" width="1440" height="810" loading="lazy" decoding="async" />
-        </div>
-        <figcaption class="chapter-card__figcap">
-          <span>PLATE 04 · 2021</span>
-          <span>浙江树人学院 · 数字媒体技术</span>
-        </figcaption>
-      </figure>
+        <figure class="story-art">
+          <div class="story-art__mask">
+            <img src="/images/milestone-2021-campus.webp" alt="2021 樱花小站与第一款教育游戏" width="1440" height="810" loading="eager" decoding="async" />
+            <canvas class="plate-fx-canvas" data-season="sakura" aria-hidden="true"></canvas>
+          </div>
+        </figure>
 
-      <div class="chapter-card__content">
-        <div class="chapter-card__eyebrow">
-          <span class="chapter-card__badge">CHAPTER 04</span>
-          <span class="chapter-card__span">2019.09 – 2023.06</span>
-        </div>
+        <div class="story-spine-gap" aria-hidden="true"></div>
 
-        <h2 class="chapter-card__title">
-          <span class="chapter-card__year">2021</span>
-          樱花小站与第一款教育游戏
-        </h2>
-        <p class="chapter-card__place">浙江树人学院 · 数字媒体技术</p>
-        <p class="chapter-card__note">主持浙江省大创项目《小树芽出发》，参与国家级大创《百年穿梭机》，在数字媒体与教育交互的交叉口埋下第一颗游戏化学习的种子。</p>
-
-        <div class="chapter-card__ledger">
-          <h3>本阶段代表产出</h3>
-          <ul>
-            <li>主持浙江省大创项目《基于角色扮演的树大校园导览游戏研发》</li>
-            <li>参与教育部国家级大创，发布《小树芽出发》《百年穿梭机》</li>
-            <li>获浙江树人学院优秀毕业生、优秀毕业论文与优秀学生党员</li>
-          </ul>
-          <div class="chapter-card__links">
+        <div class="story-copy">
+          <span class="story-year">2021</span>
+          <h2 class="story-heading">樱花小站与第一款教育游戏</h2>
+          <p class="story-place">浙江树人学院 · 数字媒体技术 · 2019.09 – 2023.06</p>
+          <p class="story-note">主持浙江省大创项目《小树芽出发》，参与国家级大创《百年穿梭机》，在数字媒体与教育交互的交叉口埋下第一颗游戏化学习的种子。</p>
+          <div class="story-links">
             <a href="https://charmpoint.itch.io/xiaoshuya-chufa" target="_blank" rel="noopener">体验《小树芽出发》 ↗</a>
             <a href="https://charmpoint.itch.io/bncsj" target="_blank" rel="noopener">体验《百年穿梭机》 ↗</a>
           </div>
         </div>
+      </li>
+      <li class="story-row is-art-left" id="chapter-2018" data-chapter="chapter-2018" data-year="2018" data-season="stars" style="--paint: 0.22;">
 
-        <div class="chapter-card__tags">
-          <span>数媒学士</span>
-          <span>校优秀毕业生</span>
-          <span>小树芽出发</span>
-        </div>
-      </div>
-    </li>
-    <li class="chapter-card" id="chapter-2018" data-chapter="chapter-2018">
-      <figure class="chapter-card__plate">
-        <div class="chapter-card__img-wrap">
-          <img src="/images/milestone-2018-stars.webp" alt="2018 星空哨所与迷彩行囊" width="1440" height="810" loading="lazy" decoding="async" />
-        </div>
-        <figcaption class="chapter-card__figcap">
-          <span>PLATE 05 · 2018</span>
-          <span>中国人民解放军 · 战略支援部队</span>
-        </figcaption>
-      </figure>
+        <figure class="story-art">
+          <div class="story-art__mask">
+            <img src="/images/milestone-2018-stars.webp" alt="2018 星空哨所与迷彩行囊" width="1440" height="810" loading="eager" decoding="async" />
+            <canvas class="plate-fx-canvas" data-season="stars" aria-hidden="true"></canvas>
+          </div>
+        </figure>
 
-      <div class="chapter-card__content">
-        <div class="chapter-card__eyebrow">
-          <span class="chapter-card__badge">CHAPTER 05</span>
-          <span class="chapter-card__span">2017.09 – 2019.09</span>
-        </div>
+        <div class="story-spine-gap" aria-hidden="true"></div>
 
-        <h2 class="chapter-card__title">
-          <span class="chapter-card__year">2018</span>
-          星空哨所与迷彩行囊
-        </h2>
-        <p class="chapter-card__place">中国人民解放军 · 战略支援部队</p>
-        <p class="chapter-card__note">两年军旅历练，担任新兵班长，获评优秀义务兵、优秀新兵与嘉奖，也练出了后来写论文、打磨产品时的沉稳韧性。</p>
-
-        <div class="chapter-card__ledger">
-          <h3>本阶段代表产出</h3>
-          <ul>
-            <li>担任新兵班长，获评优秀义务兵、优秀新兵与嘉奖</li>
-            <li>培养高强度执行力与系统化协作习惯</li>
-          </ul>
-          <div class="chapter-card__links">
+        <div class="story-copy">
+          <span class="story-year">2018</span>
+          <h2 class="story-heading">星空哨所与迷彩行囊</h2>
+          <p class="story-place">中国人民解放军 · 战略支援部队 · 2017.09 – 2019.09</p>
+          <p class="story-note">两年军旅历练，担任新兵班长，获评优秀义务兵、优秀新兵与嘉奖，也练出了后来写论文、打磨产品时的沉稳韧性。</p>
+          <div class="story-links">
             <a href="/cv/#awards">完整履历与荣誉 →</a>
           </div>
         </div>
-
-        <div class="chapter-card__tags">
-          <span>战略支援部队</span>
-          <span>优秀义务兵</span>
-          <span>嘉奖</span>
-        </div>
-      </div>
-    </li>
-  </ol>
-
-  <div class="flow-bottom-cta">
-    <a class="almanac-btn almanac-btn--primary" href="/works/">检索全部 44 项论文、作品与课题 →</a>
-    <a class="almanac-btn almanac-btn--gold" href="/collaborate/">产品与合作</a>
+      </li>
+    </ol>
   </div>
+
+  <footer class="story-footer-cta">
+    <a class="editorial-pill editorial-pill--pine" href="/cv/">查看完整学术简历 →</a>
+    <a class="editorial-pill" href="/works/">检索全部 44 项论文与作品</a>
+    <a class="editorial-pill editorial-pill--warm" href="/collaborate/">产品与合作</a>
+  </footer>
 </div>
+
+<script type="application/json" id="journey-chick-data">
+[{"year":"2026","span_zh":"2026.01 – 至今","span_en":"Jan 2026 – Present","title_zh":"浙大求是与学术牧场开售","title_en":"Zhejiang University & Academic Pasture","place_zh":"浙江大学 · 教育技术学博士研究生","place_en":"Zhejiang University · Ph.D. Student","image":"/images/egg-hero-desktop-v23.webp","image_night":"/images/egg-hero-night-v23.webp","note_zh":"入学浙江大学攻读博士，发表 npj Digital Medicine（共一）、CSSCI 及 EAIT / ILE 录用论文；自研桌面游戏《等一个蛋》Steam 正式开售并入选 2027 桌面伴侣节，《词蛋工坊》《三国推演志》相继亮相。","note_en":"Started Ph.D. at Zhejiang University; published in npj Digital Medicine (co-first) and accepted at EAIT & ILE; launched Waiting for an Egg on Steam alongside Word Egg Workshop and Three Kingdoms Sandtable.","tags_zh":["浙大博士","npj DM 共一","Steam 独立发售"],"tags_en":["ZJU Ph.D.","npj DM Co-first","Steam Release"],"chick_sprite":"/images/sprites/chick-2026-springer.png","chick_name_zh":"求是博士小鸡","chick_name_en":"Ph.D. Cap Chick","season":"meadow","quotes_zh":["戴上博士帽啦！npj Digital Medicine 正式见刊～","《等一个蛋》Steam 发售并入选 2027 桌面伴侣节！","滚轮往下滑，我陪你一路走到 2018 年的起点 ↓"],"quotes_en":["Ph.D. cap on! npj Digital Medicine officially published!","Waiting for an Egg launched on Steam & Desktop Companion Fest!","Scroll down and I'll waddle through every chapter with you ↓"],"deliverables_zh":["发表 npj Digital Medicine（共一, IF=18.0）、CSSCI 及 EAIT / ILE 录用论文","参与 2027 省“尖兵领雁+X”科技计划；任 JGTI 编委、31 刊审稿人","《等一个蛋》Steam 发售入选 2027 桌面伴侣节；推出《词蛋工坊》《三国推演志》及三大科研平台"],"deliverables_en":["Published in npj Digital Medicine (co-first, IF=18.0), CSSCI; accepted at EAIT & ILE","Contributor to 2027 Provincial Major R&D Program; JGTI Board & 31-journal reviewer","Launched Waiting for an Egg on Steam, Word Egg Workshop, Three Kingdoms Sandtable & 3 web platforms"],"links":[{"label_zh":"阅读 npj Digital Medicine","label_en":"Read npj Digital Medicine","url":"https://doi.org/10.1038/s41746-026-03182-4"},{"label_zh":"Steam《等一个蛋》","label_en":"Steam · Waiting for an Egg","url":"https://store.steampowered.com/app/4145110/__Waiting_for_an_Egg/"},{"label_zh":"产品与合作","label_en":"Products & Collab","url":"/collaborate/","url_en":"/en/collaborate/"}]},{"year":"2025","span_zh":"2025.01 – 2025.12","span_en":"Jan 2025 – Dec 2025","title_zh":"运河灯火与顶刊科研突破","title_en":"Grand Canal Dusk & Research Breakthrough","place_zh":"杭州运河 · 学术爆发年","place_en":"Hangzhou · Breakthrough Research Year","image":"/images/milestone-2025-canal.webp","note_zh":"全年以第一作者发表 JCAL、JECR（入选 ESI 高被引）与两篇 Entertainment Computing 论文；获国家奖学金、省优秀毕业生与校研究生学术之星。","note_en":"Published four first-author papers across JCAL, JECR (ESI Highly Cited), and Entertainment Computing; awarded National Scholarship and Academic Star.","tags_zh":["ESI 高被引","国家奖学金","省优秀毕业生"],"tags_en":["ESI Highly Cited","National Scholarship","Academic Star"],"chick_sprite":"/images/sprites/chick-2025-elsevier.png","chick_name_zh":"金冠荣誉小鸡","chick_name_en":"Golden Crown Chick","season":"canal","quotes_zh":["运河灯火见证学术爆发：4 篇一作 + ESI 高被引！","国家奖学金、省优秀毕业生、学术之星收入囊中～","科研间隙还开源了爱弥斯和 WeddingSeats！"],"quotes_en":["Grand Canal dusk: 4 first-author papers + ESI Highly Cited!","National Scholarship, Provincial Outstanding Grad & Academic Star!","Shipped Aemeath & WeddingSeats open-source tools too."],"deliverables_zh":["一作发表 JCAL、JECR（入选 ESI 高被引）与 2 篇 Entertainment Computing","获国家奖学金、浙江省优秀毕业生与校研究生学术之星","开源《爱弥斯学术桌面助手》与《WeddingSeats》工具链"],"deliverables_en":["4 first-author papers in JCAL, JECR (ESI Highly Cited), & EC","Awarded National Scholarship, Provincial Outstanding Grad & Academic Star","Open-sourced Aemeath Academic Assistant & WeddingSeats"],"links":[{"label_zh":"阅读 JECR ESI 高被引","label_en":"Read JECR ESI Paper","url":"https://journals.sagepub.com/doi/abs/10.1177/07356331251321719"},{"label_zh":"阅读 JCAL 一作论文","label_en":"Read JCAL Paper","url":"https://onlinelibrary.wiley.com/doi/abs/10.1111/jcal.70139"},{"label_zh":"查看荣誉奖项","label_en":"View Honors","url":"/cv/#awards","url_en":"/en/cv/#awards"}]},{"year":"2023","span_zh":"2023.09 – 2024.12","span_en":"Sept 2023 – Dec 2024","title_zh":"屏峰竹影与 AI 游戏实验室","title_en":"Bamboo Hills & AI Game Research","place_zh":"浙江工业大学 · 教育技术学硕士","place_en":"Zhejiang Univ. of Technology · M.Ed. EdTech","image":"/images/milestone-2023-lab.webp","note_zh":"进入浙工大攻读教育技术学硕士，接连主持两项“运河杯”重点项目，围绕大语言模型虚拟代理与自适应情境游戏发表首批 SCI 论文。","note_en":"Entered ZJUT to pursue Educational Technology, leading two key university grants on LLM virtual agents and adaptive contextual games.","tags_zh":["浙工大硕士","2 项运河杯重点","LLM 教育游戏"],"tags_en":["ZJUT Master's","2 Key Grants","LLM Learning Games"],"chick_sprite":"/images/sprites/chick-2023-ieee.png","chick_name_zh":"科技眼镜小鸡","chick_name_en":"AI Lab Chick","season":"bamboo","quotes_zh":["戴上圆眼镜，在屏峰竹影里折腾 LLM 虚拟代理！","连拿两项“运河杯”重点项目主持，首批 SCI 发出～","把大语言模型塞进情境游戏里会擦出什么火花？"],"quotes_en":["Glasses on—building LLM virtual agents in the bamboo hills!","Two Yunhe Cup key grants as PI + first SCI papers!","Testing adaptive AI inside contextual science games."],"deliverables_zh":["连续主持两项浙江工业大学“运河杯”重点科研项目","发表首批 2 篇 SCI 论文（Applied Sciences），参研省级课题","落地吉利汽车基地、动作技能与数智园林等实践空间项目"],"deliverables_en":["PI on two ZJUT 'Yunhe Cup' Key Projects on LLM learning games","Published first 2 SCI papers in Applied Sciences","Contributed to 3 regional STEM & smart learning space projects"],"links":[{"label_zh":"查看运河杯等 15 项课题","label_en":"View 15 Research Grants","url":"/cv/#grants","url_en":"/en/cv/#grants"},{"label_zh":"查看全部 13 篇论文","label_en":"Browse All 13 Papers","url":"/works/?tab=papers","url_en":"/en/works/?tab=papers"}]},{"year":"2021","span_zh":"2019.09 – 2023.06","span_en":"Sept 2019 – June 2023","title_zh":"樱花小站与第一款教育游戏","title_en":"Spring Campus & First Indie Games","place_zh":"浙江树人学院 · 数字媒体技术","place_en":"Zhejiang Shuren University · Digital Media Tech","image":"/images/milestone-2021-campus.webp","note_zh":"主持浙江省大创项目《小树芽出发》，参与国家级大创《百年穿梭机》，在数字媒体与教育交互的交叉口埋下第一颗游戏化学习的种子。","note_en":"Led provincial and national educational game projects (Sprout's Journey & Centennial Shuttle), planting the first seeds of game-based learning.","tags_zh":["数媒学士","校优秀毕业生","小树芽出发"],"tags_en":["B.Eng. Digital Media","Outstanding Graduate","Sprout's Journey"],"chick_sprite":"/images/sprites/chick-2021-sage.png","chick_name_zh":"小树芽小鸡","chick_name_en":"Little Sprout Chick","season":"sakura","quotes_zh":["头顶冒出小树芽！《小树芽出发》正式立项～","在樱花小站埋下了第一颗游戏化学习的种子！","省大创主持 + 国家级大创，开启教育游戏之路～"],"quotes_en":["Sprouting right on cue—Sprout's Journey begins!","Planting the first seeds of game-based learning.","Led provincial & joined national educational game grants!"],"deliverables_zh":["主持浙江省大创项目《基于角色扮演的树大校园导览游戏研发》","参与教育部国家级大创，发布《小树芽出发》《百年穿梭机》","获浙江树人学院优秀毕业生、优秀毕业论文与优秀学生党员"],"deliverables_en":["PI on Zhejiang Provincial Innovation Project (Campus RPG)","Released Sprout's Journey & Centennial Shuttle on itch.io","University Outstanding Graduate & Outstanding Thesis"],"links":[{"label_zh":"体验《小树芽出发》","label_en":"Play Sprout's Journey","url":"https://charmpoint.itch.io/xiaoshuya-chufa"},{"label_zh":"体验《百年穿梭机》","label_en":"Play Centennial Shuttle","url":"https://charmpoint.itch.io/bncsj"}]},{"year":"2018","span_zh":"2017.09 – 2019.09","span_en":"Sept 2017 – Sept 2019","title_zh":"星空哨所与迷彩行囊","title_en":"Starry Outpost & Youthful Discipline","place_zh":"中国人民解放军 · 战略支援部队","place_en":"PLA Strategic Support Force","image":"/images/milestone-2018-stars.webp","note_zh":"两年军旅历练，担任新兵班长，获评优秀义务兵、优秀新兵与嘉奖，也练出了后来写论文、打磨产品时的沉稳韧性。","note_en":"Two years of military service as a recruit squad leader—earning Outstanding Conscript and commendation awards that shaped lasting discipline.","tags_zh":["战略支援部队","优秀义务兵","嘉奖"],"tags_en":["Strategic Support Force","Outstanding Conscript","Commendation"],"chick_sprite":"/images/sprites/chick-2018-wiley.png","chick_name_zh":"迷彩围巾小鸡","chick_name_en":"Scout Scarf Chick","season":"stars","quotes_zh":["星空哨所出发，步履不停！","两年军旅历练，练出了后来打磨产品的韧性～","点我跳跃！下一站去树人校园做第一款游戏 →"],"quotes_en":["Setting off from the starry outpost!","Two years of discipline that shaped every project after.","Boop! Next stop: building my first educational game →"],"deliverables_zh":["担任新兵班长，获评优秀义务兵、优秀新兵与嘉奖","培养高强度执行力与系统化协作习惯"],"deliverables_en":["Recruit Squad Leader · Outstanding Conscript & Commendation","Built lasting discipline for academic & indie engineering work"],"links":[{"label_zh":"完整履历与荣誉","label_en":"Full Background & Honors","url":"/cv/#awards","url_en":"/en/cv/#awards"}]}]
+</script>
 
 
     </main>
@@ -512,7 +397,7 @@
     </footer>
 
     <script src="/assets/js/research-controls.js?v=20261106a" defer></script>
-    <script src="/assets/js/pasture-studio.js?v=20261222b" defer></script>
+    <script src="/assets/js/pasture-studio.js?v=20261222e" defer></script>
     
   </body>
 </html>

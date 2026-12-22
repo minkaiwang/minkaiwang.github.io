@@ -85,10 +85,38 @@ html[data-theme="night"] {
   --display-font: "Egg Display EN", "Egg Display CN", "Egg Body", "PingFang SC", sans-serif;
 }
 
-html { background: var(--surface); }
+html {
+  position: relative;
+  z-index: 0;
+  background: var(--surface);
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(114, 94, 58, 0.36) transparent;
+}
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("../../images/bg-zju-campus-margin.webp") center top / cover no-repeat;
+  opacity: 0.78;
+  filter: saturate(0.94) brightness(1.03);
+}
+html[data-theme="night"]::before {
+  background: url("../../images/egg-hero-night-v23.webp") center top / cover no-repeat;
+  opacity: 0.58;
+  filter: brightness(0.76);
+}
 body {
-  margin-bottom: 0 !important;
+  position: relative;
+  z-index: 1;
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto !important;
+  min-height: 100dvh;
   background: url("../../images/paper-grain.webp") 0 0 / 320px var(--surface);
+  box-shadow: 0 0 0 1px rgba(132, 108, 72, 0.22), 0 0 58px rgba(36, 26, 12, 0.16);
   color: var(--ink);
   font-family: var(--body-font);
   line-height: 1.7;
@@ -99,6 +127,11 @@ body {
 }
 html[data-theme="night"] body {
   background: url("../../images/paper-grain-night.webp") 0 0 / 320px var(--surface);
+  box-shadow: 0 0 0 1px rgba(224, 214, 180, 0.13), 0 0 64px rgba(0, 0, 0, 0.55);
+}
+@media (max-width: 860px) {
+  html::before { display: none; }
+  body { max-width: none; box-shadow: none; }
 }
 ::selection { color: var(--ink); background: var(--gold); }
 html[data-theme="night"] ::selection { color: #171c28; background: #f2be54; }
@@ -106,62 +139,83 @@ a { color: var(--accent-dark); }
 a:hover { color: var(--accent); }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-/* Masthead & Navigation — Unified Scholar Almanac Bookbar */
+/* Masthead & Navigation — Pixel-Locked Unified Almanac Bookbar (Exact Match with studio.html) */
 .masthead {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  height: 61px;
   border-top: 3px solid transparent;
   border-image: linear-gradient(90deg, var(--accent) 0%, #4e9474 45%, var(--warm-gold) 100%) 1 0 0 0;
   border-bottom: 1px solid var(--line);
-  background: rgba(250, 247, 237, 0.90);
+  background: rgba(250, 247, 237, 0.88);
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 html[data-theme="night"] .masthead {
-  background: rgba(25, 31, 43, 0.90);
+  background: rgba(25, 31, 43, 0.88);
 }
 .masthead::after {
   content: "";
   position: absolute;
   left: 0;
-  bottom: -2px;
+  bottom: -1px;
   width: var(--reading-progress, 0%);
-  height: 3px;
+  height: 2px;
   background: linear-gradient(90deg, var(--accent), var(--warm-gold));
 }
 .research-nav {
-  max-width: 1380px;
-  min-height: 70px;
-  gap: 18px;
+  max-width: 1200px;
+  height: 57px;
+  min-height: 57px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3vw, 28px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
 }
 .research-nav a { color: var(--ink); }
 .research-nav__brand {
-  order: 1;
+  grid-column: 1;
+  justify-self: start;
+  order: 0;
   gap: 10px;
   font-family: var(--display-cn);
   font-size: 16.5px;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 .research-nav__brand .brand-latin {
   white-space: nowrap;
   font-family: var(--display-en);
-  font-size: 15.5px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0;
-  opacity: .88;
+  color: var(--muted);
+  margin-left: 4px;
+}
+html[lang="en"] .research-nav__brand .brand-latin {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-left: 0;
 }
 .brand-egg-badge {
   display: block;
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   flex-shrink: 0;
   overflow: hidden;
-  border-radius: 9px;
-  border: 1.5px solid #d5bd8a;
+  border-radius: 8px;
+  border: 1px solid rgba(114, 94, 58, 0.38);
   background: #8fd0f2;
-  box-shadow: 0 2px 0 rgba(166, 120, 40, 0.16);
+  box-shadow: none;
 }
 html[data-theme="night"] .brand-egg-badge {
-  border-color: #5b5239;
-  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.28);
+  border-color: rgba(224, 214, 180, 0.32);
+  box-shadow: none;
 }
 .brand-egg-badge img {
   display: block;
@@ -172,18 +226,23 @@ html[data-theme="night"] .brand-egg-badge {
 }
 
 .research-nav__links {
-  order: 2;
-  margin-left: auto;
-  gap: clamp(10px, 1.8vw, 24px);
+  grid-column: 2;
+  justify-self: center;
+  order: 0;
+  margin: 0;
+  gap: 22px;
   padding: 0;
   border: 0;
   border-radius: 0;
   background: transparent;
+  flex-wrap: nowrap;
+  white-space: nowrap;
 }
 .research-nav__links li { font-size: 14.5px; }
+.research-nav__links li[hidden] { display: none !important; }
 .research-nav__links a {
   position: relative;
-  padding: 6px 0;
+  padding: 5px 0;
   border-bottom: 0;
   border-radius: 0;
   color: var(--ink);
@@ -219,22 +278,23 @@ html[data-theme="night"] .research-nav__links a.is-active {
 }
 
 .research-nav__toggle { order: 4; flex: 0 0 auto; }
-.site-controls { order: 3; display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.site-controls { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; }
 .site-controls button,
 .music-settings > summary {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
   margin: 0;
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: 9px;
-  background: var(--card-bg);
+  border-radius: 8px;
+  background: transparent;
   color: var(--ink);
   cursor: pointer;
   font-size: 13px;
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
 }
 .site-controls button:hover,
 .music-settings > summary:hover {
@@ -1920,22 +1980,23 @@ html[data-theme="night"] .rev-tag--q2 { color: #aeb9c7; background: #1f2738; bor
 html[data-theme="night"] .back-to-top:hover { color: #141c24; }
 
 /* Responsive Refinements */
-@media (max-width: 1180px) {
-  .research-nav { position: relative; padding: 0 24px; }
+@media (max-width: 860px) {
+  .masthead { height: auto; }
+  .research-nav { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; height: auto; min-height: 57px; padding: 8px 16px; }
   .research-nav__toggle {
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
+    width: 34px;
+    height: 34px;
     margin-left: 0;
     padding: 0;
     color: var(--ink);
     border: 1px solid var(--line);
-    border-radius: 9px;
-    background: var(--card-bg);
+    border-radius: 8px;
+    background: transparent;
     cursor: pointer;
   }
-  .site-controls { margin-left: auto; }
+  .research-nav__utils { margin-left: auto; }
   .research-nav__links {
     position: absolute;
     top: 100%;
@@ -1945,7 +2006,7 @@ html[data-theme="night"] .back-to-top:hover { color: #141c24; }
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 4px 14px;
     margin: 0;
-    padding: 14px 24px 18px;
+    padding: 14px 20px 18px;
     border: 0;
     border-bottom: 1px solid var(--line);
     border-radius: 0;
@@ -2639,33 +2700,34 @@ html[data-theme="night"] .collab-dir-card--team {
 
 /* Unified Nav Utilities & Full CV Banner (/cv/ & /collaborate/) */
 .research-nav__utils {
-  order: 3;
+  grid-column: 3;
+  justify-self: end;
+  order: 0;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 .nav-util-btn,
 .nav-util-lang {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 36px;
-  min-width: 36px;
-  padding: 0 9px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--card-bg);
+  height: 32px;
+  min-width: 32px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
   color: var(--ink);
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 13.5px;
+  font-weight: 600;
   text-decoration: none;
-  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 .nav-util-btn:hover,
 .nav-util-lang:hover {
-  border-color: var(--accent);
-  background: var(--surface-soft);
-  color: var(--accent-dark);
+  background: var(--signal-soft);
+  color: var(--accent);
   text-decoration: none;
 }
 

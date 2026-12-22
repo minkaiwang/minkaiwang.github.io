@@ -7,8 +7,8 @@ seo_title: "Products & Collaboration · Minkai Wang"
 description: "Indie digital games by Minkai Wang (Waiting for an Egg, Waiting for a Word Egg, Three Kingdoms Sandtable) alongside research, workshop, and lab-affiliated collaboration pathways."
 stylesheets:
   - /assets/css/home.css?v=20261125c
-  - /assets/css/egg-pasture.css?v=20261222b
-  - /assets/css/research-motion.css?v=20261201a
+  - /assets/css/egg-pasture.css?v=20261222d
+  - /assets/css/research-motion.css?v=20261222c
 ---
 
 {% include home-enhancements.html %}

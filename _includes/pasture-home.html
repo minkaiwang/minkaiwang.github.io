@@ -7,105 +7,124 @@
 <div class="almanac-home" data-lang="{% if is_en %}en{% else %}zh{% endif %}">
 
   <!-- ======================================================================
-       HERO: Scholar × Creator Split Desk (Identity + Ledger | Pixel Postcard)
+       HERO: Airy Atelier Identity + Cinematic Panoramic Pixel Storybook Stage
        ====================================================================== -->
-  <section class="hero-folio" aria-label="{% if is_en %}Introduction and pixel postcard{% else %}个人简介与像素明信片{% endif %}">
-    <div class="hero-folio__left">
-      <div class="hero-identity">
+  <section class="atelier-hero" aria-label="{% if is_en %}Introduction and interactive pixel panorama{% else %}个人简介与像素牧场全景{% endif %}">
+    <!-- Row 1: Uncluttered Editorial Identity Bar -->
+    <div class="atelier-id-bar">
+      <div class="atelier-id-left">
         <button type="button" class="hero-avatar" data-open-dialog="about-modal" aria-label="{% if is_en %}Open bio{% else %}打开个人简介{% endif %}">
-          <img src="{{ base_path }}/images/fig.png" alt="{% if is_en %}Minkai Wang{% else %}王珉锴{% endif %}" width="72" height="72">
+          <img src="{{ base_path }}/images/fig.png" alt="{% if is_en %}Minkai Wang{% else %}王珉锴{% endif %}" width="66" height="66">
           <span class="hero-avatar__badge" aria-hidden="true"><img src="{{ base_path }}/images/egg-icon-v23.png" alt="" width="22" height="22"></span>
         </button>
-        <div class="hero-identity__copy">
-          <p class="hero-kicker">{% if is_en %}PH.D. STUDENT IN EDTECH · ZHEJIANG UNIVERSITY{% else %}浙江大学教育技术学博士研究生 · 独立游戏开发者{% endif %}</p>
+        <div class="atelier-id-copy">
           <h1 class="hero-title">{% if is_en %}Minkai Wang{% else %}王珉锴 <span class="hero-title__en">Minkai Wang</span>{% endif %}</h1>
+          <p class="hero-tagline">{% if is_en %}Ph.D. Student in Educational Technology · Zhejiang University · Game-Based Learning &amp; Indie Creator{% else %}浙江大学教育技术学博士研究生 · 游戏化学习、自适应游戏与独立游戏开发者{% endif %}</p>
         </div>
       </div>
 
-      {% if is_en %}
-      <p class="hero-bio">Researching <strong>game-based learning</strong>, <strong>adaptive games</strong>, <strong>AI in education</strong>, and <strong>player experience</strong>. R&amp;D Engineer at the ZJU Smart Oasis–NetDragon Esports Education Joint R&amp;D Center, Editorial Board Member of <em>JGTI</em>, and creator of Steam's <em>Waiting for an Egg</em>.</p>
-      <p class="hero-mentors">Mentored by <a href="https://person.zju.edu.cn/0019252#944050" target="_blank" rel="noopener">Prof. Xuesong Zhai</a> · <a href="https://person.zju.edu.cn/yupeizhao#962356" target="_blank" rel="noopener">Yupei Zhao</a> · <a href="https://homepage.zjut.edu.cn/zjd/" target="_blank" rel="noopener">Prof. Jingdong Zhu</a> · <a href="https://xxxy.zjsru.edu.cn/info/1600/14341.htm" target="_blank" rel="noopener">Hanjie Gu</a></p>
-      <div class="hero-ids" aria-label="Academic profiles">
-        <a href="https://scholar.google.com/citations?user=_X67FBoAAAAJ" target="_blank" rel="noopener"><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar</a>
-        <a href="https://orcid.org/0009-0003-9591-1076" target="_blank" rel="noopener"><i class="ai ai-orcid" aria-hidden="true"></i>ORCID</a>
-        <a href="https://github.com/minkaiwang" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a>
-        <a href="mailto:wmkhappy7@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i>wmkhappy7@gmail.com</a>
+      <div class="atelier-id-actions">
+        <a class="editorial-pill editorial-pill--pine" href="{{ base_path }}{% if is_en %}/en/cv/{% else %}/cv/{% endif %}">{% if is_en %}Full CV{% else %}完整简历{% endif %}</a>
+        <a class="editorial-pill" href="{{ base_path }}/files/Minkai_Wang_Resume_CN.pdf?v=20261222a" download><i class="fas fa-download" aria-hidden="true"></i>{% if is_en %}2-Page PDF{% else %}2 页 PDF{% endif %}</a>
+        <a class="editorial-pill editorial-pill--warm" href="{{ base_path }}{% if is_en %}/en/collaborate/{% else %}/collaborate/{% endif %}">{% if is_en %}Collab{% else %}产品与合作{% endif %}</a>
+        <button type="button" class="editorial-icon-btn" data-open-dialog="share-modal" aria-label="{% if is_en %}Contact and share{% else %}联系与分享{% endif %}" title="{% if is_en %}Contact & Share{% else %}联系与分享{% endif %}"><i class="fas fa-envelope" aria-hidden="true"></i></button>
       </div>
-      {% else %}
-      <p class="hero-bio">聚焦<strong>游戏化学习</strong>、<strong>自适应游戏</strong>、<strong>人工智能教育应用</strong>与<strong>玩家体验</strong>研究；现任浙大长三角智慧绿洲—网龙电竞联合研发中心研发工程师、<em>JGTI</em> 编委，并独立开发 Steam 桌面游戏《等一个蛋》与运营微信公众号“数字游戏学习研究”。</p>
-      <p class="hero-mentors">师承指导：<a href="https://person.zju.edu.cn/0019252#944050" target="_blank" rel="noopener">翟雪松</a> · <a href="https://person.zju.edu.cn/yupeizhao#962356" target="_blank" rel="noopener">赵瑜佩</a> · <a href="https://homepage.zjut.edu.cn/zjd/" target="_blank" rel="noopener">朱敬东</a> · <a href="https://xxxy.zjsru.edu.cn/info/1600/14341.htm" target="_blank" rel="noopener">顾汉杰</a></p>
-      <div class="hero-ids" aria-label="学术主页链接">
-        <a href="https://scholar.google.com/citations?user=_X67FBoAAAAJ" target="_blank" rel="noopener"><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar</a>
-        <a href="https://orcid.org/0009-0003-9591-1076" target="_blank" rel="noopener"><i class="ai ai-orcid" aria-hidden="true"></i>ORCID</a>
-        <a href="https://github.com/minkaiwang" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a>
-        <a href="mailto:wmkhappy7@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i>wmkhappy7@gmail.com</a>
-      </div>
-      {% endif %}
+    </div>
 
-      <div class="hero-actions">
-        <a class="almanac-btn almanac-btn--primary" href="{{ base_path }}{% if is_en %}/en/cv/{% else %}/cv/{% endif %}">{% if is_en %}Full Academic CV{% else %}完整学术简历{% endif %}</a>
-        <a class="almanac-btn almanac-btn--soft" href="{{ base_path }}/files/Minkai_Wang_Resume_CN.pdf?v=20261222a" download><i class="fas fa-download" aria-hidden="true"></i>{% if is_en %}2-Page PDF{% else %}下载 2 页 PDF{% endif %}</a>
-        <a class="almanac-btn almanac-btn--gold" href="{{ base_path }}{% if is_en %}/en/collaborate/{% else %}/collaborate/{% endif %}">{% if is_en %}Products &amp; Collab{% else %}产品与合作{% endif %}</a>
-        <button type="button" class="almanac-btn almanac-btn--ghost" data-open-dialog="share-modal" aria-label="{% if is_en %}Contact and share{% else %}联系与分享{% endif %}"><i class="fas fa-envelope" aria-hidden="true"></i>{% if is_en %}Contact{% else %}联系{% endif %}</button>
+    <!-- Row 2: Centerpiece Wide 16-bit Pixel Panorama Stage (with Perched Desktop Companion Chick) -->
+    <div class="panorama-wrap">
+      <button type="button" class="hero-meadow-chick" id="hero-meadow-chick" aria-label="{% if is_en %}Say hi to the pixel chick{% else %}和牧场小鸡打招呼{% endif %}" title="{% if is_en %}Click me to hop!{% else %}点我跳跃！{% endif %}">
+        <span class="hero-meadow-chick__tip" id="hero-chick-tip" aria-live="polite">{% if is_en %}{{ default_ms.chick_name_en }}{% else %}{{ default_ms.chick_name_zh }}{% endif %}</span>
+        <span class="hero-meadow-chick__sprite" id="hero-chick-sprite" style="background-image: url('{{ base_path }}{{ default_ms.chick_sprite }}');"></span>
+      </button>
+
+      <div class="panorama-stage" id="yearbook-canvas">
+        <div class="yearbook__layers" id="yearbook-layers" data-back="false">
+          <img class="yearbook__img is-current" id="yearbook-img-a" src="{{ base_path }}{{ default_ms.image }}" alt="{% if is_en %}{{ default_ms.year }} {{ default_ms.title_en }}{% else %}{{ default_ms.year }} {{ default_ms.title_zh }}{% endif %}" width="1440" height="810">
+          <img class="yearbook__img is-standby" id="yearbook-img-b" src="{{ base_path }}{{ default_ms.image }}" alt="" aria-hidden="true" width="1440" height="810">
+        </div>
+
+      <!-- Subtle Horizon Scrim + Editorial Caption + Interactive Timeline Scrub Bar -->
+      <div class="panorama-hud">
+        <div class="panorama-caption" id="yearbook-plate-name">
+          <a class="panorama-year" id="yearbook-year" href="{{ base_path }}{% if is_en %}/en/journey/#chapter-{{ default_ms.year }}{% else %}/journey/#chapter-{{ default_ms.year }}{% endif %}">{{ default_ms.year }}</a>
+          <div class="panorama-titles">
+            <strong class="panorama-title" id="yearbook-title">{% if is_en %}{{ default_ms.title_en }}{% else %}{{ default_ms.title_zh }}{% endif %}</strong>
+            <span class="panorama-sub">
+              <span id="yearbook-place">{% if is_en %}{{ default_ms.place_en }}{% else %}{{ default_ms.place_zh }}{% endif %}</span>
+              <span aria-hidden="true">·</span>
+              <a class="panorama-journey-go" id="yearbook-journey-link" href="{{ base_path }}{% if is_en %}/en/journey/#chapter-{{ default_ms.year }}{% else %}/journey/#chapter-{{ default_ms.year }}{% endif %}">{% if is_en %}Walk the Chick Trail →{% else %}进入像素小鸡年表 →{% endif %}</a>
+            </span>
+          </div>
+        </div>
+
+        <div class="panorama-controls">
+          <div class="panorama-arrows">
+            <button type="button" class="panorama-arrow" id="yearbook-prev" aria-label="{% if is_en %}Previous chapter{% else %}上一阶段{% endif %}"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+            <button type="button" class="panorama-arrow" id="yearbook-next" aria-label="{% if is_en %}Next chapter{% else %}下一阶段{% endif %}"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+          </div>
+          <div class="panorama-scrub" role="tablist" aria-label="{% if is_en %}Choose milestone chapter{% else %}切换年份像素场景{% endif %}">
+            {%- for ms in hub.milestones %}
+            <button type="button" class="stamp-tab{% if forloop.last %} is-active{% endif %}" role="tab" data-ms-idx="{{ forloop.index0 }}" aria-selected="{% if forloop.last %}true{% else %}false{% endif %}">
+              <i class="stamp-tab__dot" aria-hidden="true"></i>
+              <span>{{ ms.year }}</span>
+            </button>
+            {%- endfor %}
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- Row 3: Borderless Editorial Bio + Whisper-Thin 4-Column Hairline Ledger -->
+    <div class="atelier-meta-band">
+      <div class="atelier-bio-col">
+        {% if is_en %}
+        <p class="hero-bio">Researching <strong>game-based learning</strong>, <strong>adaptive games</strong>, <strong>AI in education</strong>, and <strong>player experience</strong>. R&amp;D Engineer at the ZJU Smart Oasis–NetDragon Esports Education Joint R&amp;D Center (2026–), Editorial Board Member of <em>JGTI</em>, and creator of Steam's <em>Waiting for an Egg</em>.</p>
+        <div class="hero-meta-links">
+          <span>Mentors: <a href="https://person.zju.edu.cn/0019252#944050" target="_blank" rel="noopener">Xuesong Zhai</a> · <a href="https://person.zju.edu.cn/yupeizhao#962356" target="_blank" rel="noopener">Yupei Zhao</a> · <a href="https://homepage.zjut.edu.cn/zjd/" target="_blank" rel="noopener">Jingdong Zhu</a> · <a href="https://xxxy.zjsru.edu.cn/info/1600/14341.htm" target="_blank" rel="noopener">Hanjie Gu</a></span>
+          <span class="meta-sep" aria-hidden="true">|</span>
+          <a href="https://scholar.google.com/citations?user=_X67FBoAAAAJ" target="_blank" rel="noopener">Scholar</a>
+          <a href="https://orcid.org/0009-0003-9591-1076" target="_blank" rel="noopener">ORCID</a>
+          <a href="https://github.com/minkaiwang" target="_blank" rel="noopener">GitHub</a>
+          <a href="mailto:wmkhappy7@gmail.com">wmkhappy7@gmail.com</a>
+        </div>
+        {% else %}
+        <p class="hero-bio">聚焦<strong>游戏化学习</strong>、<strong>自适应游戏</strong>、<strong>人工智能教育应用</strong>与<strong>玩家体验</strong>；现任浙大长三角智慧绿洲—网龙电竞联合研发中心研发工程师、<em>JGTI</em> 编委，独立开发 Steam 桌面游戏《等一个蛋》并运营微信公众号“数字游戏学习研究”。</p>
+        <div class="hero-meta-links">
+          <span>师承：<a href="https://person.zju.edu.cn/0019252#944050" target="_blank" rel="noopener">翟雪松</a> · <a href="https://person.zju.edu.cn/yupeizhao#962356" target="_blank" rel="noopener">赵瑜佩</a> · <a href="https://homepage.zjut.edu.cn/zjd/" target="_blank" rel="noopener">朱敬东</a> · <a href="https://xxxy.zjsru.edu.cn/info/1600/14341.htm" target="_blank" rel="noopener">顾汉杰</a></span>
+          <span class="meta-sep" aria-hidden="true">|</span>
+          <a href="https://scholar.google.com/citations?user=_X67FBoAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+          <a href="https://orcid.org/0009-0003-9591-1076" target="_blank" rel="noopener">ORCID</a>
+          <a href="https://github.com/minkaiwang" target="_blank" rel="noopener">GitHub</a>
+          <a href="mailto:wmkhappy7@gmail.com">wmkhappy7@gmail.com</a>
+        </div>
+        {% endif %}
       </div>
 
-      <!-- 4-column Scholar × Creator Academic Ledger Strip -->
-      <nav class="ledger-strip" aria-label="{% if is_en %}Key academic metrics{% else %}核心学术与创作指标{% endif %}">
-        <a class="ledger-cell" href="#home-papers">
-          <strong class="ledger-cell__num">13</strong>
-          <span class="ledger-cell__label">{% if is_en %}Journal Papers{% else %}学术论文{% endif %}</span>
-          <span class="ledger-cell__sub">{% if is_en %}5 First/Co-first · ESI{% else %}5 篇一作/共一 · ESI{% endif %}</span>
+      <nav class="ledger-hairline" aria-label="{% if is_en %}Key academic metrics{% else %}核心学术与创作指标{% endif %}">
+        <a class="ledger-stat" href="#home-papers">
+          <strong>13</strong>
+          <span>{% if is_en %}Papers{% else %}学术论文{% endif %}</span>
         </a>
-        <a class="ledger-cell" href="#home-works">
-          <strong class="ledger-cell__num">16</strong>
-          <span class="ledger-cell__label">{% if is_en %}Games &amp; Platforms{% else %}作品与平台{% endif %}</span>
-          <span class="ledger-cell__sub">{% if is_en %}Steam · Research Web{% else %}Steam 发售 · 科研平台{% endif %}</span>
+        <a class="ledger-stat" href="#home-works">
+          <strong>16</strong>
+          <span>{% if is_en %}Works{% else %}作品与平台{% endif %}</span>
         </a>
-        <a class="ledger-cell" href="#home-grants">
-          <strong class="ledger-cell__num">15</strong>
-          <span class="ledger-cell__label">{% if is_en %}Research Grants{% else %}科研课题{% endif %}</span>
-          <span class="ledger-cell__sub">{% if is_en %}3 PI · Provincial Major{% else %}3 项主持 · 省重大计划{% endif %}</span>
+        <a class="ledger-stat" href="#home-grants">
+          <strong>15</strong>
+          <span>{% if is_en %}Grants{% else %}科研课题{% endif %}</span>
         </a>
-        <a class="ledger-cell" href="{{ base_path }}{% if is_en %}/en/cv/#services{% else %}/cv/#services{% endif %}">
-          <strong class="ledger-cell__num">31</strong>
-          <span class="ledger-cell__label">{% if is_en %}Journals Reviewed{% else %}审稿期刊{% endif %}</span>
-          <span class="ledger-cell__sub">{% if is_en %}20 SCI/SSCI · JGTI{% else %}20 核刊 · JGTI 编委{% endif %}</span>
+        <a class="ledger-stat" href="{{ base_path }}{% if is_en %}/en/cv/#services{% else %}/cv/#services{% endif %}">
+          <strong>31</strong>
+          <span>{% if is_en %}Journals{% else %}审稿期刊{% endif %}</span>
         </a>
       </nav>
     </div>
-
-    <!-- Right: Framed 16-bit Pixel Field-Postcard (Original Bookplate Style) -->
-    <aside class="hero-postcard" aria-label="{% if is_en %}2018 to 2026 pixel storybook postcard{% else %}2018 至 2026 像素手账明信片{% endif %}">
-      <div class="postcard-frame">
-        <div class="postcard-canvas" id="yearbook-canvas">
-          <div class="yearbook__layers" id="yearbook-layers" data-back="false">
-            <img class="yearbook__img is-current" id="yearbook-img-a" src="{{ base_path }}{{ default_ms.image }}" alt="{% if is_en %}{{ default_ms.year }} {{ default_ms.title_en }}{% else %}{{ default_ms.year }} {{ default_ms.title_zh }}{% endif %}" width="1440" height="810">
-            <img class="yearbook__img is-standby" id="yearbook-img-b" src="{{ base_path }}{{ default_ms.image }}" alt="" aria-hidden="true" width="1440" height="810">
-          </div>
-          <a class="postcard-stamp-badge" id="yearbook-year" href="{{ base_path }}{% if is_en %}/en/journey/#chapter-{{ default_ms.year }}{% else %}/journey/#chapter-{{ default_ms.year }}{% endif %}">{{ default_ms.year }}</a>
-          <button type="button" class="postcard-arrow postcard-arrow--prev" id="yearbook-prev" aria-label="{% if is_en %}Previous chapter{% else %}上一阶段{% endif %}"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
-          <button type="button" class="postcard-arrow postcard-arrow--next" id="yearbook-next" aria-label="{% if is_en %}Next chapter{% else %}下一阶段{% endif %}"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
-        </div>
-
-        <div class="postcard-meta">
-          <div class="postcard-caption" id="yearbook-plate-name">
-            <strong class="postcard-title" id="yearbook-title">{% if is_en %}{{ default_ms.title_en }}{% else %}{{ default_ms.title_zh }}{% endif %}</strong>
-            <span class="postcard-place" id="yearbook-place">{% if is_en %}{{ default_ms.place_en }}{% else %}{{ default_ms.place_zh }}{% endif %}</span>
-          </div>
-          <a class="postcard-journey-link" id="yearbook-journey-link" href="{{ base_path }}{% if is_en %}/en/journey/#chapter-{{ default_ms.year }}{% else %}/journey/#chapter-{{ default_ms.year }}{% endif %}">{% if is_en %}Full Log →{% else %}成长年表 →{% endif %}</a>
-        </div>
-
-        <div class="postcard-stamps" role="tablist" aria-label="{% if is_en %}Choose milestone chapter{% else %}切换年份像素场景{% endif %}">
-          {%- for ms in hub.milestones %}
-          <button type="button" class="stamp-tab{% if forloop.last %} is-active{% endif %}" role="tab" data-ms-idx="{{ forloop.index0 }}" aria-selected="{% if forloop.last %}true{% else %}false{% endif %}">{{ ms.year }}</button>
-          {%- endfor %}
-        </div>
-      </div>
-    </aside>
   </section>
 
   <!-- ======================================================================
-       SECTION 01: ACADEMIC PUBLICATIONS (Crystal-Clear & Directly Filterable)
+       SECTION 01: ACADEMIC PUBLICATIONS (De-boxed Monograph Index)
        ====================================================================== -->
   <section class="almanac-section" id="home-papers" aria-labelledby="home-papers-heading">
     <div class="section-bar">
@@ -113,7 +132,7 @@
         <span class="section-num">01</span>
         <div>
           <h2 class="section-heading" id="home-papers-heading">{% if is_en %}Publications{% else %}学术论文{% endif %}</h2>
-          <p class="section-note">{% if is_en %}13 published or accepted papers across npj Digital Medicine, JECR, JCAL, EAIT, ILE, CSSCI, and Entertainment Computing.{% else %}聚焦游戏化学习、LLM 虚拟代理与自适应机制，发表/录用 13 篇（含 ESI 高被引、5 篇一作/共一）。{% endif %}</p>
+          <p class="section-note">{% if is_en %}13 published or accepted papers across npj Digital Medicine, JECR, JCAL, EAIT, ILE, CSSCI, and Entertainment Computing.{% else %}发表与录用 13 篇（含 ESI 高被引、IF 18.0 共一与 5 篇一作/共一）。{% endif %}</p>
         </div>
       </div>
       <div class="section-bar__right">
@@ -217,7 +236,7 @@
   </section>
 
   <!-- ======================================================================
-       SECTION 02: PROJECTS & PLATFORMS (Real 16:9 Visual Gallery Cards)
+       SECTION 02: PROJECTS & PLATFORMS (Unobstructed 16:9 Gallery Prints)
        ====================================================================== -->
   <section class="almanac-section" id="home-works" aria-labelledby="home-works-heading">
     <div class="section-bar">
@@ -225,56 +244,52 @@
         <span class="section-num">02</span>
         <div>
           <h2 class="section-heading" id="home-works-heading">{% if is_en %}Projects &amp; Platforms{% else %}代表作品与研究平台{% endif %}</h2>
-          <p class="section-note">{% if is_en %}Bridging indie educational games with deployed academic &amp; K-12 web platforms (16 works total).{% else %}覆盖 Steam 独立游戏、历史沙盘与课题组/基础教育已上线平台（全站收录 16 项，含 7 项上线/发行、4 项开源、5 项在研）。{% endif %}</p>
+          <p class="section-note">{% if is_en %}All 16 interactive games, deployed research platforms, open-source tools &amp; works in progress.{% else %}完整收录 16 项 Steam 独立游戏、历史沙盘、已上线科研教育平台、开源工具与在研孵化作品。{% endif %}</p>
         </div>
       </div>
       <div class="section-bar__right">
-        <div class="filter-pills" role="tablist" aria-label="{% if is_en %}Filter featured works{% else %}筛选代表作品{% endif %}">
-          <button type="button" class="filter-pill is-active" role="tab" data-work-filter="all" aria-selected="true">{% if is_en %}All{% else %}全部代表{% endif %} <span>6</span></button>
-          <button type="button" class="filter-pill" role="tab" data-work-filter="game" aria-selected="false">{% if is_en %}Indie Games{% else %}独立游戏{% endif %} <span>3</span></button>
-          <button type="button" class="filter-pill" role="tab" data-work-filter="platform" aria-selected="false">{% if is_en %}Platforms{% else %}科研与教育平台{% endif %} <span>3</span></button>
+        <div class="filter-pills" role="tablist" aria-label="{% if is_en %}Filter all 16 works{% else %}按分类筛选全部 16 项作品{% endif %}">
+          <button type="button" class="filter-pill is-active" role="tab" data-work-filter="featured" aria-selected="true">{% if is_en %}Selected{% else %}精选代表{% endif %} <span>6</span></button>
+          <button type="button" class="filter-pill" role="tab" data-work-filter="live" aria-selected="false">{% if is_en %}Live &amp; Steam{% else %}已上线与发行{% endif %} <span>7</span></button>
+          <button type="button" class="filter-pill" role="tab" data-work-filter="indie" aria-selected="false">{% if is_en %}Indie &amp; OSS{% else %}独立与开源{% endif %} <span>4</span></button>
+          <button type="button" class="filter-pill" role="tab" data-work-filter="wip" aria-selected="false">{% if is_en %}In Progress{% else %}在研孵化{% endif %} <span>5</span></button>
+          <button type="button" class="filter-pill" role="tab" data-work-filter="all" aria-selected="false">{% if is_en %}All{% else %}全部{% endif %} <span>16</span></button>
         </div>
-        <a class="section-more" href="{{ base_path }}{% if is_en %}/en/works/?tab=projects{% else %}/works/?tab=projects{% endif %}">{% if is_en %}All 16 Works →{% else %}全部 16 项作品 →{% endif %}</a>
+        <a class="section-more" href="{{ base_path }}{% if is_en %}/en/works/?tab=projects{% else %}/works/?tab=projects{% endif %}">{% if is_en %}Archive View →{% else %}档案检索视图 →{% endif %}</a>
       </div>
     </div>
 
     <div class="works-gallery" id="home-works-grid">
-      {%- for prod in hub.featured_products %}
-      {%- assign p_url = prod.primary_url %}
-      {%- if is_en and prod.primary_url_en %}{% assign p_url = prod.primary_url_en %}{% endif %}
-      <article class="work-card" data-track="{{ prod.track }}">
+      {%- for prod in hub.archive_projects %}
+      {%- assign p_url = prod.url %}
+      {%- if is_en and prod.url_en %}{% assign p_url = prod.url_en %}{% elsif is_en and p_url contains '/cv/' %}{% assign p_url = p_url | replace: '/cv/', '/en/cv/' %}{% endif %}
+      <article class="work-card"
+               data-group="{{ prod.group }}"
+               data-featured="{{ prod.featured }}"
+               {% unless prod.featured %}hidden{% endunless %}>
         <button type="button" class="work-card__media" data-product-id="{{ prod.id }}" aria-label="{% if is_en %}Inspect {{ prod.name_en }}{% else %}查看 {{ prod.name_zh }} 详情{% endif %}">
-          <img src="{{ base_path }}{{ prod.image }}" alt="{% if is_en %}{{ prod.name_en }}{% else %}{{ prod.name_zh }}{% endif %}" width="1440" height="810" loading="lazy" decoding="async">
-          <span class="work-card__status work-card__status--{{ prod.status_kind }}">{% if is_en %}{{ prod.status_en }}{% else %}{{ prod.status_zh }}{% endif %}</span>
+          <img src="{{ base_path }}{{ prod.thumb }}" alt="{% if is_en %}{{ prod.name_en }}{% else %}{{ prod.name_zh }}{% endif %}" width="1440" height="810" loading="lazy" decoding="async">
         </button>
 
         <div class="work-card__body">
           <div class="work-card__head">
-            <span class="work-card__cat">{% if is_en %}{{ prod.cat_en }}{% else %}{{ prod.cat_zh }}{% endif %}</span>
+            <span class="work-status-dot work-status-dot--{{ prod.status_kind }}"><i></i>{% if is_en %}{{ prod.status_en }}{% else %}{{ prod.status_zh }}{% endif %}</span>
             <span class="work-card__date">{{ prod.date }}</span>
           </div>
           <h3 class="work-card__title">{% if is_en %}{{ prod.name_en }}{% else %}{{ prod.name_zh }}{% endif %}</h3>
-          <p class="work-card__blurb">{% if is_en %}{{ prod.blurb_en }}{% else %}{{ prod.blurb_zh }}{% endif %}</p>
+          <p class="work-card__blurb">{% if is_en %}{{ prod.desc_en }}{% else %}{{ prod.desc_zh }}{% endif %}</p>
           <div class="work-card__foot">
-            <a class="work-card__cta" href="{{ p_url }}"{% if p_url contains 'http' %} target="_blank" rel="noopener"{% endif %}>{% if is_en %}{{ prod.primary_label_en }}{% else %}{{ prod.primary_label_zh }}{% endif %} ↗</a>
-            <button type="button" class="work-card__detail" data-product-id="{{ prod.id }}">{% if is_en %}Details{% else %}图文详情{% endif %}</button>
+            <a class="work-card__cta" href="{{ p_url }}"{% if p_url contains 'http' %} target="_blank" rel="noopener"{% endif %}>{% if is_en %}{{ prod.primary_label_en }}{% else %}{{ prod.primary_label_zh }}{% endif %}{% if p_url contains 'http' %} ↗{% else %} →{% endif %}</a>
+            <button type="button" class="work-card__detail" data-product-id="{{ prod.id }}">{% if is_en %}Inspect{% else %}图文详情{% endif %}</button>
           </div>
         </div>
       </article>
       {%- endfor %}
     </div>
-
-    <div class="works-more-strip">
-      <span>{% if is_en %}Also deployed &amp; open-sourced:{% else %}其余已上线与开源作品：{% endif %}</span>
-      <a href="https://www.esports-data.online/assessment/" target="_blank" rel="noopener">{% if is_en %}Digital Esports Assessment (16 Countries){% else %}数字竞技潜能测评系统（服务 16 国）{% endif %}</a> ·
-      <a href="https://github.com/minkaiwang/AemeathDeskPet" target="_blank" rel="noopener">{% if is_en %}Aemeath Academic Assistant{% else %}爱弥斯学术桌面助手{% endif %}</a> ·
-      <a href="https://github.com/minkaiwang/wedding-seating-lottery" target="_blank" rel="noopener">WeddingSeats</a> ·
-      <a href="{{ base_path }}{% if is_en %}/en/cv/#projects-wip{% else %}/cv/#projects-wip{% endif %}">{% if is_en %}5 In-Progress Prototypes →{% else %}5 项在研孵化 →{% endif %}</a>
-    </div>
   </section>
 
   <!-- ======================================================================
-       SECTION 03: GRANTS LEDGER × LAB-NOTEBOOK OUTPUT PULSE & HONORS
+       SECTION 03: GRANTS × DRAFTING-PAPER PULSE & HONORS (De-boxed Editorial)
        ====================================================================== -->
   <section class="almanac-section" id="home-grants" aria-labelledby="home-grants-heading">
     <div class="section-bar">
@@ -282,7 +297,7 @@
         <span class="section-num">03</span>
         <div>
           <h2 class="section-heading" id="home-grants-heading">{% if is_en %}Grants, Output Pulse &amp; Service{% else %}科研课题、产出脉冲与荣誉{% endif %}</h2>
-          <p class="section-note">{% if is_en %}6 core funded research grants (3 as PI), 9 K-12 &amp; applied education initiatives, and longitudinal output tracking.{% else %}6 项核心科研项目（含 3 项主持与 2027 省重大计划）+ 9 项产学研实践课题，并附 2020–2026 产出脉冲与学术服务摘要。{% endif %}</p>
+          <p class="section-note">{% if is_en %}6 core funded research grants (3 as PI), 9 K-12 &amp; applied education initiatives, and longitudinal output tracking.{% else %}6 项核心科研项目（含 3 项主持与 2027 省重大计划）+ 9 项产学研实践课题，并附 2020–2026 产出脉冲。{% endif %}</p>
         </div>
       </div>
       <div class="section-bar__right">
@@ -291,7 +306,6 @@
     </div>
 
     <div class="grants-pulse-grid">
-      <!-- Left (56%): Clear Core Grants Ledger -->
       <div class="grants-panel">
         <div class="panel-head">
           <h3>{% if is_en %}Core Funded Research Grants (6){% else %}核心科研项目（6 项）{% endif %}</h3>
@@ -313,7 +327,6 @@
         </div>
       </div>
 
-      <!-- Right (44%): Independent Lab-Notebook Pulse Card + Honors/Service Card -->
       <div class="pulse-honors-col">
         <section class="pulse-notebook" id="studio-pulse" aria-label="{% if is_en %}Academic and creation output pulse{% else %}学术与创作产出脉冲图{% endif %}">
           <div class="pulse-chart__head">
@@ -334,13 +347,13 @@
             <svg class="pulse-svg" id="pulse-svg" viewBox="0 0 1000 260" preserveAspectRatio="none" aria-hidden="true">
               <defs>
                 <linearGradient id="pineWash" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#2d6a4f" stop-opacity="0.40"/>
-                  <stop offset="55%" stop-color="#4e9474" stop-opacity="0.16"/>
-                  <stop offset="100%" stop-color="#6ec492" stop-opacity="0.02"/>
+                  <stop offset="0%" stop-color="#2d6a4f" stop-opacity="0.34"/>
+                  <stop offset="55%" stop-color="#4e9474" stop-opacity="0.12"/>
+                  <stop offset="100%" stop-color="#6ec492" stop-opacity="0.01"/>
                 </linearGradient>
                 <linearGradient id="goldWash" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#c57d18" stop-opacity="0.28"/>
-                  <stop offset="100%" stop-color="#d98a1f" stop-opacity="0.02"/>
+                  <stop offset="0%" stop-color="#c57d18" stop-opacity="0.24"/>
+                  <stop offset="100%" stop-color="#d98a1f" stop-opacity="0.01"/>
                 </linearGradient>
               </defs>
               <g class="pulse-ref-lines">
@@ -442,7 +455,7 @@
 {
   "milestones": {{ hub.milestones | jsonify }},
   "pulse": {{ hub.pulse_series | jsonify }},
-  "products": {{ hub.featured_products | jsonify }},
+  "products": {{ hub.archive_projects | jsonify }},
   "honors": {{ hub.featured_honors | jsonify }}
 }
 </script>

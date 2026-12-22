@@ -1,25 +1,13 @@
 html {
-  --scroll-thumb: #6ec492;
-  --scroll-track: #1f2636;
-  --scroll-hover: #f2be54;
+  --scroll-thumb: rgba(114, 94, 58, 0.36);
+  --scroll-track: transparent;
   scrollbar-gutter: stable;
-  scrollbar-width: auto;
+  scrollbar-width: thin;
   scrollbar-color: var(--scroll-thumb) var(--scroll-track);
   overflow-x: clip;
 }
-html[data-theme="day"] { --scroll-thumb: #2d6a4f; --scroll-track: #ebe2cc; --scroll-hover: #d98a1f; }
-@media (hover: hover) and (pointer: fine) {
-  @supports selector(::-webkit-scrollbar) {
-    html { scrollbar-color: auto; }
-    html::-webkit-scrollbar { width: 20px; height: 0; }
-    html::-webkit-scrollbar-track { background: var(--scroll-track); border-left: 1px solid var(--line); }
-    html::-webkit-scrollbar-thumb { min-height: 64px; background: var(--scroll-thumb); border: 3px solid var(--scroll-track); border-radius: 10px; }
-    html::-webkit-scrollbar-thumb:hover, html::-webkit-scrollbar-thumb:active { background: var(--scroll-hover); }
-    html::-webkit-scrollbar-button { display: none; }
-    html::-webkit-scrollbar-corner { background: var(--scroll-track); }
-  }
-}
-.masthead::after { height: 3px; bottom: -2px; }
+html[data-theme="night"] { --scroll-thumb: rgba(224, 214, 180, 0.28); }
+.masthead::after { height: 2px; bottom: -1px; }
 #talks { scroll-margin-top: 104px; }
 .activity-role { white-space: nowrap; }
 @media (max-width: 640px) {

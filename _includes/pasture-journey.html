@@ -2,73 +2,67 @@
 {% if page.locale == 'en-US' %}{% assign is_en = true %}{% endif %}
 {% assign hub = site.data.pasture_hub %}
 {% assign rev_ms = hub.milestones | reverse %}
+{% assign first_ms = rev_ms | first %}
 
-<div class="almanac-subpage journey-almanac">
-  <header class="flow-header">
-    <div>
-      <p class="flow-eyebrow">{% if is_en %}FIELD LOG · 2017 – 2026{% else %}像素手账成长档案 · 2017 – 2026{% endif %}</p>
-      <h1 class="flow-title">{% if is_en %}Academic &amp; Creative Field Log{% else %}学术与创作年表{% endif %}</h1>
-      <p class="flow-desc">{% if is_en %}Five illustrated chapters linking every stage of training—from military service and early educational games to LLM research at ZJUT and doctoral studies at Zhejiang University—directly to verified publications, grants, and released works.{% else %}以五幅原创 16-bit 像素场景记录从军旅起步、树大第一款教育游戏、浙工大屏峰科研突破到浙大读博与独立发售的轨迹，每章均直连对应阶段的论文、课题与作品。{% endif %}</p>
+<div class="journey-storybook">
+  <!-- Whisper-light Floating Year Rail & Auto-Walk Pill (Zero Heavy Header Wall!) -->
+  <div class="story-toolbar" aria-label="{% if is_en %}Journey controls{% else %}年表导航与漫游控制{% endif %}">
+    <nav class="story-year-index" id="chapter-index" aria-label="{% if is_en %}Jump to year{% else %}按年份快速定位{% endif %}">
+      {%- for ms in rev_ms %}
+      <a class="story-year-dot{% if forloop.first %} is-active{% endif %}" href="#chapter-{{ ms.year }}" data-chapter-target="chapter-{{ ms.year }}">{{ ms.year }}</a>
+      {%- endfor %}
+    </nav>
+    <button type="button" class="editorial-pill editorial-pill--warm story-tour-btn" id="chick-autowalk-btn" aria-pressed="false">
+      <i class="fas fa-shoe-prints" aria-hidden="true"></i>
+      <span data-idle-label="{% if is_en %}Walk with Chick{% else %}小鸡带我逛{% endif %}" data-active-label="{% if is_en %}Pause{% else %}暂停漫步{% endif %}">{% if is_en %}Walk with Chick{% else %}小鸡带我逛{% endif %}</span>
+    </button>
+  </div>
+
+  <!-- Living Sweeping S-Curve 16-bit Pixel Storybook Stage (Opens Immediately Under Navbar!) -->
+  <div class="storybook-stage" id="journey-stage">
+    <canvas class="storybook-trail-canvas" id="journey-trail-canvas" aria-hidden="true"></canvas>
+
+    <!-- Pure Uncluttered Interactive Chick Overlay (Bubble appears smoothly on click/hover/chapter change) -->
+    <div class="chick-overlay" id="chick-overlay">
+      <div class="chick-bubble" id="chick-bubble" role="status" aria-live="polite">
+        {% if is_en %}{{ first_ms.quotes_en[0] }}{% else %}{{ first_ms.quotes_zh[0] }}{% endif %}
+      </div>
+      <button type="button" class="chick-actor" id="chick-actor" aria-label="{% if is_en %}Tap pixel chick to hop and chirp{% else %}点击像素小鸡跳跃互动{% endif %}" title="{% if is_en %}Click me to hop & drop a golden egg!{% else %}点我跳跃掉落金蛋！{% endif %}">
+        <span class="chick-actor__sparkles" id="chick-sparkles" aria-hidden="true"></span>
+        <span class="chick-actor__sprite" id="chick-sprite" data-state="idle" style="background-image: url('{{ base_path }}{{ first_ms.chick_sprite }}');"></span>
+      </button>
+      <span class="chick-actor__tag" id="chick-tag">{% if is_en %}{{ first_ms.chick_name_en }}{% else %}{{ first_ms.chick_name_zh }}{% endif %}</span>
     </div>
-    <div class="flow-header__actions">
-      <a class="almanac-btn almanac-btn--primary" href="{{ base_path }}{% if is_en %}/en/cv/{% else %}/cv/{% endif %}">{% if is_en %}Full CV →{% else %}查看完整简历 →{% endif %}</a>
-      <a class="almanac-btn almanac-btn--soft" href="{{ base_path }}{% if is_en %}/en/works/{% else %}/works/{% endif %}">{% if is_en %}All 44 Works{% else %}全量 44 项档案{% endif %}</a>
-    </div>
-  </header>
 
-  <!-- Original Horizontal Chapter Index Strip -->
-  <nav class="chapter-index" id="chapter-index" aria-label="{% if is_en %}Jump to chapter{% else %}按章节快速定位{% endif %}">
-    {%- for ms in rev_ms %}
-    <a class="chapter-tab{% if forloop.first %} is-active{% endif %}" href="#chapter-{{ ms.year }}" data-chapter-target="chapter-{{ ms.year }}">
-      <span class="chapter-tab__num">0{{ forloop.index }}</span>
-      <strong class="chapter-tab__year">{{ ms.year }}</strong>
-      <span class="chapter-tab__name">{% if is_en %}{{ ms.title_en }}{% else %}{{ ms.title_zh }}{% endif %}</span>
-    </a>
-    {%- endfor %}
-  </nav>
+    <ol class="storybook-chapters" id="journey-chapters">
+      {%- for ms in rev_ms %}
+      {%- assign side_class = 'is-art-left' %}
+      {%- assign mod = forloop.index | modulo: 2 %}
+      {%- if mod == 0 %}{% assign side_class = 'is-art-right' %}{% endif %}
+      <li class="story-row {{ side_class }}{% if forloop.first %} is-current-chapter{% endif %}"
+          id="chapter-{{ ms.year }}"
+          data-chapter="chapter-{{ ms.year }}"
+          data-year="{{ ms.year }}"
+          data-season="{{ ms.season }}"
+          style="--paint: {% if forloop.first %}1{% else %}0.22{% endif %};">
 
-  <!-- Five Original Editorial Bookplate Chapter Spreads -->
-  <ol class="chapter-stack" id="journey-chapters">
-    {%- for ms in rev_ms %}
-    {%- assign deliverables = ms.deliverables_zh %}
-    {%- assign tags = ms.tags_zh %}
-    {%- if is_en %}
-      {%- assign deliverables = ms.deliverables_en %}
-      {%- assign tags = ms.tags_en %}
-    {%- endif %}
-    <li class="chapter-card" id="chapter-{{ ms.year }}" data-chapter="chapter-{{ ms.year }}">
-      <figure class="chapter-card__plate">
-        <div class="chapter-card__img-wrap">
-          <img src="{{ base_path }}{{ ms.image }}"{% if ms.image_night %} data-day-src="{{ base_path }}{{ ms.image }}" data-night-src="{{ base_path }}{{ ms.image_night }}"{% endif %} alt="{% if is_en %}{{ ms.year }} {{ ms.title_en }}{% else %}{{ ms.year }} {{ ms.title_zh }}{% endif %}" width="1440" height="810" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" decoding="async">
-        </div>
-        <figcaption class="chapter-card__figcap">
-          <span>PLATE 0{{ forloop.index }} · {{ ms.year }}</span>
-          <span>{% if is_en %}{{ ms.place_en }}{% else %}{{ ms.place_zh }}{% endif %}</span>
-        </figcaption>
-      </figure>
+        <figure class="story-art">
+          <div class="story-art__mask">
+            <img src="{{ base_path }}{{ ms.image }}"{% if ms.image_night %} data-day-src="{{ base_path }}{{ ms.image }}" data-night-src="{{ base_path }}{{ ms.image_night }}"{% endif %} alt="{% if is_en %}{{ ms.year }} {{ ms.title_en }}{% else %}{{ ms.year }} {{ ms.title_zh }}{% endif %}" width="1440" height="810" loading="eager" decoding="async">
+            <canvas class="plate-fx-canvas" data-season="{{ ms.season }}" aria-hidden="true"></canvas>
+          </div>
+        </figure>
 
-      <div class="chapter-card__content">
-        <div class="chapter-card__eyebrow">
-          <span class="chapter-card__badge">CHAPTER 0{{ forloop.index }}</span>
-          <span class="chapter-card__span">{% if is_en %}{{ ms.span_en }}{% else %}{{ ms.span_zh }}{% endif %}</span>
-        </div>
+        <div class="story-spine-gap" aria-hidden="true"></div>
 
-        <h2 class="chapter-card__title">
-          <span class="chapter-card__year">{{ ms.year }}</span>
-          {% if is_en %}{{ ms.title_en }}{% else %}{{ ms.title_zh }}{% endif %}
-        </h2>
-        <p class="chapter-card__place">{% if is_en %}{{ ms.place_en }}{% else %}{{ ms.place_zh }}{% endif %}</p>
-        <p class="chapter-card__note">{% if is_en %}{{ ms.note_en }}{% else %}{{ ms.note_zh }}{% endif %}</p>
+        <div class="story-copy">
+          <span class="story-year">{{ ms.year }}</span>
+          <h2 class="story-heading">{% if is_en %}{{ ms.title_en }}{% else %}{{ ms.title_zh }}{% endif %}</h2>
+          <p class="story-place">{% if is_en %}{{ ms.place_en }} · {{ ms.span_en }}{% else %}{{ ms.place_zh }} · {{ ms.span_zh }}{% endif %}</p>
+          <p class="story-note">{% if is_en %}{{ ms.note_en }}{% else %}{{ ms.note_zh }}{% endif %}</p>
 
-        <div class="chapter-card__ledger">
-          <h3>{% if is_en %}Verified Outcomes in This Stage{% else %}本阶段代表产出{% endif %}</h3>
-          <ul>
-            {%- for item in deliverables %}
-            <li>{{ item }}</li>
-            {%- endfor %}
-          </ul>
           {%- if ms.links %}
-          <div class="chapter-card__links">
+          <div class="story-links">
             {%- for lk in ms.links %}
             {%- assign lk_href = lk.url %}
             {%- if is_en and lk.url_en %}{% assign lk_href = lk.url_en %}{% endif %}
@@ -77,19 +71,18 @@
           </div>
           {%- endif %}
         </div>
-
-        <div class="chapter-card__tags">
-          {%- for tg in tags %}
-          <span>{{ tg }}</span>
-          {%- endfor %}
-        </div>
-      </div>
-    </li>
-    {%- endfor %}
-  </ol>
-
-  <div class="flow-bottom-cta">
-    <a class="almanac-btn almanac-btn--primary" href="{{ base_path }}{% if is_en %}/en/works/{% else %}/works/{% endif %}">{% if is_en %}Search All 44 Papers, Projects &amp; Grants →{% else %}检索全部 44 项论文、作品与课题 →{% endif %}</a>
-    <a class="almanac-btn almanac-btn--gold" href="{{ base_path }}{% if is_en %}/en/collaborate/{% else %}/collaborate/{% endif %}">{% if is_en %}Products &amp; Collaboration{% else %}产品与合作{% endif %}</a>
+      </li>
+      {%- endfor %}
+    </ol>
   </div>
+
+  <footer class="story-footer-cta">
+    <a class="editorial-pill editorial-pill--pine" href="{{ base_path }}{% if is_en %}/en/cv/{% else %}/cv/{% endif %}">{% if is_en %}Full Academic CV →{% else %}查看完整学术简历 →{% endif %}</a>
+    <a class="editorial-pill" href="{{ base_path }}{% if is_en %}/en/works/{% else %}/works/{% endif %}">{% if is_en %}All 44 Works &amp; Papers{% else %}检索全部 44 项论文与作品{% endif %}</a>
+    <a class="editorial-pill editorial-pill--warm" href="{{ base_path }}{% if is_en %}/en/collaborate/{% else %}/collaborate/{% endif %}">{% if is_en %}Products &amp; Collab{% else %}产品与合作{% endif %}</a>
+  </footer>
 </div>
+
+<script type="application/json" id="journey-chick-data">
+{{ rev_ms | jsonify }}
+</script>
