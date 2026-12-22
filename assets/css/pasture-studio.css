@@ -963,6 +963,26 @@ html[lang="en"] .panorama-title { font-family: var(--display-en); }
   border-color: #f6cf77;
   transform: scale(1.06);
 }
+.panorama-arrow--auto.is-playing {
+  border-color: rgba(246, 207, 119, 0.65);
+  color: #f6cf77;
+}
+.panorama-progress {
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 248, 232, 0.22);
+  overflow: hidden;
+}
+.panorama-progress__fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #f6cf77 0%, #e89b32 100%);
+  transform: scaleX(var(--auto-pct, 0));
+  transform-origin: left center;
+}
 
 .panorama-scrub {
   position: relative;
@@ -2489,7 +2509,8 @@ html[lang="en"] .story-heading { font-family: var(--display-en); font-weight: 50
   .almanac-nav .music-settings { display: none; }
 
   .panorama-stage { aspect-ratio: auto; min-height: 0; overflow: visible; border-radius: 14px; background: transparent; border: 0; box-shadow: none; }
-  .yearbook__layers { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; border: 1px solid var(--color-line-strong); box-shadow: var(--card-shadow); }
+  .yearbook__layers { position: relative; inset: 0; transform: none !important; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; border: 1px solid var(--color-line-strong); box-shadow: var(--card-shadow); }
+  .panorama-fx-canvas { bottom: auto; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; }
   .hero-meadow-chick { right: 10px; top: -28px; }
   .hero-meadow-chick__sprite { width: 40px; height: 40px; }
   .panorama-hud {
@@ -2503,6 +2524,8 @@ html[lang="en"] .story-heading { font-family: var(--display-en); font-weight: 50
   .panorama-sub { color: var(--color-muted); }
   .panorama-journey-go { color: var(--color-accent); }
   .panorama-arrow { border-color: var(--color-line-strong); background: var(--color-card-solid); color: var(--color-ink); }
+  .panorama-arrow--auto.is-playing { border-color: var(--color-terracotta); color: var(--color-terracotta); }
+  .panorama-progress { background: var(--color-line); max-width: 248px; }
   .panorama-scrub::before { background: var(--color-line-strong); }
   .stamp-tab { color: var(--color-muted); }
   .stamp-tab__dot { border-color: var(--color-line-strong); background: var(--color-paper); }

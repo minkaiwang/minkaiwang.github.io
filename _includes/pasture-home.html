@@ -1,8 +1,8 @@
 {% assign is_en = false %}
 {% if page.locale == 'en-US' %}{% assign is_en = true %}{% endif %}
 {% assign hub = site.data.pasture_hub %}
-{% assign default_idx = hub.milestones.size | minus: 1 %}
-{% assign default_ms = hub.milestones[default_idx] %}
+{% assign home_ms = hub.milestones | reverse %}
+{% assign default_ms = home_ms | first %}
 
 <div class="almanac-home" data-lang="{% if is_en %}en{% else %}zh{% endif %}">
 
@@ -63,16 +63,18 @@
         <div class="panorama-controls">
           <div class="panorama-arrows">
             <button type="button" class="panorama-arrow" id="yearbook-prev" aria-label="{% if is_en %}Previous chapter{% else %}上一阶段{% endif %}"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+            <button type="button" class="panorama-arrow panorama-arrow--auto is-playing" id="yearbook-autoplay" aria-pressed="true" aria-label="{% if is_en %}Pause auto-play{% else %}暂停自动播放{% endif %}" title="{% if is_en %}Auto-play scenes (click to pause){% else %}自动轮播年份场景（点击暂停）{% endif %}"><i class="fas fa-pause" aria-hidden="true"></i></button>
             <button type="button" class="panorama-arrow" id="yearbook-next" aria-label="{% if is_en %}Next chapter{% else %}下一阶段{% endif %}"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
           </div>
           <div class="panorama-scrub" role="tablist" aria-label="{% if is_en %}Choose milestone chapter{% else %}切换年份像素场景{% endif %}">
-            {%- for ms in hub.milestones %}
-            <button type="button" class="stamp-tab{% if forloop.last %} is-active{% endif %}" role="tab" data-ms-idx="{{ forloop.index0 }}" aria-selected="{% if forloop.last %}true{% else %}false{% endif %}">
+            {%- for ms in home_ms %}
+            <button type="button" class="stamp-tab{% if forloop.first %} is-active{% endif %}" role="tab" data-ms-idx="{{ forloop.index0 }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">
               <i class="stamp-tab__dot" aria-hidden="true"></i>
               <span>{{ ms.year }}</span>
             </button>
             {%- endfor %}
           </div>
+          <div class="panorama-progress" aria-hidden="true"><span class="panorama-progress__fill" id="yearbook-progress"></span></div>
         </div>
       </div>
       </div>
@@ -455,7 +457,7 @@
 
 <script type="application/json" id="pasture-hub-data">
 {
-  "milestones": {{ hub.milestones | jsonify }},
+  "milestones": {{ home_ms | jsonify }},
   "pulse": {{ hub.pulse_series | jsonify }},
   "products": {{ hub.archive_projects | jsonify }},
   "honors": {{ hub.featured_honors | jsonify }}

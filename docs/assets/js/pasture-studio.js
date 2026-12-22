@@ -660,7 +660,7 @@
     // 1C. Hero Pixel Field-Postcard + Lab-Notebook Pulse Chart
     if (hub && Array.isArray(hub.milestones) && hub.milestones.length) {
       const milestones = hub.milestones;
-      let activeMs = milestones.length - 1;
+      let activeMs = 0;
       let frontSlot = "a";
       let unfoldTimer = 0;
 
@@ -675,6 +675,8 @@
       const journeyLinkEl = document.getElementById("yearbook-journey-link");
       const prevBtn = document.getElementById("yearbook-prev");
       const nextBtn = document.getElementById("yearbook-next");
+      const autoBtn = document.getElementById("yearbook-autoplay");
+      const autoFill = document.getElementById("yearbook-progress");
       const stampTabs = Array.from(document.querySelectorAll("[data-ms-idx]"));
       const heroChickBtn = document.getElementById("hero-meadow-chick");
       const heroChickSprite = document.getElementById("hero-chick-sprite");
@@ -735,8 +737,8 @@
 
       function syncPanoramaAtmosphere() {
         if (!panoFxCanvas || !canvasEl) return;
-        const w = Math.max(300, Math.round(canvasEl.clientWidth || 1100));
-        const h = Math.max(180, Math.round(canvasEl.clientHeight || 460));
+        const w = Math.max(280, Math.round(panoFxCanvas.clientWidth || canvasEl.clientWidth || 1100));
+        const h = Math.max(150, Math.round(panoFxCanvas.clientHeight || canvasEl.clientHeight || 460));
         panoFxCanvas.width = w;
         panoFxCanvas.height = h;
         const ms = milestones[activeMs] || { season: "meadow" };
@@ -744,14 +746,67 @@
         panoState = createSeasonState(ms.season || "meadow", w, h, isNight, 1.15);
       }
 
+      // Gentle 6.5s Auto-Play Slideshow (2026 -> 2025 -> 2023 -> 2021 -> 2018 -> 2026)
+      // Auto-pauses cleanly on hover, off-screen, modal open, hidden tab, or reduced/paused motion
+      const AUTO_MS = 6500;
+      let autoEnabled = true;
+      let autoHoverPaused = false;
+      let autoElapsed = 0;
+      let autoLastTs = 0;
+
+      function syncAutoBtnUi() {
+        if (!autoBtn) return;
+        const active = autoEnabled && isMotionActive();
+        autoBtn.classList.toggle("is-playing", active);
+        autoBtn.setAttribute("aria-pressed", String(active));
+        autoBtn.setAttribute("aria-label", active
+          ? (isEn ? "Pause auto-play" : "暂停自动播放")
+          : (isEn ? "Resume auto-play" : "恢复自动播放"));
+        const ic = autoBtn.querySelector("i");
+        if (ic) ic.className = active ? "fas fa-pause" : "fas fa-play";
+        if (!active && autoFill) autoFill.style.setProperty("--auto-pct", "0");
+      }
+
+      if (autoBtn) {
+        autoBtn.addEventListener("click", () => {
+          autoEnabled = !autoEnabled;
+          if (autoEnabled) {
+            autoElapsed = 0;
+            autoLastTs = performance.now();
+          }
+          syncAutoBtnUi();
+          ensurePanoramaLoop();
+        });
+        syncAutoBtnUi();
+      }
+      document.documentElement.addEventListener("homepage:motionchange", syncAutoBtnUi);
+
       function tickPanoramaFx(ts) {
         panoRaf = 0;
         if (document.hidden || !panoVisible || !isMotionActive() || !panoFxCanvas) {
+          autoLastTs = 0;
           if (panoFxCanvas && !isMotionActive()) {
             const c = panoFxCanvas.getContext("2d");
             if (c) c.clearRect(0, 0, panoFxCanvas.width, panoFxCanvas.height);
           }
           return;
+        }
+        // Advance smooth auto-play progress when active & not hovering / modal-blocked
+        const modalOpen = !!document.querySelector("dialog[open]");
+        if (autoEnabled && !autoHoverPaused && !modalOpen && milestones.length > 1) {
+          if (!autoLastTs) autoLastTs = ts;
+          const dt = Math.min(120, Math.max(0, ts - autoLastTs));
+          autoLastTs = ts;
+          autoElapsed += dt;
+          if (autoElapsed >= AUTO_MS) {
+            autoElapsed = 0;
+            showMilestone(activeMs + 1, true, true);
+          }
+          if (autoFill) {
+            autoFill.style.setProperty("--auto-pct", Math.min(1, autoElapsed / AUTO_MS).toFixed(4));
+          }
+        } else {
+          autoLastTs = ts;
         }
         if (ts - panoLastTs >= 32) {
           panoLastTs = ts;
@@ -797,9 +852,13 @@
       function showMilestone(idx, animate, syncPulse) {
         const total = milestones.length;
         const nextIdx = ((idx % total) + total) % total;
-        const goingBack = nextIdx < activeMs;
+        const wrapForward = activeMs === total - 1 && nextIdx === 0;
+        const wrapBack = activeMs === 0 && nextIdx === total - 1;
+        const goingBack = wrapBack || (!wrapForward && nextIdx < activeMs);
         const changed = nextIdx !== activeMs;
         activeMs = nextIdx;
+        autoElapsed = 0;
+        if (autoFill) autoFill.style.setProperty("--auto-pct", "0");
         const ms = milestones[activeMs];
         heroQuoteIdx = 0;
         if (heroChickSprite && ms.chick_sprite) {
@@ -907,9 +966,11 @@
         });
       });
 
-      // Pointer hover soft-light tracking + gentle breeze swirl + whisper-subtle parallax on panorama
+      // Pointer hover soft-light tracking + gentle breeze swirl + whisper-subtle parallax + auto-play hover pause
       if (canvasEl) {
+        canvasEl.addEventListener("pointerenter", () => { autoHoverPaused = true; });
         canvasEl.addEventListener("pointermove", (ev) => {
+          autoHoverPaused = true;
           const rect = canvasEl.getBoundingClientRect();
           const relX = ev.clientX - rect.left;
           const relY = ev.clientY - rect.top;
@@ -927,6 +988,7 @@
           }
         });
         canvasEl.addEventListener("pointerleave", () => {
+          autoHoverPaused = false;
           panoPointer.active = false;
           panoPointer.vx = 0;
           if (layers) {
