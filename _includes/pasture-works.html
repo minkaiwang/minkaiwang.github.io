@@ -1,0 +1,83 @@
+{% assign is_en = false %}
+{% if page.locale == 'en-US' %}{% assign is_en = true %}{% endif %}
+{% assign hub = site.data.pasture_hub %}
+{% assign total_items = hub.archive_papers.size | plus: hub.archive_projects.size | plus: hub.archive_grants.size %}
+
+<div class="almanac-subpage works-page" id="works-archive">
+  <header class="works-header">
+    <div class="works-header__left">
+      <p class="flow-eyebrow">{% if is_en %}COMPLETE INDEX · {{ total_items }} ENTRIES{% else %}全量检索档案 · 共 {{ total_items }} 项{% endif %}</p>
+      <h1 class="flow-title">{% if is_en %}Works &amp; Publications{% else %}作品与论文档案{% endif %}</h1>
+      <p class="flow-desc">{% if is_en %}All 13 academic papers, 16 software/game works, and 15 research grants—filter by category or search instantaneously.{% else %}汇集全部 13 篇学术论文、16 项软件与游戏作品、15 项科研项目，支持实时关键词检索与分类筛选。{% endif %}</p>
+    </div>
+    <div class="works-search-box">
+      <i class="fas fa-search" aria-hidden="true"></i>
+      <input type="search" id="works-search-input" placeholder="{% if is_en %}Search papers, games, journals, years...{% else %}搜索论文、游戏、期刊、课题或年份…{% endif %}" autocomplete="off" aria-label="{% if is_en %}Search archive{% else %}搜索全部作品与论文{% endif %}">
+      <kbd aria-hidden="true">/</kbd>
+    </div>
+  </header>
+
+  <div class="works-tabs" role="tablist" aria-label="{% if is_en %}Filter archive{% else %}按分类筛选{% endif %}">
+    <button type="button" class="works-tab is-active" role="tab" data-archive-tab="all" aria-selected="true">{% if is_en %}ALL{% else %}全部{% endif %} <span>{{ total_items }}</span></button>
+    <button type="button" class="works-tab" role="tab" data-archive-tab="papers" aria-selected="false">{% if is_en %}Papers{% else %}学术论文{% endif %} <span>{{ hub.archive_papers.size }}</span></button>
+    <button type="button" class="works-tab" role="tab" data-archive-tab="projects" aria-selected="false">{% if is_en %}Projects &amp; Games{% else %}项目与作品{% endif %} <span>{{ hub.archive_projects.size }}</span></button>
+    <button type="button" class="works-tab" role="tab" data-archive-tab="grants" aria-selected="false">{% if is_en %}Research Grants{% else %}科研项目{% endif %} <span>{{ hub.archive_grants.size }}</span></button>
+    <span class="works-result-count" id="works-result-count" aria-live="polite"></span>
+  </div>
+
+  <ul class="works-list" id="works-list">
+    {%- for proj in hub.archive_projects %}
+    {%- assign proj_href = proj.url %}
+    {%- if is_en and proj_href contains '/cv/' %}{% assign proj_href = proj_href | replace: '/cv/', '/en/cv/' %}{% endif %}
+    <li class="works-row" data-kind="projects" data-search="{{ proj.year }} {{ proj.name_zh }} {{ proj.name_en }} {{ proj.desc_zh }} {{ proj.desc_en }} {{ proj.tier_zh }} {{ proj.tier_en }}">
+      <span class="works-row__year">{{ proj.year }}</span>
+      <a class="works-row__thumb" href="{{ proj_href }}"{% if proj_href contains 'http' %} target="_blank" rel="noopener"{% endif %} tabindex="-1" aria-hidden="true">
+        <img src="{{ base_path }}{{ proj.thumb }}" alt="" width="72" height="45" loading="lazy" decoding="async">
+      </a>
+      <div class="works-row__main">
+        <a class="works-row__title" href="{{ proj_href }}"{% if proj_href contains 'http' %} target="_blank" rel="noopener"{% endif %}>{% if is_en %}{{ proj.name_en }}{% else %}{{ proj.name_zh }}{% endif %}</a>
+        <p class="works-row__sub">{% if is_en %}{{ proj.desc_en }}{% else %}{{ proj.desc_zh }}{% endif %}</p>
+      </div>
+      <span class="works-row__cat">{% if is_en %}{{ proj.tier_en }}{% else %}{{ proj.tier_zh }}{% endif %}</span>
+      <a class="works-row__go" href="{{ proj_href }}"{% if proj_href contains 'http' %} target="_blank" rel="noopener"{% endif %} aria-label="{% if is_en %}Open {{ proj.name_en }}{% else %}查看 {{ proj.name_zh }}{% endif %}">{% if proj_href contains 'http' %}↗{% else %}→{% endif %}</a>
+    </li>
+    {%- endfor %}
+
+    {%- for paper in hub.archive_papers %}
+    {%- if paper.url != "" -%}
+      {%- assign p_href = paper.url -%}
+      {%- assign p_ext = true -%}
+    {%- else -%}
+      {%- assign p_href = base_path | append: "/cv/#publications" -%}
+      {%- if is_en %}{% assign p_href = base_path | append: "/en/cv/#publications" %}{% endif -%}
+      {%- assign p_ext = false -%}
+    {%- endif -%}
+    <li class="works-row works-row--paper" data-kind="papers" data-search="{{ paper.year }} {{ paper.badge }} {{ paper.title }} {{ paper.authors }} {{ paper.venue }} {{ paper.tag_zh }} {{ paper.tag_en }} {{ paper.focus_zh }} {{ paper.focus_en }}">
+      <span class="works-row__year">{{ paper.year }}</span>
+      <span class="works-row__badge{% if paper.lead %} is-lead{% endif %}">{{ paper.badge }}</span>
+      <div class="works-row__main">
+        <a class="works-row__title" href="{{ p_href }}"{% if p_ext %} target="_blank" rel="noopener"{% endif %}>{{ paper.title }}</a>
+        <p class="works-row__sub">{{ paper.authors }} · <em>{{ paper.venue }}</em></p>
+      </div>
+      <span class="works-row__cat">{% if is_en %}{{ paper.tag_en }}{% else %}{{ paper.tag_zh }}{% endif %}</span>
+      <a class="works-row__go" href="{{ p_href }}"{% if p_ext %} target="_blank" rel="noopener"{% endif %} aria-label="{% if is_en %}Open paper{% else %}查看论文{% endif %}">{% if p_ext %}↗{% else %}→{% endif %}</a>
+    </li>
+    {%- endfor %}
+
+    {%- for grant in hub.archive_grants %}
+    {%- assign g_href = base_path | append: "/cv/#grants" -%}
+    {%- if is_en %}{% assign g_href = base_path | append: "/en/cv/#grants" %}{% endif -%}
+    <li class="works-row works-row--grant" data-kind="grants" data-search="{{ grant.year }} {{ grant.role_zh }} {{ grant.role_en }} {{ grant.title_zh }} {{ grant.title_en }}">
+      <span class="works-row__year">{{ grant.year }}</span>
+      <span class="works-row__badge works-row__badge--grant">{% if is_en %}Grant{% else %}课题{% endif %}</span>
+      <div class="works-row__main">
+        <a class="works-row__title" href="{{ g_href }}">{% if is_en %}{{ grant.title_en }}{% else %}{{ grant.title_zh }}{% endif %}</a>
+      </div>
+      <span class="works-row__cat">{% if is_en %}{{ grant.role_en }}{% else %}{{ grant.role_zh }}{% endif %}</span>
+      <a class="works-row__go" href="{{ g_href }}" aria-label="{% if is_en %}View grants{% else %}查看科研项目{% endif %}">→</a>
+    </li>
+    {%- endfor %}
+  </ul>
+
+  <p class="works-empty" id="works-empty" hidden>{% if is_en %}No matching entries found. Try another keyword or switch category.{% else %}未找到匹配条目，可以换个关键词或切换分类查看。{% endif %}</p>
+</div>

@@ -7,7 +7,7 @@ seo_title: "Products & Collaboration · Minkai Wang"
 description: "Indie digital games by Minkai Wang (Waiting for an Egg, Waiting for a Word Egg, Three Kingdoms Sandtable) alongside research, workshop, and lab-affiliated collaboration pathways."
 stylesheets:
   - /assets/css/home.css?v=20261125c
-  - /assets/css/egg-pasture.css?v=20261221a
+  - /assets/css/egg-pasture.css?v=20261222b
   - /assets/css/research-motion.css?v=20261201a
 ---
 
@@ -24,7 +24,7 @@ stylesheets:
       <a class="collab-btn collab-btn--primary" href="#collab-products"><i class="fas fa-gamepad" aria-hidden="true"></i>Explore Products</a>
       <a class="collab-btn collab-btn--soft" href="#collab-directions"><i class="fas fa-compass" aria-hidden="true"></i>Collaboration Scope</a>
       <a class="collab-btn collab-btn--gold" href="#collab-contact"><i class="fas fa-envelope" aria-hidden="true"></i>Get in Touch</a>
-      <a class="collab-btn collab-btn--ghost" href="/en/"><i class="fas fa-arrow-left" aria-hidden="true"></i>Back to Academic CV</a>
+      <a class="collab-btn collab-btn--ghost" href="/en/"><i class="fas fa-arrow-left" aria-hidden="true"></i>Back to Home</a>
     </div>
   </div>
 </section>

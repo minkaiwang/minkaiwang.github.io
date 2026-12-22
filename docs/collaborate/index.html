@@ -119,7 +119,7 @@
 <link rel="stylesheet" href="/assets/css/main.css">
 
     <link rel="stylesheet" href="/assets/css/home.css?v=20261125c">
-    <link rel="stylesheet" href="/assets/css/egg-pasture.css?v=20261221a">
+    <link rel="stylesheet" href="/assets/css/egg-pasture.css?v=20261222b">
     <link rel="stylesheet" href="/assets/css/research-motion.css?v=20261201a">
 
 
@@ -131,9 +131,13 @@
 <!-- start custom head snippets -->
 
 <link rel="icon" href="/images/egg-icon-v23.png">
-<meta name="theme-color" content="#fbf7ec">
+<meta name="theme-color" content="#faf7ed">
 <link rel="stylesheet" href="/assets/css/academicons.css">
 
+
+  <link rel="alternate" hreflang="zh-CN" href="https://minkaiwang.github.io/collaborate/">
+  <link rel="alternate" hreflang="en" href="https://minkaiwang.github.io/en/collaborate/">
+  <link rel="alternate" hreflang="x-default" href="https://minkaiwang.github.io/collaborate/">
 
 
 <!-- end custom head snippets -->
@@ -148,22 +152,29 @@
     
 
 
+
+
+
+
+
 <div class="masthead">
   <nav class="research-nav" aria-label="主导航">
     <a class="research-nav__brand" href="/"><span class="brand-egg-badge" aria-hidden="true"><img src="/images/egg-icon-v23.png" alt="" width="34" height="34" decoding="async"></span><span>王珉锴 <span class="brand-latin">Minkai Wang</span></span></a>
     <button class="research-nav__toggle" type="button" aria-label="切换导航菜单" aria-expanded="false" aria-controls="research-menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
     <ul id="research-menu" class="research-nav__links">
-      <li><a href="/#experience">履历与教学</a></li>
-      <li><a href="/#publications">学术论文</a></li>
-      <li><a href="/#projects">项目与作品</a></li>
-      <li><a href="/#grants">科研项目</a></li>
-      <li><a href="/#services">服务与交流</a></li>
+      <li><a href="/">首页</a></li>
+      <li><a href="/cv/">完整简历</a></li>
+      <li><a href="/journey/">年表</a></li>
+      <li><a href="/works/">作品与论文</a></li>
       <li class="research-nav__collab">
         <a href="/collaborate/" class="is-active" aria-current="page">产品与合作</a>
       </li>
       <li class="research-nav__motion" hidden></li>
       <li class="research-nav__top" hidden></li>
     </ul>
+    <div class="research-nav__utils">
+      <a class="nav-util-btn" href="/works/?search=1" aria-label="搜索论文与作品" title="搜索论文与作品 ( / ) "><i class="fas fa-search" aria-hidden="true"></i></a>
+      <a class="nav-util-lang" href="/en/collaborate/" hreflang="en" lang="en" title="Switch to English">EN</a>
 
 <div class="site-controls" role="group" aria-label="配色与音乐">
   <button class="theme-toggle" type="button" aria-pressed="false" aria-label="切换为夜间配色" title="切换为夜间配色"><i class="fas fa-moon" aria-hidden="true"></i></button>
@@ -186,6 +197,7 @@
   </div>
 </div>
 
+    </div>
   </nav>
 </div>
 
@@ -350,7 +362,7 @@ document.addEventListener("DOMContentLoaded", function () {
       <a class="collab-btn collab-btn--primary" href="#collab-products"><i class="fas fa-gamepad" aria-hidden="true"></i>支持或体验作品</a>
       <a class="collab-btn collab-btn--soft" href="#collab-directions"><i class="fas fa-compass" aria-hidden="true"></i>合作方向与边界</a>
       <a class="collab-btn collab-btn--gold" href="#collab-contact"><i class="fas fa-envelope" aria-hidden="true"></i>邮件联系</a>
-      <a class="collab-btn collab-btn--ghost" href="/"><i class="fas fa-arrow-left" aria-hidden="true"></i>返回完整学术主页</a>
+      <a class="collab-btn collab-btn--ghost" href="/"><i class="fas fa-arrow-left" aria-hidden="true"></i>返回首页</a>
     </div>
   </div>
 </section>
@@ -586,27 +598,27 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
+
+
 <div class="research-footer">
   <div class="research-footer__copy">
     &copy; 2026 王珉锴 Minkai Wang
   </div>
   <ul class="research-footer__links">
+    <li><a href="/cv/"><i class="fas fa-id-card" aria-hidden="true"></i>完整简历</a></li>
+    <li><a href="/journey/"><i class="fas fa-route" aria-hidden="true"></i>年表</a></li>
+    <li><a href="/works/"><i class="fas fa-layer-group" aria-hidden="true"></i>作品与论文</a></li>
     <li><a href="/collaborate/"><i class="fas fa-handshake" aria-hidden="true"></i>产品与合作</a></li>
     
       <li><a href="mailto:wmkhappy7@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i>邮箱</a></li>
     
     
-      <li><a href="https://scholar.google.com/citations?user=_X67FBoAAAAJ&hl" target="_blank" rel="noopener"><i class="fas fa-graduation-cap" aria-hidden="true"></i>Google Scholar</a></li>
-    
-    
-      <li><a href="https://orcid.org/0009-0003-9591-1076" target="_blank" rel="noopener"><i class="ai ai-orcid" aria-hidden="true"></i>ORCID</a></li>
+      <li><a href="https://scholar.google.com/citations?user=_X67FBoAAAAJ&hl" target="_blank" rel="noopener"><i class="fas fa-graduation-cap" aria-hidden="true"></i>Scholar</a></li>
     
     
       <li><a href="https://github.com/minkaiwang" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a></li>
     
-    
-      <li><a href="/en/collaborate/" hreflang="en" lang="en"><i class="fas fa-language" aria-hidden="true"></i>English</a></li>
-    
+    <li><a href="/en/collaborate/" hreflang="en" lang="en"><i class="fas fa-language" aria-hidden="true"></i>English</a></li>
   </ul>
 </div>
 

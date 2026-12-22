@@ -1,0 +1,519 @@
+
+
+
+<!doctype html>
+<html lang="zh" data-theme="day" class="studio-html">
+  <head>
+    <script>
+(function () {
+  var theme = 'day';
+  try { if (localStorage.getItem('homepage-theme') === 'night') theme = 'night'; } catch (_) {}
+  document.documentElement.dataset.theme = theme;
+  var motion = 'full';
+  try { if (localStorage.getItem('nightcity-effects') === 'off') motion = 'paused'; } catch (_) {}
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) motion = 'reduced';
+  document.documentElement.dataset.motion = motion;
+})();
+</script>
+
+    
+
+
+<meta charset="utf-8">
+
+
+
+
+<!-- begin SEO -->
+
+
+
+
+
+
+
+<title>年表 · 王珉锴 Minkai Wang</title>
+
+
+
+
+
+
+
+
+
+<meta property="og:locale" content="zh-CN">
+<meta property="og:site_name" content="王珉锴 Minkai Wang">
+<meta property="og:title" content="年表 · 王珉锴 Minkai Wang">
+<meta property="og:type" content="website">
+
+
+  <link rel="canonical" href="https://minkaiwang.github.io/journey/">
+  <meta property="og:url" content="https://minkaiwang.github.io/journey/">
+
+
+
+  <meta property="og:description" content="王珉锴的成长与创作像素年表：2017 军旅服役、树人本科首款教育游戏、浙工大硕士与 ESI 高被引突破、浙江大学博士与 Steam 独立游戏发售。">
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="年表 · 王珉锴 Minkai Wang">
+<meta name="twitter:description" content="王珉锴的成长与创作像素年表：2017 军旅服役、树人本科首款教育游戏、浙工大硕士与 ESI 高被引突破、浙江大学博士与 Steam 独立游戏发售。">
+<meta name="twitter:url" content="https://minkaiwang.github.io/journey/">
+
+  <meta name="twitter:image" content="https://minkaiwang.github.io/images/social-card.png">
+
+
+
+
+
+
+
+
+
+
+
+  <meta property="og:image" content="https://minkaiwang.github.io/images/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="王珉锴 Minkai Wang">
+
+
+
+
+
+
+
+
+  <script type="application/ld+json">
+    {
+      "@context" : "http://schema.org",
+      "@type" : "Person",
+      "name" : "王珉锴 Minkai Wang",
+      "url" : "https://minkaiwang.github.io",
+      "image" : "https://minkaiwang.github.io/images/social-card.png",
+      "sameAs" : ["https://github.com/minkaiwang","https://scholar.google.com/citations?user=_X67FBoAAAAJ&hl","https://orcid.org/0009-0003-9591-1076"]
+    }
+  </script>
+
+
+
+
+
+
+<!-- end SEO -->
+
+
+<link href="/feed.xml" type="application/atom+xml" rel="alternate" title="王珉锴 Minkai Wang Feed">
+
+<!-- http://t.co/dKP3o1e -->
+<meta name="HandheldFriendly" content="True">
+<meta name="MobileOptimized" content="320">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+
+
+<meta http-equiv="cleartype" content="on">
+
+    
+
+
+<!-- start custom head snippets -->
+
+<link rel="icon" href="/images/egg-icon-v23.png">
+<meta name="theme-color" content="#faf7ed">
+<link rel="stylesheet" href="/assets/css/academicons.css">
+
+
+  <link rel="alternate" hreflang="zh-CN" href="https://minkaiwang.github.io/journey/">
+  <link rel="alternate" hreflang="en" href="https://minkaiwang.github.io/en/journey/">
+  <link rel="alternate" hreflang="x-default" href="https://minkaiwang.github.io/journey/">
+
+
+<!-- end custom head snippets -->
+
+    <link rel="stylesheet" href="/assets/css/pasture-studio.css?v=20261222b">
+  </head>
+  <body class="studio-body">
+    <div class="almanac-ribbon" aria-hidden="true"></div>
+    
+
+
+
+
+
+
+
+<header class="almanac-masthead">
+  <nav class="almanac-nav" aria-label="主导航">
+    <a class="almanac-brand" href="/">
+      <span class="almanac-brand__badge" aria-hidden="true"><img src="/images/egg-icon-v23.png" alt="" width="28" height="28"></span>
+      <span class="almanac-brand__text">王珉锴 <em>Minkai Wang</em></span>
+    </a>
+
+    <ul class="almanac-nav__links">
+      <li><a href="/">首页</a></li>
+      <li><a href="/cv/">完整简历</a></li>
+      <li><a href="/journey/" class="is-active" aria-current="page">年表</a></li>
+      <li><a href="/works/">作品与论文</a></li>
+      <li class="almanac-nav__collab">
+        <a href="/collaborate/">产品与合作</a>
+      </li>
+    </ul>
+
+    <div class="almanac-nav__utils">
+      <a class="studio-icon-btn" href="/works/?search=1" aria-label="搜索论文与作品" title="搜索论文与作品 (/)">
+        <i class="fas fa-search" aria-hidden="true"></i>
+      </a>
+      <a class="studio-lang-btn" href="/en/journey/" hreflang="en" lang="en">EN</a>
+      
+
+<div class="site-controls" role="group" aria-label="配色与音乐">
+  <button class="theme-toggle" type="button" aria-pressed="false" aria-label="切换为夜间配色" title="切换为夜间配色"><i class="fas fa-moon" aria-hidden="true"></i></button>
+  <div class="music-widget" data-state="idle">
+    <button class="music-toggle" type="button" aria-label="播放背景音乐 V" title="播放背景音乐 V"><i class="fas fa-music" aria-hidden="true"></i></button>
+    <details class="music-settings">
+      <summary aria-label="音乐音量设置" title="音乐音量设置"><i class="fas fa-sliders" aria-hidden="true"></i></summary>
+      <div class="music-panel">
+        <div class="music-panel__track"><i class="fas fa-music" aria-hidden="true"></i><strong>V</strong><span class="music-clock" aria-hidden="true">0:00 / 2:34</span></div>
+        <div class="music-spectrum" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <progress class="music-progress" max="1" value="0" aria-label="背景音乐播放进度"></progress>
+        <div class="music-volume-row">
+          <button class="music-mute" type="button" aria-pressed="false" aria-label="静音背景音乐" title="静音背景音乐"><i class="fas fa-volume-low" aria-hidden="true"></i></button>
+          <input id="music-volume" type="range" min="0" max="100" value="25" aria-label="背景音乐音量">
+          <output class="music-volume-value" for="music-volume">25%</output>
+        </div>
+      </div>
+    </details>
+    <audio id="background-music" src="/assets/audio/V.mp3" loop preload="metadata"></audio>
+  </div>
+</div>
+
+    </div>
+  </nav>
+</header>
+
+
+    <main id="main" class="almanac-main">
+      
+<div class="almanac-subpage journey-almanac">
+  <header class="flow-header">
+    <div>
+      <p class="flow-eyebrow">像素手账成长档案 · 2017 – 2026</p>
+      <h1 class="flow-title">学术与创作年表</h1>
+      <p class="flow-desc">以五幅原创 16-bit 像素场景记录从军旅起步、树大第一款教育游戏、浙工大屏峰科研突破到浙大读博与独立发售的轨迹，每章均直连对应阶段的论文、课题与作品。</p>
+    </div>
+    <div class="flow-header__actions">
+      <a class="almanac-btn almanac-btn--primary" href="/cv/">查看完整简历 →</a>
+      <a class="almanac-btn almanac-btn--soft" href="/works/">全量 44 项档案</a>
+    </div>
+  </header>
+
+  <!-- Original Horizontal Chapter Index Strip -->
+  <nav class="chapter-index" id="chapter-index" aria-label="按章节快速定位">
+    <a class="chapter-tab is-active" href="#chapter-2026" data-chapter-target="chapter-2026">
+      <span class="chapter-tab__num">01</span>
+      <strong class="chapter-tab__year">2026</strong>
+      <span class="chapter-tab__name">浙大求是与学术牧场开售</span>
+    </a>
+    <a class="chapter-tab" href="#chapter-2025" data-chapter-target="chapter-2025">
+      <span class="chapter-tab__num">02</span>
+      <strong class="chapter-tab__year">2025</strong>
+      <span class="chapter-tab__name">运河灯火与顶刊科研突破</span>
+    </a>
+    <a class="chapter-tab" href="#chapter-2023" data-chapter-target="chapter-2023">
+      <span class="chapter-tab__num">03</span>
+      <strong class="chapter-tab__year">2023</strong>
+      <span class="chapter-tab__name">屏峰竹影与 AI 游戏实验室</span>
+    </a>
+    <a class="chapter-tab" href="#chapter-2021" data-chapter-target="chapter-2021">
+      <span class="chapter-tab__num">04</span>
+      <strong class="chapter-tab__year">2021</strong>
+      <span class="chapter-tab__name">樱花小站与第一款教育游戏</span>
+    </a>
+    <a class="chapter-tab" href="#chapter-2018" data-chapter-target="chapter-2018">
+      <span class="chapter-tab__num">05</span>
+      <strong class="chapter-tab__year">2018</strong>
+      <span class="chapter-tab__name">星空哨所与迷彩行囊</span>
+    </a>
+  </nav>
+
+  <!-- Five Original Editorial Bookplate Chapter Spreads -->
+  <ol class="chapter-stack" id="journey-chapters">
+    <li class="chapter-card" id="chapter-2026" data-chapter="chapter-2026">
+      <figure class="chapter-card__plate">
+        <div class="chapter-card__img-wrap">
+          <img src="/images/egg-hero-desktop-v23.webp" data-day-src="/images/egg-hero-desktop-v23.webp" data-night-src="/images/egg-hero-night-v23.webp" alt="2026 浙大求是与学术牧场开售" width="1440" height="810" loading="eager" decoding="async" />
+        </div>
+        <figcaption class="chapter-card__figcap">
+          <span>PLATE 01 · 2026</span>
+          <span>浙江大学 · 教育技术学博士研究生</span>
+        </figcaption>
+      </figure>
+
+      <div class="chapter-card__content">
+        <div class="chapter-card__eyebrow">
+          <span class="chapter-card__badge">CHAPTER 01</span>
+          <span class="chapter-card__span">2026.01 – 至今</span>
+        </div>
+
+        <h2 class="chapter-card__title">
+          <span class="chapter-card__year">2026</span>
+          浙大求是与学术牧场开售
+        </h2>
+        <p class="chapter-card__place">浙江大学 · 教育技术学博士研究生</p>
+        <p class="chapter-card__note">入学浙江大学攻读博士，发表 npj Digital Medicine（共一）、CSSCI 及 EAIT / ILE 录用论文；自研桌面游戏《等一个蛋》Steam 正式开售并入选 2027 桌面伴侣节，《词蛋工坊》《三国推演志》相继亮相。</p>
+
+        <div class="chapter-card__ledger">
+          <h3>本阶段代表产出</h3>
+          <ul>
+            <li>发表 npj Digital Medicine（共一, IF=18.0）、CSSCI 及 EAIT / ILE 录用论文</li>
+            <li>参与 2027 省“尖兵领雁+X”科技计划；任 JGTI 编委、31 刊审稿人</li>
+            <li>《等一个蛋》Steam 发售入选 2027 桌面伴侣节；推出《词蛋工坊》《三国推演志》及三大科研平台</li>
+          </ul>
+          <div class="chapter-card__links">
+            <a href="https://doi.org/10.1038/s41746-026-03182-4" target="_blank" rel="noopener">阅读 npj Digital Medicine ↗</a>
+            <a href="https://store.steampowered.com/app/4145110/__Waiting_for_an_Egg/" target="_blank" rel="noopener">Steam《等一个蛋》 ↗</a>
+            <a href="/collaborate/">产品与合作 →</a>
+          </div>
+        </div>
+
+        <div class="chapter-card__tags">
+          <span>浙大博士</span>
+          <span>npj DM 共一</span>
+          <span>Steam 独立发售</span>
+        </div>
+      </div>
+    </li>
+    <li class="chapter-card" id="chapter-2025" data-chapter="chapter-2025">
+      <figure class="chapter-card__plate">
+        <div class="chapter-card__img-wrap">
+          <img src="/images/milestone-2025-canal.webp" alt="2025 运河灯火与顶刊科研突破" width="1440" height="810" loading="lazy" decoding="async" />
+        </div>
+        <figcaption class="chapter-card__figcap">
+          <span>PLATE 02 · 2025</span>
+          <span>杭州运河 · 学术爆发年</span>
+        </figcaption>
+      </figure>
+
+      <div class="chapter-card__content">
+        <div class="chapter-card__eyebrow">
+          <span class="chapter-card__badge">CHAPTER 02</span>
+          <span class="chapter-card__span">2025.01 – 2025.12</span>
+        </div>
+
+        <h2 class="chapter-card__title">
+          <span class="chapter-card__year">2025</span>
+          运河灯火与顶刊科研突破
+        </h2>
+        <p class="chapter-card__place">杭州运河 · 学术爆发年</p>
+        <p class="chapter-card__note">全年以第一作者发表 JCAL、JECR（入选 ESI 高被引）与两篇 Entertainment Computing 论文；获国家奖学金、省优秀毕业生与校研究生学术之星。</p>
+
+        <div class="chapter-card__ledger">
+          <h3>本阶段代表产出</h3>
+          <ul>
+            <li>一作发表 JCAL、JECR（入选 ESI 高被引）与 2 篇 Entertainment Computing</li>
+            <li>获国家奖学金、浙江省优秀毕业生与校研究生学术之星</li>
+            <li>开源《爱弥斯学术桌面助手》与《WeddingSeats》工具链</li>
+          </ul>
+          <div class="chapter-card__links">
+            <a href="https://journals.sagepub.com/doi/abs/10.1177/07356331251321719" target="_blank" rel="noopener">阅读 JECR ESI 高被引 ↗</a>
+            <a href="https://onlinelibrary.wiley.com/doi/abs/10.1111/jcal.70139" target="_blank" rel="noopener">阅读 JCAL 一作论文 ↗</a>
+            <a href="/cv/#awards">查看荣誉奖项 →</a>
+          </div>
+        </div>
+
+        <div class="chapter-card__tags">
+          <span>ESI 高被引</span>
+          <span>国家奖学金</span>
+          <span>省优秀毕业生</span>
+        </div>
+      </div>
+    </li>
+    <li class="chapter-card" id="chapter-2023" data-chapter="chapter-2023">
+      <figure class="chapter-card__plate">
+        <div class="chapter-card__img-wrap">
+          <img src="/images/milestone-2023-lab.webp" alt="2023 屏峰竹影与 AI 游戏实验室" width="1440" height="810" loading="lazy" decoding="async" />
+        </div>
+        <figcaption class="chapter-card__figcap">
+          <span>PLATE 03 · 2023</span>
+          <span>浙江工业大学 · 教育技术学硕士</span>
+        </figcaption>
+      </figure>
+
+      <div class="chapter-card__content">
+        <div class="chapter-card__eyebrow">
+          <span class="chapter-card__badge">CHAPTER 03</span>
+          <span class="chapter-card__span">2023.09 – 2024.12</span>
+        </div>
+
+        <h2 class="chapter-card__title">
+          <span class="chapter-card__year">2023</span>
+          屏峰竹影与 AI 游戏实验室
+        </h2>
+        <p class="chapter-card__place">浙江工业大学 · 教育技术学硕士</p>
+        <p class="chapter-card__note">进入浙工大攻读教育技术学硕士，接连主持两项“运河杯”重点项目，围绕大语言模型虚拟代理与自适应情境游戏发表首批 SCI 论文。</p>
+
+        <div class="chapter-card__ledger">
+          <h3>本阶段代表产出</h3>
+          <ul>
+            <li>连续主持两项浙江工业大学“运河杯”重点科研项目</li>
+            <li>发表首批 2 篇 SCI 论文（Applied Sciences），参研省级课题</li>
+            <li>落地吉利汽车基地、动作技能与数智园林等实践空间项目</li>
+          </ul>
+          <div class="chapter-card__links">
+            <a href="/cv/#grants">查看运河杯等 15 项课题 →</a>
+            <a href="/works/?tab=papers">查看全部 13 篇论文 →</a>
+          </div>
+        </div>
+
+        <div class="chapter-card__tags">
+          <span>浙工大硕士</span>
+          <span>2 项运河杯重点</span>
+          <span>LLM 教育游戏</span>
+        </div>
+      </div>
+    </li>
+    <li class="chapter-card" id="chapter-2021" data-chapter="chapter-2021">
+      <figure class="chapter-card__plate">
+        <div class="chapter-card__img-wrap">
+          <img src="/images/milestone-2021-campus.webp" alt="2021 樱花小站与第一款教育游戏" width="1440" height="810" loading="lazy" decoding="async" />
+        </div>
+        <figcaption class="chapter-card__figcap">
+          <span>PLATE 04 · 2021</span>
+          <span>浙江树人学院 · 数字媒体技术</span>
+        </figcaption>
+      </figure>
+
+      <div class="chapter-card__content">
+        <div class="chapter-card__eyebrow">
+          <span class="chapter-card__badge">CHAPTER 04</span>
+          <span class="chapter-card__span">2019.09 – 2023.06</span>
+        </div>
+
+        <h2 class="chapter-card__title">
+          <span class="chapter-card__year">2021</span>
+          樱花小站与第一款教育游戏
+        </h2>
+        <p class="chapter-card__place">浙江树人学院 · 数字媒体技术</p>
+        <p class="chapter-card__note">主持浙江省大创项目《小树芽出发》，参与国家级大创《百年穿梭机》，在数字媒体与教育交互的交叉口埋下第一颗游戏化学习的种子。</p>
+
+        <div class="chapter-card__ledger">
+          <h3>本阶段代表产出</h3>
+          <ul>
+            <li>主持浙江省大创项目《基于角色扮演的树大校园导览游戏研发》</li>
+            <li>参与教育部国家级大创，发布《小树芽出发》《百年穿梭机》</li>
+            <li>获浙江树人学院优秀毕业生、优秀毕业论文与优秀学生党员</li>
+          </ul>
+          <div class="chapter-card__links">
+            <a href="https://charmpoint.itch.io/xiaoshuya-chufa" target="_blank" rel="noopener">体验《小树芽出发》 ↗</a>
+            <a href="https://charmpoint.itch.io/bncsj" target="_blank" rel="noopener">体验《百年穿梭机》 ↗</a>
+          </div>
+        </div>
+
+        <div class="chapter-card__tags">
+          <span>数媒学士</span>
+          <span>校优秀毕业生</span>
+          <span>小树芽出发</span>
+        </div>
+      </div>
+    </li>
+    <li class="chapter-card" id="chapter-2018" data-chapter="chapter-2018">
+      <figure class="chapter-card__plate">
+        <div class="chapter-card__img-wrap">
+          <img src="/images/milestone-2018-stars.webp" alt="2018 星空哨所与迷彩行囊" width="1440" height="810" loading="lazy" decoding="async" />
+        </div>
+        <figcaption class="chapter-card__figcap">
+          <span>PLATE 05 · 2018</span>
+          <span>中国人民解放军 · 战略支援部队</span>
+        </figcaption>
+      </figure>
+
+      <div class="chapter-card__content">
+        <div class="chapter-card__eyebrow">
+          <span class="chapter-card__badge">CHAPTER 05</span>
+          <span class="chapter-card__span">2017.09 – 2019.09</span>
+        </div>
+
+        <h2 class="chapter-card__title">
+          <span class="chapter-card__year">2018</span>
+          星空哨所与迷彩行囊
+        </h2>
+        <p class="chapter-card__place">中国人民解放军 · 战略支援部队</p>
+        <p class="chapter-card__note">两年军旅历练，担任新兵班长，获评优秀义务兵、优秀新兵与嘉奖，也练出了后来写论文、打磨产品时的沉稳韧性。</p>
+
+        <div class="chapter-card__ledger">
+          <h3>本阶段代表产出</h3>
+          <ul>
+            <li>担任新兵班长，获评优秀义务兵、优秀新兵与嘉奖</li>
+            <li>培养高强度执行力与系统化协作习惯</li>
+          </ul>
+          <div class="chapter-card__links">
+            <a href="/cv/#awards">完整履历与荣誉 →</a>
+          </div>
+        </div>
+
+        <div class="chapter-card__tags">
+          <span>战略支援部队</span>
+          <span>优秀义务兵</span>
+          <span>嘉奖</span>
+        </div>
+      </div>
+    </li>
+  </ol>
+
+  <div class="flow-bottom-cta">
+    <a class="almanac-btn almanac-btn--primary" href="/works/">检索全部 44 项论文、作品与课题 →</a>
+    <a class="almanac-btn almanac-btn--gold" href="/collaborate/">产品与合作</a>
+  </div>
+</div>
+
+
+    </main>
+
+    <footer class="almanac-footer">
+      <div class="almanac-footer__inner">
+        
+
+
+
+
+
+
+<div class="research-footer">
+  <div class="research-footer__copy">
+    &copy; 2026 王珉锴 Minkai Wang
+  </div>
+  <ul class="research-footer__links">
+    <li><a href="/cv/"><i class="fas fa-id-card" aria-hidden="true"></i>完整简历</a></li>
+    <li><a href="/journey/"><i class="fas fa-route" aria-hidden="true"></i>年表</a></li>
+    <li><a href="/works/"><i class="fas fa-layer-group" aria-hidden="true"></i>作品与论文</a></li>
+    <li><a href="/collaborate/"><i class="fas fa-handshake" aria-hidden="true"></i>产品与合作</a></li>
+    
+      <li><a href="mailto:wmkhappy7@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i>邮箱</a></li>
+    
+    
+      <li><a href="https://scholar.google.com/citations?user=_X67FBoAAAAJ&hl" target="_blank" rel="noopener"><i class="fas fa-graduation-cap" aria-hidden="true"></i>Scholar</a></li>
+    
+    
+      <li><a href="https://github.com/minkaiwang" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a></li>
+    
+    <li><a href="/en/journey/" hreflang="en" lang="en"><i class="fas fa-language" aria-hidden="true"></i>English</a></li>
+  </ul>
+</div>
+
+      </div>
+    </footer>
+
+    <script src="/assets/js/research-controls.js?v=20261106a" defer></script>
+    <script src="/assets/js/pasture-studio.js?v=20261222b" defer></script>
+    
+  </body>
+</html>
+

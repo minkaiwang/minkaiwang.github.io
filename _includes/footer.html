@@ -1,29 +1,38 @@
 {% include base_path %}
 {% assign footer_is_english = false %}
-{% if page.locale == 'en-US' %}{% assign footer_is_english = true %}{% endif %}
+{% assign lang_switch_url = '/en/' %}
+{% if page.locale == 'en-US' %}
+  {% assign footer_is_english = true %}
+  {% assign lang_switch_url = '/' %}
+{% endif %}
+{% if page.url contains '/cv' %}
+  {% if footer_is_english %}{% assign lang_switch_url = '/cv/' %}{% else %}{% assign lang_switch_url = '/en/cv/' %}{% endif %}
+{% elsif page.url contains '/journey' %}
+  {% if footer_is_english %}{% assign lang_switch_url = '/journey/' %}{% else %}{% assign lang_switch_url = '/en/journey/' %}{% endif %}
+{% elsif page.url contains '/works' %}
+  {% if footer_is_english %}{% assign lang_switch_url = '/works/' %}{% else %}{% assign lang_switch_url = '/en/works/' %}{% endif %}
+{% elsif page.url contains '/collaborate' %}
+  {% if footer_is_english %}{% assign lang_switch_url = '/collaborate/' %}{% else %}{% assign lang_switch_url = '/en/collaborate/' %}{% endif %}
+{% endif %}
 
 <div class="research-footer">
   <div class="research-footer__copy">
     &copy; {{ site.time | date: '%Y' }} {% if footer_is_english %}Minkai Wang{% else %}王珉锴 Minkai Wang{% endif %}
   </div>
   <ul class="research-footer__links">
+    <li><a href="{% if footer_is_english %}/en/cv/{% else %}/cv/{% endif %}"><i class="fas fa-id-card" aria-hidden="true"></i>{% if footer_is_english %}Full CV{% else %}完整简历{% endif %}</a></li>
+    <li><a href="{% if footer_is_english %}/en/journey/{% else %}/journey/{% endif %}"><i class="fas fa-route" aria-hidden="true"></i>{% if footer_is_english %}Journey{% else %}年表{% endif %}</a></li>
+    <li><a href="{% if footer_is_english %}/en/works/{% else %}/works/{% endif %}"><i class="fas fa-layer-group" aria-hidden="true"></i>{% if footer_is_english %}Archive{% else %}作品与论文{% endif %}</a></li>
     <li><a href="{% if footer_is_english %}/en/collaborate/{% else %}/collaborate/{% endif %}"><i class="fas fa-handshake" aria-hidden="true"></i>{% if footer_is_english %}Products &amp; Collab{% else %}产品与合作{% endif %}</a></li>
     {% if site.author.email %}
       <li><a href="mailto:{{ site.author.email }}"><i class="fas fa-envelope" aria-hidden="true"></i>{% if footer_is_english %}Email{% else %}邮箱{% endif %}</a></li>
     {% endif %}
     {% if site.author.googlescholar %}
-      <li><a href="{{ site.author.googlescholar }}" target="_blank" rel="noopener"><i class="fas fa-graduation-cap" aria-hidden="true"></i>Google Scholar</a></li>
-    {% endif %}
-    {% if site.author.orcid %}
-      <li><a href="{{ site.author.orcid }}" target="_blank" rel="noopener"><i class="ai ai-orcid" aria-hidden="true"></i>ORCID</a></li>
+      <li><a href="{{ site.author.googlescholar }}" target="_blank" rel="noopener"><i class="fas fa-graduation-cap" aria-hidden="true"></i>Scholar</a></li>
     {% endif %}
     {% if site.author.github %}
       <li><a href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a></li>
     {% endif %}
-    {% if footer_is_english %}
-      <li><a href="{% if page.url contains '/collaborate' %}/collaborate/{% else %}/{% endif %}" hreflang="zh-CN" lang="zh-CN"><i class="fas fa-language" aria-hidden="true"></i>中文</a></li>
-    {% else %}
-      <li><a href="{% if page.url contains '/collaborate' %}/en/collaborate/{% else %}/en/{% endif %}" hreflang="en" lang="en"><i class="fas fa-language" aria-hidden="true"></i>English</a></li>
-    {% endif %}
+    <li><a href="{{ lang_switch_url }}" hreflang="{% if footer_is_english %}zh-CN{% else %}en{% endif %}" lang="{% if footer_is_english %}zh-CN{% else %}en{% endif %}"><i class="fas fa-language" aria-hidden="true"></i>{% if footer_is_english %}中文{% else %}English{% endif %}</a></li>
   </ul>
 </div>

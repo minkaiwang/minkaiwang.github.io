@@ -1,31 +1,33 @@
 main:
-  - title: "履历与教学"
-    url: "/#experience"
+  - title: "首页"
+    url: "/"
+    key: "home"
 
-  - title: "学术论文"
-    url: "/#publications"
+  - title: "完整简历"
+    url: "/cv/"
+    key: "cv"
 
-  - title: "项目与作品"
-    url: "/#projects"
+  - title: "年表"
+    url: "/journey/"
+    key: "journey"
 
-  - title: "科研项目"
-    url: "/#grants"
-
-  - title: "服务与交流"
-    url: "/#services"
+  - title: "作品与论文"
+    url: "/works/"
+    key: "works"
 
 en:
-  - title: "Background"
-    url: "/en/#experience"
+  - title: "Home"
+    url: "/en/"
+    key: "home"
 
-  - title: "Publications"
-    url: "/en/#publications"
+  - title: "Full CV"
+    url: "/en/cv/"
+    key: "cv"
 
-  - title: "Projects"
-    url: "/en/#projects"
+  - title: "Journey"
+    url: "/en/journey/"
+    key: "journey"
 
-  - title: "Research"
-    url: "/en/#grants"
-
-  - title: "Service"
-    url: "/en/#services"
+  - title: "Archive"
+    url: "/en/works/"
+    key: "works"

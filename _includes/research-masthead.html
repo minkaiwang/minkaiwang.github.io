@@ -1,23 +1,49 @@
+{% assign nav_is_en = false %}
 {% assign nav_links = site.data.navigation.main %}
 {% assign menu_label = '切换导航菜单' %}
+{% assign search_url = '/works/?search=1' %}
+{% assign lang_label = 'EN' %}
+{% assign lang_target = '/en/' %}
 {% if page.locale == 'en-US' %}
+  {%- assign nav_is_en = true %}
   {%- assign nav_links = site.data.navigation.en %}
   {%- assign menu_label = 'Toggle navigation menu' %}
+  {%- assign search_url = '/en/works/?search=1' %}
+  {%- assign lang_label = '中文' %}
+  {%- assign lang_target = '/' %}
+{% endif %}
+{% if page.url contains '/cv' %}
+  {%- if nav_is_en %}{% assign lang_target = '/cv/' %}{% else %}{% assign lang_target = '/en/cv/' %}{% endif %}
+{% elsif page.url contains '/journey' %}
+  {%- if nav_is_en %}{% assign lang_target = '/journey/' %}{% else %}{% assign lang_target = '/en/journey/' %}{% endif %}
+{% elsif page.url contains '/works' %}
+  {%- if nav_is_en %}{% assign lang_target = '/works/' %}{% else %}{% assign lang_target = '/en/works/' %}{% endif %}
+{% elsif page.url contains '/collaborate' %}
+  {%- if nav_is_en %}{% assign lang_target = '/collaborate/' %}{% else %}{% assign lang_target = '/en/collaborate/' %}{% endif %}
 {% endif %}
 <div class="masthead">
-  <nav class="research-nav" aria-label="{% if page.locale == 'en-US' %}Main navigation{% else %}主导航{% endif %}">
-    <a class="research-nav__brand" href="{{ base_path }}/"><span class="brand-egg-badge" aria-hidden="true"><img src="{{ base_path }}/images/egg-icon-v23.png" alt="" width="34" height="34" decoding="async"></span><span>{{ site.title | replace: 'Minkai Wang', '<span class="brand-latin">Minkai Wang</span>' }}</span></a>
+  <nav class="research-nav" aria-label="{% if nav_is_en %}Main navigation{% else %}主导航{% endif %}">
+    <a class="research-nav__brand" href="{{ base_path }}{% if nav_is_en %}/en/{% else %}/{% endif %}"><span class="brand-egg-badge" aria-hidden="true"><img src="{{ base_path }}/images/egg-icon-v23.png" alt="" width="34" height="34" decoding="async"></span><span>{% if nav_is_en %}<span class="brand-latin">Minkai Wang</span>{% else %}{{ site.title | replace: 'Minkai Wang', '<span class="brand-latin">Minkai Wang</span>' }}{% endif %}</span></a>
     <button class="research-nav__toggle" type="button" aria-label="{{ menu_label }}" aria-expanded="false" aria-controls="research-menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
     <ul id="research-menu" class="research-nav__links">
       {%- for link in nav_links %}
-      <li><a href="{% unless link.url contains 'http' %}{{ base_path }}{% endunless %}{{ link.url }}">{{ link.title }}</a></li>
+      {%- assign item_active = false %}
+      {%- if link.key == 'home' and (page.url == '/' or page.url == '/index.html' or page.url == '/en/' or page.url == '/en/index.html') %}{% assign item_active = true %}{% endif %}
+      {%- if link.key == 'cv' and page.url contains '/cv' %}{% assign item_active = true %}{% endif %}
+      {%- if link.key == 'journey' and page.url contains '/journey' %}{% assign item_active = true %}{% endif %}
+      {%- if link.key == 'works' and page.url contains '/works' %}{% assign item_active = true %}{% endif %}
+      <li><a href="{% unless link.url contains 'http' %}{{ base_path }}{% endunless %}{{ link.url }}"{% if item_active %} class="is-active" aria-current="page"{% endif %}>{{ link.title }}</a></li>
       {%- endfor %}
       <li class="research-nav__collab">
-        <a href="{{ base_path }}{% if page.locale == 'en-US' %}/en/collaborate/{% else %}/collaborate/{% endif %}"{% if page.url contains '/collaborate' %} class="is-active" aria-current="page"{% endif %}>{% if page.locale == 'en-US' %}Products &amp; Collab{% else %}产品与合作{% endif %}</a>
+        <a href="{{ base_path }}{% if nav_is_en %}/en/collaborate/{% else %}/collaborate/{% endif %}"{% if page.url contains '/collaborate' %} class="is-active" aria-current="page"{% endif %}>{% if nav_is_en %}Collab{% else %}产品与合作{% endif %}</a>
       </li>
       <li class="research-nav__motion" hidden></li>
       <li class="research-nav__top" hidden></li>
     </ul>
-    {%- include research-controls.html %}
+    <div class="research-nav__utils">
+      <a class="nav-util-btn" href="{{ base_path }}{{ search_url }}" aria-label="{% if nav_is_en %}Search archive{% else %}搜索论文与作品{% endif %}" title="{% if nav_is_en %}Search archive ( / ) {% else %}搜索论文与作品 ( / ) {% endif %}"><i class="fas fa-search" aria-hidden="true"></i></a>
+      <a class="nav-util-lang" href="{{ base_path }}{{ lang_target }}" hreflang="{% if nav_is_en %}zh-CN{% else %}en{% endif %}" lang="{% if nav_is_en %}zh-CN{% else %}en{% endif %}" title="{% if nav_is_en %}Switch to Chinese{% else %}Switch to English{% endif %}">{{ lang_label }}</a>
+      {%- include research-controls.html %}
+    </div>
   </nav>
 </div>

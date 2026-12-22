@@ -1,0 +1,704 @@
+
+
+
+<!doctype html>
+<html lang="zh" data-theme="day" class="studio-html">
+  <head>
+    <script>
+(function () {
+  var theme = 'day';
+  try { if (localStorage.getItem('homepage-theme') === 'night') theme = 'night'; } catch (_) {}
+  document.documentElement.dataset.theme = theme;
+  var motion = 'full';
+  try { if (localStorage.getItem('nightcity-effects') === 'off') motion = 'paused'; } catch (_) {}
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) motion = 'reduced';
+  document.documentElement.dataset.motion = motion;
+})();
+</script>
+
+    
+
+
+<meta charset="utf-8">
+
+
+
+
+<!-- begin SEO -->
+
+
+
+
+
+
+
+<title>作品与论文档案 · 王珉锴 Minkai Wang</title>
+
+
+
+
+
+
+
+
+
+<meta property="og:locale" content="zh-CN">
+<meta property="og:site_name" content="王珉锴 Minkai Wang">
+<meta property="og:title" content="作品与论文档案 · 王珉锴 Minkai Wang">
+<meta property="og:type" content="website">
+
+
+  <link rel="canonical" href="https://minkaiwang.github.io/works/">
+  <meta property="og:url" content="https://minkaiwang.github.io/works/">
+
+
+
+  <meta property="og:description" content="王珉锴全部 13 篇学术论文、16 项游戏与软件作品及 15 项科研项目的全量极速检索档案。">
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="作品与论文档案 · 王珉锴 Minkai Wang">
+<meta name="twitter:description" content="王珉锴全部 13 篇学术论文、16 项游戏与软件作品及 15 项科研项目的全量极速检索档案。">
+<meta name="twitter:url" content="https://minkaiwang.github.io/works/">
+
+  <meta name="twitter:image" content="https://minkaiwang.github.io/images/social-card.png">
+
+
+
+
+
+
+
+
+
+
+
+  <meta property="og:image" content="https://minkaiwang.github.io/images/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="王珉锴 Minkai Wang">
+
+
+
+
+
+
+
+
+  <script type="application/ld+json">
+    {
+      "@context" : "http://schema.org",
+      "@type" : "Person",
+      "name" : "王珉锴 Minkai Wang",
+      "url" : "https://minkaiwang.github.io",
+      "image" : "https://minkaiwang.github.io/images/social-card.png",
+      "sameAs" : ["https://github.com/minkaiwang","https://scholar.google.com/citations?user=_X67FBoAAAAJ&hl","https://orcid.org/0009-0003-9591-1076"]
+    }
+  </script>
+
+
+
+
+
+
+<!-- end SEO -->
+
+
+<link href="/feed.xml" type="application/atom+xml" rel="alternate" title="王珉锴 Minkai Wang Feed">
+
+<!-- http://t.co/dKP3o1e -->
+<meta name="HandheldFriendly" content="True">
+<meta name="MobileOptimized" content="320">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+
+
+<meta http-equiv="cleartype" content="on">
+
+    
+
+
+<!-- start custom head snippets -->
+
+<link rel="icon" href="/images/egg-icon-v23.png">
+<meta name="theme-color" content="#faf7ed">
+<link rel="stylesheet" href="/assets/css/academicons.css">
+
+
+  <link rel="alternate" hreflang="zh-CN" href="https://minkaiwang.github.io/works/">
+  <link rel="alternate" hreflang="en" href="https://minkaiwang.github.io/en/works/">
+  <link rel="alternate" hreflang="x-default" href="https://minkaiwang.github.io/works/">
+
+
+<!-- end custom head snippets -->
+
+    <link rel="stylesheet" href="/assets/css/pasture-studio.css?v=20261222b">
+  </head>
+  <body class="studio-body">
+    <div class="almanac-ribbon" aria-hidden="true"></div>
+    
+
+
+
+
+
+
+
+<header class="almanac-masthead">
+  <nav class="almanac-nav" aria-label="主导航">
+    <a class="almanac-brand" href="/">
+      <span class="almanac-brand__badge" aria-hidden="true"><img src="/images/egg-icon-v23.png" alt="" width="28" height="28"></span>
+      <span class="almanac-brand__text">王珉锴 <em>Minkai Wang</em></span>
+    </a>
+
+    <ul class="almanac-nav__links">
+      <li><a href="/">首页</a></li>
+      <li><a href="/cv/">完整简历</a></li>
+      <li><a href="/journey/">年表</a></li>
+      <li><a href="/works/" class="is-active" aria-current="page">作品与论文</a></li>
+      <li class="almanac-nav__collab">
+        <a href="/collaborate/">产品与合作</a>
+      </li>
+    </ul>
+
+    <div class="almanac-nav__utils">
+      <a class="studio-icon-btn" href="/works/?search=1" aria-label="搜索论文与作品" title="搜索论文与作品 (/)">
+        <i class="fas fa-search" aria-hidden="true"></i>
+      </a>
+      <a class="studio-lang-btn" href="/en/works/" hreflang="en" lang="en">EN</a>
+      
+
+<div class="site-controls" role="group" aria-label="配色与音乐">
+  <button class="theme-toggle" type="button" aria-pressed="false" aria-label="切换为夜间配色" title="切换为夜间配色"><i class="fas fa-moon" aria-hidden="true"></i></button>
+  <div class="music-widget" data-state="idle">
+    <button class="music-toggle" type="button" aria-label="播放背景音乐 V" title="播放背景音乐 V"><i class="fas fa-music" aria-hidden="true"></i></button>
+    <details class="music-settings">
+      <summary aria-label="音乐音量设置" title="音乐音量设置"><i class="fas fa-sliders" aria-hidden="true"></i></summary>
+      <div class="music-panel">
+        <div class="music-panel__track"><i class="fas fa-music" aria-hidden="true"></i><strong>V</strong><span class="music-clock" aria-hidden="true">0:00 / 2:34</span></div>
+        <div class="music-spectrum" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <progress class="music-progress" max="1" value="0" aria-label="背景音乐播放进度"></progress>
+        <div class="music-volume-row">
+          <button class="music-mute" type="button" aria-pressed="false" aria-label="静音背景音乐" title="静音背景音乐"><i class="fas fa-volume-low" aria-hidden="true"></i></button>
+          <input id="music-volume" type="range" min="0" max="100" value="25" aria-label="背景音乐音量">
+          <output class="music-volume-value" for="music-volume">25%</output>
+        </div>
+      </div>
+    </details>
+    <audio id="background-music" src="/assets/audio/V.mp3" loop preload="metadata"></audio>
+  </div>
+</div>
+
+    </div>
+  </nav>
+</header>
+
+
+    <main id="main" class="almanac-main">
+      
+<div class="almanac-subpage works-page" id="works-archive">
+  <header class="works-header">
+    <div class="works-header__left">
+      <p class="flow-eyebrow">全量检索档案 · 共 44 项</p>
+      <h1 class="flow-title">作品与论文档案</h1>
+      <p class="flow-desc">汇集全部 13 篇学术论文、16 项软件与游戏作品、15 项科研项目，支持实时关键词检索与分类筛选。</p>
+    </div>
+    <div class="works-search-box">
+      <i class="fas fa-search" aria-hidden="true"></i>
+      <input type="search" id="works-search-input" placeholder="搜索论文、游戏、期刊、课题或年份…" autocomplete="off" aria-label="搜索全部作品与论文" />
+      <kbd aria-hidden="true">/</kbd>
+    </div>
+  </header>
+
+  <div class="works-tabs" role="tablist" aria-label="按分类筛选">
+    <button type="button" class="works-tab is-active" role="tab" data-archive-tab="all" aria-selected="true">全部 <span>44</span></button>
+    <button type="button" class="works-tab" role="tab" data-archive-tab="papers" aria-selected="false">学术论文 <span>13</span></button>
+    <button type="button" class="works-tab" role="tab" data-archive-tab="projects" aria-selected="false">项目与作品 <span>16</span></button>
+    <button type="button" class="works-tab" role="tab" data-archive-tab="grants" aria-selected="false">科研项目 <span>15</span></button>
+    <span class="works-result-count" id="works-result-count" aria-live="polite"></span>
+  </div>
+
+  <ul class="works-list" id="works-list">
+    <li class="works-row" data-kind="projects" data-search="2026 《等一个蛋》 Waiting for an Egg Steam 平台 16-bit 像素桌面学术牧场（v2.9，入选 2027 桌面伴侣节），纯本地敲键陪伴、暖暗夜工作台与 40 件藏品。 16-bit pixel desktop academic pasture on Steam (v2.9, Desktop Companion Fest 2027), zero text logging, warm dark workbench, 40 relics. Steam 已开售 Steam Release">
+      <span class="works-row__year">2026</span>
+      <a class="works-row__thumb" href="https://store.steampowered.com/app/4145110/__Waiting_for_an_Egg/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <img src="/images/project-egg-meadow-v23.webp" alt="" width="72" height="45" loading="lazy" decoding="async" />
+      </a>
+      <div class="works-row__main">
+        <a class="works-row__title" href="https://store.steampowered.com/app/4145110/__Waiting_for_an_Egg/" target="_blank" rel="noopener">《等一个蛋》</a>
+        <p class="works-row__sub">Steam 平台 16-bit 像素桌面学术牧场（v2.9，入选 2027 桌面伴侣节），纯本地敲键陪伴、暖暗夜工作台与 40 件藏品。</p>
+      </div>
+      <span class="works-row__cat">Steam 已开售</span>
+      <a class="works-row__go" href="https://store.steampowered.com/app/4145110/__Waiting_for_an_Egg/" target="_blank" rel="noopener" aria-label="查看 《等一个蛋》">↗</a>
+    </li>
+    <li class="works-row" data-kind="projects" data-search="2026 《等一个蛋 · 词蛋工坊》 Waiting for a Word Egg 同世界观像素风弹珠肉鸽英语学习游戏，16 本词书、1.57 万+ 离线读音、FSRS 记忆曲线、8 大流派与专注屋电台。 Pixel pinball roguelike English vocabulary game with 16 wordbooks, 15,715+ offline voices, FSRS spaced repetition, and Focus Study Desk. Steam 审核中 Steam Review">
+      <span class="works-row__year">2026</span>
+      <a class="works-row__thumb" href="/cv/#word-egg-workshop" tabindex="-1" aria-hidden="true">
+        <img src="/images/project-wordegg-battle-20261219.webp" alt="" width="72" height="45" loading="lazy" decoding="async" />
+      </a>
+      <div class="works-row__main">
+        <a class="works-row__title" href="/cv/#word-egg-workshop">《等一个蛋 · 词蛋工坊》</a>
+        <p class="works-row__sub">同世界观像素风弹珠肉鸽英语学习游戏，16 本词书、1.57 万+ 离线读音、FSRS 记忆曲线、8 大流派与专注屋电台。</p>
+      </div>
+      <span class="works-row__cat">Steam 审核中</span>
+      <a class="works-row__go" href="/cv/#word-egg-workshop" aria-label="查看 《等一个蛋 · 词蛋工坊》">→</a>
+    </li>
+    <li class="works-row" data-kind="projects" data-search="2026 《三国推演志》 Three Kingdoms Sandtable Godot 免费三国案头兵图沙盘（v1.0.1），693 人、89 城、72 开局、7 卷典藏战史（35 幕）与同镜双案对照出图。 Free Godot Three Kingdoms historical sandbox (v1.0.1) with 693 figures, 89 locations, 72 openings, 7 campaign chronicles, and poster export. 网页直玩 Web Game">
+      <span class="works-row__year">2026</span>
+      <a class="works-row__thumb" href="https://sanguo.349050532.xyz" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <img src="/images/project-sanguo-title-20261219.webp" alt="" width="72" height="45" loading="lazy" decoding="async" />
+      </a>
+      <div class="works-row__main">
+        <a class="works-row__title" href="https://sanguo.349050532.xyz" target="_blank" rel="noopener">《三国推演志》</a>
+        <p class="works-row__sub">Godot 免费三国案头兵图沙盘（v1.0.1），693 人、89 城、72 开局、7 卷典藏战史（35 幕）与同镜双案对照出图。</p>
+      </div>
+      <span class="works-row__cat">网页直玩</span>
+      <a class="works-row__go" href="https://sanguo.349050532.xyz" target="_blank" rel="noopener" aria-label="查看 《三国推演志》">↗</a>
+    </li>
+    <li class="works-row" data-kind="projects" data-search="2026 等一个蛋 · 研审台 Egg Review Hub 课题组专属学术研审与阅稿协作社区，支持多轮次送审、2D/3D 牧场与羊皮纸批注及 10 套免费投稿信 Word 模板库。 Internal lab manuscript review &amp; mentoring hub with multi-round workflows, 2D/3D pasture annotation, and 10 cover-letter templates. 已上线平台 Web Platform">
+      <span class="works-row__year">2026</span>
+      <a class="works-row__thumb" href="https://review.science-hub.cn/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <img src="/images/project-review-login-20261208.webp" alt="" width="72" height="45" loading="lazy" decoding="async" />
+      </a>
+      <div class="works-row__main">
+        <a class="works-row__title" href="https://review.science-hub.cn/" target="_blank" rel="noopener">等一个蛋 · 研审台</a>
+        <p class="works-row__sub">课题组专属学术研审与阅稿协作社区，支持多轮次送审、2D/3D 牧场与羊皮纸批注及 10 套免费投稿信 Word 模板库。</p>
+      </div>
+      <span class="works-row__cat">已上线平台</span>
+      <a class="works-row__go" href="https://review.science-hub.cn/" target="_blank" rel="noopener" aria-label="查看 等一个蛋 · 研审台">↗</a>
+    </li>
+    <li class="works-row" data-kind="projects" data-search="2026 未来教育棱镜 FutureEd Prism 参与设计/开发的未来教育学术情报与知识图谱平台，整合 3.66 万+ 学者、672 高校、88 核刊、4,209 篇 C 刊文献与组会周报。 Future education research intelligence &amp; knowledge graph platform integrating 36.6k+ scholars, 672 universities, 88 journals, and 4,209 CSSCI papers. 已上线平台 Web Platform">
+      <span class="works-row__year">2026</span>
+      <a class="works-row__thumb" href="https://radar.science-hub.cn/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <img src="/images/project-prism-home-20261212.webp" alt="" width="72" height="45" loading="lazy" decoding="async" />
+      </a>
+      <div class="works-row__main">
+        <a class="works-row__title" href="https://radar.science-hub.cn/" target="_blank" rel="noopener">未来教育棱镜</a>
+        <p class="works-row__sub">参与设计/开发的未来教育学术情报与知识图谱平台，整合 3.66 万+ 学者、672 高校、88 核刊、4,209 篇 C 刊文献与组会周报。</p>
+      </div>
+      <span class="works-row__cat">已上线平台</span>
+      <a class="works-row__go" href="https://radar.science-hub.cn/" target="_blank" rel="noopener" aria-label="查看 未来教育棱镜">↗</a>
+    </li>
+    <li class="works-row" data-kind="projects" data-search="2026 未来教育枢纽 FutureEd Hub 参与设计/开发的面向基础教育全学科互动探究与创作平台，支持游戏化体验、一键二创、对话式创作与班级共享教学。 All-subject K-12 interactive inquiry and creation platform supporting gamified simulations, remixing, and classroom sharing. 已上线平台 Web Platform">
+      <span class="works-row__year">2026</span>
+      <a class="works-row__thumb" href="https://science-hub.cn/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <img src="/images/project-hub-home-20261208.webp" alt="" width="72" height="45" loading="lazy" decoding="async" />
+      </a>
+      <div class="works-row__main">
+        <a class="works-row__title" href="https://science-hub.cn/" target="_blank" rel="noopener">未来教育枢纽</a>
+        <p class="works-row__sub">参与设计/开发的面向基础教育全学科互动探究与创作平台，支持游戏化体验、一键二创、对话式创作与班级共享教学。</p>
+      </div>
+      <span class="works-row__cat">已上线平台</span>
+      <a class="works-row__go" href="https://science-hub.cn/" target="_blank" rel="noopener" aria-label="查看 未来教育枢纽">↗</a>
+    </li>
+    <li class="works-row" data-kind="projects" data-search="2026 数字竞技潜能测评系统 Digital Esports Potential Assessment 参与设计/开发的电竞与人机协同能力测评网页系统（已服务全球 16 国），涵盖 12 项体验任务、CBTI 趣味人格与三维测评。 Web platform for esports &amp; human-AI collaboration profiling serving 16 countries with 12 cognitive tasks, CBTI personality, and 3D evaluation. 已上线平台 Web Platform">
+      <span class="works-row__year">2026</span>
+      <a class="works-row__thumb" href="https://www.esports-data.online/assessment/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <img src="/images/project-assessment-home-20261212.webp" alt="" width="72" height="45" loading="lazy" decoding="async" />
+      </a>
+      <div class="works-row__main">
+        <a class="works-row__title" href="https://www.esports-data.online/assessment/" target="_blank" rel="noopener">数字竞技潜能测评系统</a>
+        <p class="works-row__sub">参与设计/开发的电竞与人机协同能力测评网页系统（已服务全球 16 国），涵盖 12 项体验任务、CBTI 趣味人格与三维测评。</p>
+      </div>
+      <span class="works-row__cat">已上线平台</span>
+      <a class="works-row__go" href="https://www.esports-data.online/assessment/" target="_blank" rel="noopener" aria-label="查看 数字竞技潜能测评系统">↗</a>
+    </li>
+    <li class="works-row" data-kind="projects" data-search="2025 爱弥斯（Aemeath）学术桌面助手 Aemeath Academic Desktop Assistant Windows 桌宠与本地优先科研工作台整合项目，结合 AI 桌宠交互与论文、项目、任务进度管理。 Windows desktop pet integrated with a local-first research workbench for thesis, project, and task tracking. 开源整合 Open Source">
+      <span class="works-row__year">2025</span>
+      <a class="works-row__thumb" href="https://github.com/minkaiwang/AemeathDeskPet" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <img src="/images/project-aemeath-thesis.webp" alt="" width="72" height="45" loading="lazy" decoding="async" />
+      </a>
+      <div class="works-row__main">
+        <a class="works-row__title" href="https://github.com/minkaiwang/AemeathDeskPet" target="_blank" rel="noopener">爱弥斯（Aemeath）学术桌面助手</a>
+        <p class="works-row__sub">Windows 桌宠与本地优先科研工作台整合项目，结合 AI 桌宠交互与论文、项目、任务进度管理。</p>
+      </div>
+      <span class="works-row__cat">开源整合</span>
+      <a class="works-row__go" href="https://github.com/minkaiwang/AemeathDeskPet" target="_blank" rel="noopener" aria-label="查看 爱弥斯（Aemeath）学术桌面助手">↗</a>
+    </li>
+    <li class="works-row" data-kind="projects" data-search="2025 WeddingSeats 婚礼排座与抽奖工具 WeddingSeats: Seating &amp; Lottery Local-First 婚礼宾客智能排座与 3D 球体大屏抽奖开源整合工具链，内置商用婚礼中文字体与多端联动。 Local-first open-source toolchain connecting smart wedding table seating with a 3D sphere live lottery display. 开源整合 Open Source">
+      <span class="works-row__year">2025</span>
+      <a class="works-row__thumb" href="https://github.com/minkaiwang/wedding-seating-lottery" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <img src="/images/project-wedding-home-20261201.webp" alt="" width="72" height="45" loading="lazy" decoding="async" />
+      </a>
+      <div class="works-row__main">
+        <a class="works-row__title" href="https://github.com/minkaiwang/wedding-seating-lottery" target="_blank" rel="noopener">WeddingSeats 婚礼排座与抽奖工具</a>
+        <p class="works-row__sub">Local-First 婚礼宾客智能排座与 3D 球体大屏抽奖开源整合工具链，内置商用婚礼中文字体与多端联动。</p>
+      </div>
+      <span class="works-row__cat">开源整合</span>
+      <a class="works-row__go" href="https://github.com/minkaiwang/wedding-seating-lottery" target="_blank" rel="noopener" aria-label="查看 WeddingSeats 婚礼排座与抽奖工具">↗</a>
+    </li>
+    <li class="works-row" data-kind="projects" data-search="2022 《百年穿梭机》 Centennial Shuttle itch.io 平台红色旅游教育游戏，通过情境探索与角色扮演支持红色文化学习。 Role-playing red-tourism educational game released on itch.io supporting scenario-based cultural learning. 独立游戏 Indie Game">
+      <span class="works-row__year">2022</span>
+      <a class="works-row__thumb" href="https://charmpoint.itch.io/bncsj" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <img src="/images/project-shuttle-story.webp" alt="" width="72" height="45" loading="lazy" decoding="async" />
+      </a>
+      <div class="works-row__main">
+        <a class="works-row__title" href="https://charmpoint.itch.io/bncsj" target="_blank" rel="noopener">《百年穿梭机》</a>
+        <p class="works-row__sub">itch.io 平台红色旅游教育游戏，通过情境探索与角色扮演支持红色文化学习。</p>
+      </div>
+      <span class="works-row__cat">独立游戏</span>
+      <a class="works-row__go" href="https://charmpoint.itch.io/bncsj" target="_blank" rel="noopener" aria-label="查看 《百年穿梭机》">↗</a>
+    </li>
+    <li class="works-row" data-kind="projects" data-search="2021 《小树芽出发》 Sprout's Journey itch.io 平台校园导览教育游戏，融合数字媒体设计与新生旅程角色扮演交互。 Campus navigation educational game released on itch.io blending digital media design and role-based exploration. 独立游戏 Indie Game">
+      <span class="works-row__year">2021</span>
+      <a class="works-row__thumb" href="https://charmpoint.itch.io/xiaoshuya-chufa" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <img src="/images/project-sprout-station.webp" alt="" width="72" height="45" loading="lazy" decoding="async" />
+      </a>
+      <div class="works-row__main">
+        <a class="works-row__title" href="https://charmpoint.itch.io/xiaoshuya-chufa" target="_blank" rel="noopener">《小树芽出发》</a>
+        <p class="works-row__sub">itch.io 平台校园导览教育游戏，融合数字媒体设计与新生旅程角色扮演交互。</p>
+      </div>
+      <span class="works-row__cat">独立游戏</span>
+      <a class="works-row__go" href="https://charmpoint.itch.io/xiaoshuya-chufa" target="_blank" rel="noopener" aria-label="查看 《小树芽出发》">↗</a>
+    </li>
+    <li class="works-row" data-kind="projects" data-search="2026 《松一下》 Songyixia (Unwind 3D) 基于 WebGL 的 3D 微缩海角互动减压应用，融合划沙、放灯、声景与多模态体验。 WebGL 3D miniature headland relaxation app blending sand raking, lantern floating, and soundscapes. 在研孵化 In Progress">
+      <span class="works-row__year">2026</span>
+      <a class="works-row__thumb" href="/cv/#projects-wip" tabindex="-1" aria-hidden="true">
+        <img src="/images/project-wip-songyixia-20261208.webp" alt="" width="72" height="45" loading="lazy" decoding="async" />
+      </a>
+      <div class="works-row__main">
+        <a class="works-row__title" href="/cv/#projects-wip">《松一下》</a>
+        <p class="works-row__sub">基于 WebGL 的 3D 微缩海角互动减压应用，融合划沙、放灯、声景与多模态体验。</p>
+      </div>
+      <span class="works-row__cat">在研孵化</span>
+      <a class="works-row__go" href="/cv/#projects-wip" aria-label="查看 《松一下》">→</a>
+    </li>
+    <li class="works-row" data-kind="projects" data-search="2026 《Esporter · 电竞选手模拟器》 Esporter: Pro Player Simulator 中英文电竞职业生涯叙事与竞技决策模拟游戏原型。 Bilingual esports career narrative and competitive decision-making simulation game prototype. 在研孵化 In Progress">
+      <span class="works-row__year">2026</span>
+      <a class="works-row__thumb" href="/cv/#projects-wip" tabindex="-1" aria-hidden="true">
+        <img src="/images/project-wip-esporter-20261208.webp" alt="" width="72" height="45" loading="lazy" decoding="async" />
+      </a>
+      <div class="works-row__main">
+        <a class="works-row__title" href="/cv/#projects-wip">《Esporter · 电竞选手模拟器》</a>
+        <p class="works-row__sub">中英文电竞职业生涯叙事与竞技决策模拟游戏原型。</p>
+      </div>
+      <span class="works-row__cat">在研孵化</span>
+      <a class="works-row__go" href="/cv/#projects-wip" aria-label="查看 《Esporter · 电竞选手模拟器》">→</a>
+    </li>
+    <li class="works-row" data-kind="projects" data-search="2026 《AG 训练生活模拟器》 AG Training Life Simulator 面向电竞俱乐部与青训场景的训练生活模拟互动体验原型。 Interactive esports club &amp; academy training-life simulation experience prototype. 在研孵化 In Progress">
+      <span class="works-row__year">2026</span>
+      <a class="works-row__thumb" href="/cv/#projects-wip" tabindex="-1" aria-hidden="true">
+        <img src="/images/project-wip-ag-20261208.webp" alt="" width="72" height="45" loading="lazy" decoding="async" />
+      </a>
+      <div class="works-row__main">
+        <a class="works-row__title" href="/cv/#projects-wip">《AG 训练生活模拟器》</a>
+        <p class="works-row__sub">面向电竞俱乐部与青训场景的训练生活模拟互动体验原型。</p>
+      </div>
+      <span class="works-row__cat">在研孵化</span>
+      <a class="works-row__go" href="/cv/#projects-wip" aria-label="查看 《AG 训练生活模拟器》">→</a>
+    </li>
+    <li class="works-row" data-kind="projects" data-search="2026 《奇幻墙来了》 Wall is Coming 纯浏览器端本地摄像头全身剪影体感穿墙互动游戏，支持象形造字挑战。 Browser-native local webcam silhouette body-motion puzzle game supporting pictograph word challenges. 在研孵化 In Progress">
+      <span class="works-row__year">2026</span>
+      <a class="works-row__thumb" href="/cv/#projects-wip" tabindex="-1" aria-hidden="true">
+        <img src="/images/project-wip-wall-20261208.webp" alt="" width="72" height="45" loading="lazy" decoding="async" />
+      </a>
+      <div class="works-row__main">
+        <a class="works-row__title" href="/cv/#projects-wip">《奇幻墙来了》</a>
+        <p class="works-row__sub">纯浏览器端本地摄像头全身剪影体感穿墙互动游戏，支持象形造字挑战。</p>
+      </div>
+      <span class="works-row__cat">在研孵化</span>
+      <a class="works-row__go" href="/cv/#projects-wip" aria-label="查看 《奇幻墙来了》">→</a>
+    </li>
+    <li class="works-row" data-kind="projects" data-search="2026 《本草与处方》 Herbs &amp; Prescriptions 面向合理用药教育的中西医情境严肃游戏原型。 Contextual serious game prototype for rational medication education blending traditional and modern medicine. 在研孵化 In Progress">
+      <span class="works-row__year">2026</span>
+      <a class="works-row__thumb" href="/cv/#projects-wip" tabindex="-1" aria-hidden="true">
+        <img src="/images/project-wip-pharmacy-20261208.webp" alt="" width="72" height="45" loading="lazy" decoding="async" />
+      </a>
+      <div class="works-row__main">
+        <a class="works-row__title" href="/cv/#projects-wip">《本草与处方》</a>
+        <p class="works-row__sub">面向合理用药教育的中西医情境严肃游戏原型。</p>
+      </div>
+      <span class="works-row__cat">在研孵化</span>
+      <a class="works-row__go" href="/cv/#projects-wip" aria-label="查看 《本草与处方》">→</a>
+    </li><li class="works-row works-row--paper" data-kind="papers" data-search="2026 ILE AI-Supported Project-Based Learning: Contrasting AI-Related and Collaboration Self-Report Patterns Gong, Y., Wang, M., Yu, Y., Wang, Z., Chen, Q., &amp; Gu, H. Interactive Learning Environments Accepted · JCR Q1 (IF 6.7) Accepted · JCR Q1 (IF 6.7) AI 赋能项目式学习 · 对比 AI 使用与协作自评模式 AI-Supported PBL · Contrasting AI &amp; collaboration patterns">
+      <span class="works-row__year">2026</span>
+      <span class="works-row__badge">ILE</span>
+      <div class="works-row__main">
+        <a class="works-row__title" href="/cv/#publications">AI-Supported Project-Based Learning: Contrasting AI-Related and Collaboration Self-Report Patterns</a>
+        <p class="works-row__sub">Gong, Y., Wang, M., Yu, Y., Wang, Z., Chen, Q., &amp; Gu, H. · <em>Interactive Learning Environments</em></p>
+      </div>
+      <span class="works-row__cat">Accepted · JCR Q1 (IF 6.7)</span>
+      <a class="works-row__go" href="/cv/#publications" aria-label="查看论文">→</a>
+    </li><li class="works-row works-row--paper" data-kind="papers" data-search="2026 EAIT Investigating the effectiveness and boundary conditions of generative AI scaffolding in science game-based learning Gong, Y., Wang, M., Li, W., Gu, H., Peng, H., Chi, H., &amp; Qian, Y. Education and Information Technologies Accepted · JCR Q1 (IF 7.2) Accepted · JCR Q1 (IF 7.2) 生成式 AI 支架 · 科学游戏化学习有效性及边界条件 GenAI Scaffolding · Effectiveness &amp; boundary conditions in science GBL">
+      <span class="works-row__year">2026</span>
+      <span class="works-row__badge">EAIT</span>
+      <div class="works-row__main">
+        <a class="works-row__title" href="/cv/#publications">Investigating the effectiveness and boundary conditions of generative AI scaffolding in science game-based learning</a>
+        <p class="works-row__sub">Gong, Y., Wang, M., Li, W., Gu, H., Peng, H., Chi, H., &amp; Qian, Y. · <em>Education and Information Technologies</em></p>
+      </div>
+      <span class="works-row__cat">Accepted · JCR Q1 (IF 7.2)</span>
+      <a class="works-row__go" href="/cv/#publications" aria-label="查看论文">→</a>
+    </li><li class="works-row works-row--paper" data-kind="papers" data-search="2026 npj DM Intervention fidelity and competency translation of serious games in pharmacy education: a scoping umbrella review Yu, Y.†, Wang, M.†, Gong, Y., Zhang, D., Wu, F., &amp; Gu, H. npj Digital Medicine 共同一作 · Published · IF 18.0 Co-first · Published · IF 18.0 药学教育严肃游戏 · 干预保真度与胜任力转化的范围伞状综述 Serious Games in Pharmacy · Intervention fidelity &amp; competency translation">
+      <span class="works-row__year">2026</span>
+      <span class="works-row__badge is-lead">npj DM</span>
+      <div class="works-row__main">
+        <a class="works-row__title" href="https://doi.org/10.1038/s41746-026-03182-4" target="_blank" rel="noopener">Intervention fidelity and competency translation of serious games in pharmacy education: a scoping umbrella review</a>
+        <p class="works-row__sub">Yu, Y.†, Wang, M.†, Gong, Y., Zhang, D., Wu, F., &amp; Gu, H. · <em>npj Digital Medicine</em></p>
+      </div>
+      <span class="works-row__cat">共同一作 · Published · IF 18.0</span>
+      <a class="works-row__go" href="https://doi.org/10.1038/s41746-026-03182-4" target="_blank" rel="noopener" aria-label="查看论文">↗</a>
+    </li><li class="works-row works-row--paper" data-kind="papers" data-search="2026 CSSCI 智能时代，教育何为——2026 世界数字教育大会综述 翟雪松, 王珉锴, 程莉莉, 赵川 开放教育研究, 32(3), 59-66 CSSCI · 复合 IF 11.401 CSSCI · Composite IF 11.401 2026 世界数字教育大会综述 · 智能时代教育转型议题 2026 World Digital Education Conference Synthesis · Open Education Research">
+      <span class="works-row__year">2026</span>
+      <span class="works-row__badge">CSSCI</span>
+      <div class="works-row__main">
+        <a class="works-row__title" href="https://openedu.sou.edu.cn/frontsite/series_details.aspx?id=2800" target="_blank" rel="noopener">智能时代，教育何为——2026 世界数字教育大会综述</a>
+        <p class="works-row__sub">翟雪松, 王珉锴, 程莉莉, 赵川 · <em>开放教育研究, 32(3), 59-66</em></p>
+      </div>
+      <span class="works-row__cat">CSSCI · 复合 IF 11.401</span>
+      <a class="works-row__go" href="https://openedu.sou.edu.cn/frontsite/series_details.aspx?id=2800" target="_blank" rel="noopener" aria-label="查看论文">↗</a>
+    </li><li class="works-row works-row--paper" data-kind="papers" data-search="2026 JECR Generative Scaffolding in Pre-Trip Games: Effects of a GenAI-Chatbot on Inquiry-Based Learning Chen, Q., Gong, Y., Wang, M., Lin, J., Gu, H., Peng, H., &amp; Chi, H. Journal of Educational Computing Research JCR Q1 · IF 8.5 JCR Q1 · IF 8.5 行前游戏与生成式对话支架 · 探究式学习效应检验 Pre-Trip Games · Effects of GenAI-Chatbot scaffolding on inquiry learning">
+      <span class="works-row__year">2026</span>
+      <span class="works-row__badge">JECR</span>
+      <div class="works-row__main">
+        <a class="works-row__title" href="https://doi.org/10.1177/07356331261474369" target="_blank" rel="noopener">Generative Scaffolding in Pre-Trip Games: Effects of a GenAI-Chatbot on Inquiry-Based Learning</a>
+        <p class="works-row__sub">Chen, Q., Gong, Y., Wang, M., Lin, J., Gu, H., Peng, H., &amp; Chi, H. · <em>Journal of Educational Computing Research</em></p>
+      </div>
+      <span class="works-row__cat">JCR Q1 · IF 8.5</span>
+      <a class="works-row__go" href="https://doi.org/10.1177/07356331261474369" target="_blank" rel="noopener" aria-label="查看论文">↗</a>
+    </li><li class="works-row works-row--paper" data-kind="papers" data-search="2026 EC Beyond pre-scripted interactions: Mapping the integration of LLMs in digital game-based learning - a scoping review Gong, Y., Wang, M., Tu, Y., Huang, C., &amp; Zhang, D. Entertainment Computing, 56, 101082 JCR Q2 · IF 2.4 JCR Q2 · IF 2.4 大语言模型融入数字游戏化学习 · 系统范围综述 LLMs in Digital Game-Based Learning · Scoping review">
+      <span class="works-row__year">2026</span>
+      <span class="works-row__badge">EC</span>
+      <div class="works-row__main">
+        <a class="works-row__title" href="https://www.sciencedirect.com/science/article/pii/S1875952126000042" target="_blank" rel="noopener">Beyond pre-scripted interactions: Mapping the integration of LLMs in digital game-based learning - a scoping review</a>
+        <p class="works-row__sub">Gong, Y., Wang, M., Tu, Y., Huang, C., &amp; Zhang, D. · <em>Entertainment Computing, 56, 101082</em></p>
+      </div>
+      <span class="works-row__cat">JCR Q2 · IF 2.4</span>
+      <a class="works-row__go" href="https://www.sciencedirect.com/science/article/pii/S1875952126000042" target="_blank" rel="noopener" aria-label="查看论文">↗</a>
+    </li><li class="works-row works-row--paper" data-kind="papers" data-search="2025 JECR Effects of Incorporating a Large Language Model-Based Adaptive Mechanism Into Contextual Games on Students' Academic Performance, Flow Experience, Cognitive Load and Behavioral Patterns Wang, M., Zhang, D., Zhu, J., &amp; Gu, H. Journal of Educational Computing Research, 63(3), 662-694 第一作者 · ESI 高被引 · IF 8.5 First Author · ESI Highly Cited · IF 8.5 LLM 自适应情境游戏 · 学业表现、心流体验、认知负荷与行为模式 LLM Adaptive Contextual Games · Performance, flow, cognitive load &amp; behavior">
+      <span class="works-row__year">2025</span>
+      <span class="works-row__badge is-lead">JECR</span>
+      <div class="works-row__main">
+        <a class="works-row__title" href="https://journals.sagepub.com/doi/abs/10.1177/07356331251321719" target="_blank" rel="noopener">Effects of Incorporating a Large Language Model-Based Adaptive Mechanism Into Contextual Games on Students' Academic Performance, Flow Experience, Cognitive Load and Behavioral Patterns</a>
+        <p class="works-row__sub">Wang, M., Zhang, D., Zhu, J., &amp; Gu, H. · <em>Journal of Educational Computing Research, 63(3), 662-694</em></p>
+      </div>
+      <span class="works-row__cat">第一作者 · ESI 高被引 · IF 8.5</span>
+      <a class="works-row__go" href="https://journals.sagepub.com/doi/abs/10.1177/07356331251321719" target="_blank" rel="noopener" aria-label="查看论文">↗</a>
+    </li><li class="works-row works-row--paper" data-kind="papers" data-search="2025 JCAL Boosting Student Engagement in STEM: Integrating Large Language Model-Based Virtual Agents Into Alternate Reality Games Wang, M., Zhu, J., Hwang, G., Chang, S., Yang, Q., &amp; Zhang, D. Journal of Computer Assisted Learning, 41(6) 第一作者 · JCR Q1 · IF 4.6 First Author · JCR Q1 · IF 4.6 LLM 虚拟代理融入替代现实游戏 · 提升 STEM 学习投入 LLM Virtual Agents in Alternate Reality Games · Boosting STEM engagement">
+      <span class="works-row__year">2025</span>
+      <span class="works-row__badge is-lead">JCAL</span>
+      <div class="works-row__main">
+        <a class="works-row__title" href="https://onlinelibrary.wiley.com/doi/abs/10.1111/jcal.70139" target="_blank" rel="noopener">Boosting Student Engagement in STEM: Integrating Large Language Model-Based Virtual Agents Into Alternate Reality Games</a>
+        <p class="works-row__sub">Wang, M., Zhu, J., Hwang, G., Chang, S., Yang, Q., &amp; Zhang, D. · <em>Journal of Computer Assisted Learning, 41(6)</em></p>
+      </div>
+      <span class="works-row__cat">第一作者 · JCR Q1 · IF 4.6</span>
+      <a class="works-row__go" href="https://onlinelibrary.wiley.com/doi/abs/10.1111/jcal.70139" target="_blank" rel="noopener" aria-label="查看论文">↗</a>
+    </li><li class="works-row works-row--paper" data-kind="papers" data-search="2025 EC Optimizing experiential learning in science education: The role of two-tier testing in digital game-based learning Wang, M., Zhu, J., Gu, H., Zhang, J., Wu, D., &amp; Wang, P. Entertainment Computing, 54, 100960 第一作者 · JCR Q2 · IF 2.4 First Author · JCR Q2 · IF 2.4 科学教育体验式学习 · 二段式测试在游戏化学习中的作用 Experiential Science Learning · Role of two-tier testing in DGBL">
+      <span class="works-row__year">2025</span>
+      <span class="works-row__badge is-lead">EC</span>
+      <div class="works-row__main">
+        <a class="works-row__title" href="https://www.sciencedirect.com/science/article/pii/S1875952125000400" target="_blank" rel="noopener">Optimizing experiential learning in science education: The role of two-tier testing in digital game-based learning</a>
+        <p class="works-row__sub">Wang, M., Zhu, J., Gu, H., Zhang, J., Wu, D., &amp; Wang, P. · <em>Entertainment Computing, 54, 100960</em></p>
+      </div>
+      <span class="works-row__cat">第一作者 · JCR Q2 · IF 2.4</span>
+      <a class="works-row__go" href="https://www.sciencedirect.com/science/article/pii/S1875952125000400" target="_blank" rel="noopener" aria-label="查看论文">↗</a>
+    </li><li class="works-row works-row--paper" data-kind="papers" data-search="2025 EC Integrating artificial intelligence and gamification in rehabilitation: A scoping review Wang, M., Zhu, J., Qian, W., &amp; Gu, H. Entertainment Computing, 55, 101011 第一作者 · JCR Q2 · IF 2.4 First Author · JCR Q2 · IF 2.4 人工智能与游戏化融入康复训练 · 跨学科范围综述 AI &amp; Gamification in Rehabilitation · Scoping review">
+      <span class="works-row__year">2025</span>
+      <span class="works-row__badge is-lead">EC</span>
+      <div class="works-row__main">
+        <a class="works-row__title" href="https://www.sciencedirect.com/science/article/pii/S1875952125000916" target="_blank" rel="noopener">Integrating artificial intelligence and gamification in rehabilitation: A scoping review</a>
+        <p class="works-row__sub">Wang, M., Zhu, J., Qian, W., &amp; Gu, H. · <em>Entertainment Computing, 55, 101011</em></p>
+      </div>
+      <span class="works-row__cat">第一作者 · JCR Q2 · IF 2.4</span>
+      <a class="works-row__go" href="https://www.sciencedirect.com/science/article/pii/S1875952125000916" target="_blank" rel="noopener" aria-label="查看论文">↗</a>
+    </li><li class="works-row works-row--paper" data-kind="papers" data-search="2025 JECR Asking, Playing, Learning: Investigating Large Language Model-Based Scaffolding in Digital Game-Based Learning for Elementary Artificial Intelligence Education Gong, Y., Wang, M., He, L., Xu, C., &amp; Yu, Y. Journal of Educational Computing Research, 64(2), 311-343 JCR Q1 · IF 8.5 JCR Q1 · IF 8.5 小学人工智能教育 · 游戏化学习中的 LLM 对话支架研究 Elementary AI Education · LLM scaffolding in digital game-based learning">
+      <span class="works-row__year">2025</span>
+      <span class="works-row__badge">JECR</span>
+      <div class="works-row__main">
+        <a class="works-row__title" href="https://journals.sagepub.com/doi/abs/10.1177/07356331251396354" target="_blank" rel="noopener">Asking, Playing, Learning: Investigating Large Language Model-Based Scaffolding in Digital Game-Based Learning for Elementary Artificial Intelligence Education</a>
+        <p class="works-row__sub">Gong, Y., Wang, M., He, L., Xu, C., &amp; Yu, Y. · <em>Journal of Educational Computing Research, 64(2), 311-343</em></p>
+      </div>
+      <span class="works-row__cat">JCR Q1 · IF 8.5</span>
+      <a class="works-row__go" href="https://journals.sagepub.com/doi/abs/10.1177/07356331251396354" target="_blank" rel="noopener" aria-label="查看论文">↗</a>
+    </li><li class="works-row works-row--paper" data-kind="papers" data-search="2024 AS The Impact of a Digital Game-Based AI Chatbot on Students' Academic Performance, Higher-Order Thinking, and Behavioral Patterns in an Information Technology Curriculum Xu, Y., Zhu, J., Wang, M., Qian, F., Yang, Y., &amp; Zhang, J. Applied Sciences, 14(15): 6418 JCR Q2 · IF 2.9 JCR Q2 · IF 2.9 信息技术课程游戏化 AI 对话机器人 · 高阶思维与行为模式 IT Curriculum Game-Based AI Chatbot · Higher-order thinking &amp; behavior">
+      <span class="works-row__year">2024</span>
+      <span class="works-row__badge">AS</span>
+      <div class="works-row__main">
+        <a class="works-row__title" href="https://www.mdpi.com/2076-3417/14/15/6418" target="_blank" rel="noopener">The Impact of a Digital Game-Based AI Chatbot on Students' Academic Performance, Higher-Order Thinking, and Behavioral Patterns in an Information Technology Curriculum</a>
+        <p class="works-row__sub">Xu, Y., Zhu, J., Wang, M., Qian, F., Yang, Y., &amp; Zhang, J. · <em>Applied Sciences, 14(15): 6418</em></p>
+      </div>
+      <span class="works-row__cat">JCR Q2 · IF 2.9</span>
+      <a class="works-row__go" href="https://www.mdpi.com/2076-3417/14/15/6418" target="_blank" rel="noopener" aria-label="查看论文">↗</a>
+    </li><li class="works-row works-row--paper" data-kind="papers" data-search="2024 AS The Effectiveness of a Digital Twin Learning System in Assisting Engineering Education Courses: A Case of Landscape Architecture Zhang, J., Zhu, J., Tu, W., Wang, M., Yang, Y., Qian, F., &amp; Xu, Y. Applied Sciences, 14(15): 6484 JCR Q2 · IF 2.9 JCR Q2 · IF 2.9 数字孪生学习系统辅助工程教育 · 风景园林课程实证 Digital Twin Learning System · Engineering education empirical case">
+      <span class="works-row__year">2024</span>
+      <span class="works-row__badge">AS</span>
+      <div class="works-row__main">
+        <a class="works-row__title" href="https://www.mdpi.com/2076-3417/14/15/6484" target="_blank" rel="noopener">The Effectiveness of a Digital Twin Learning System in Assisting Engineering Education Courses: A Case of Landscape Architecture</a>
+        <p class="works-row__sub">Zhang, J., Zhu, J., Tu, W., Wang, M., Yang, Y., Qian, F., &amp; Xu, Y. · <em>Applied Sciences, 14(15): 6484</em></p>
+      </div>
+      <span class="works-row__cat">JCR Q2 · IF 2.9</span>
+      <a class="works-row__go" href="https://www.mdpi.com/2076-3417/14/15/6484" target="_blank" rel="noopener" aria-label="查看论文">↗</a>
+    </li><li class="works-row works-row--grant" data-kind="grants" data-search="2027 参与 · 省重大计划 Participant · Provincial Major 2027 年度“尖兵领雁+X”科技计划：沉浸式科普场景受众认知机理与自适应交互关键技术研究（2027–2028） 2027 Provincial 'Jianbing Lingyan + X' Major S&amp;T Program: Cognitive Mechanisms &amp; Adaptive Interaction in Immersive Science Communication (2027–2028)">
+      <span class="works-row__year">2027</span>
+      <span class="works-row__badge works-row__badge--grant">课题</span>
+      <div class="works-row__main">
+        <a class="works-row__title" href="/cv/#grants">2027 年度“尖兵领雁+X”科技计划：沉浸式科普场景受众认知机理与自适应交互关键技术研究（2027–2028）</a>
+      </div>
+      <span class="works-row__cat">参与 · 省重大计划</span>
+      <a class="works-row__go" href="/cv/#grants" aria-label="查看科研项目">→</a>
+    </li><li class="works-row works-row--grant" data-kind="grants" data-search="2026 产学研实践 Applied Practice 洞头 PBL 游戏化实践教育课程开发｜浙江工业大学、温州市海霞文化发展中心（2026） Dongtou Gamified PBL Practical Education Curriculum Development (2026)">
+      <span class="works-row__year">2026</span>
+      <span class="works-row__badge works-row__badge--grant">课题</span>
+      <div class="works-row__main">
+        <a class="works-row__title" href="/cv/#grants">洞头 PBL 游戏化实践教育课程开发｜浙江工业大学、温州市海霞文化发展中心（2026）</a>
+      </div>
+      <span class="works-row__cat">产学研实践</span>
+      <a class="works-row__go" href="/cv/#grants" aria-label="查看科研项目">→</a>
+    </li><li class="works-row works-row--grant" data-kind="grants" data-search="2025 产学研实践 Applied Practice 人工智能赋能实践教育高质量发展暨新型实践教育场所创新设计与提升项目（2025–2026） AI-Empowered Practical Education &amp; Innovative Learning Spaces Enhancement Project (2025–2026)">
+      <span class="works-row__year">2025</span>
+      <span class="works-row__badge works-row__badge--grant">课题</span>
+      <div class="works-row__main">
+        <a class="works-row__title" href="/cv/#grants">人工智能赋能实践教育高质量发展暨新型实践教育场所创新设计与提升项目（2025–2026）</a>
+      </div>
+      <span class="works-row__cat">产学研实践</span>
+      <a class="works-row__go" href="/cv/#grants" aria-label="查看科研项目">→</a>
+    </li><li class="works-row works-row--grant" data-kind="grants" data-search="2025 产学研实践 Applied Practice 余杭区中小学教师人工智能素养提升项目技术服务（2025–2026） Yuhang District K-12 Teachers AI Literacy Enhancement Technical Service (2025–2026)">
+      <span class="works-row__year">2025</span>
+      <span class="works-row__badge works-row__badge--grant">课题</span>
+      <div class="works-row__main">
+        <a class="works-row__title" href="/cv/#grants">余杭区中小学教师人工智能素养提升项目技术服务（2025–2026）</a>
+      </div>
+      <span class="works-row__cat">产学研实践</span>
+      <a class="works-row__go" href="/cv/#grants" aria-label="查看科研项目">→</a>
+    </li><li class="works-row works-row--grant" data-kind="grants" data-search="2025 产学研实践 Applied Practice 中小学生校外研学实践活动项目申报优化指导与实践课程开发（2025–2026） K-12 Extracurricular Study-Tour Proposal Optimization &amp; Curriculum Development (2025–2026)">
+      <span class="works-row__year">2025</span>
+      <span class="works-row__badge works-row__badge--grant">课题</span>
+      <div class="works-row__main">
+        <a class="works-row__title" href="/cv/#grants">中小学生校外研学实践活动项目申报优化指导与实践课程开发（2025–2026）</a>
+      </div>
+      <span class="works-row__cat">产学研实践</span>
+      <a class="works-row__go" href="/cv/#grants" aria-label="查看科研项目">→</a>
+    </li><li class="works-row works-row--grant" data-kind="grants" data-search="2024 主持 · 校级重点 PI · Key Grant 浙江工业大学“运河杯”重点项目：LLM 虚拟代理替代现实游戏在 STEAM 教育中的应用研究（2024–2025） ZJUT Yunhe Cup Key Project: Applying LLM-Based Virtual Agents in Alternate Reality Games for STEAM Education (2024–2025)">
+      <span class="works-row__year">2024</span>
+      <span class="works-row__badge works-row__badge--grant">课题</span>
+      <div class="works-row__main">
+        <a class="works-row__title" href="/cv/#grants">浙江工业大学“运河杯”重点项目：LLM 虚拟代理替代现实游戏在 STEAM 教育中的应用研究（2024–2025）</a>
+      </div>
+      <span class="works-row__cat">主持 · 校级重点</span>
+      <a class="works-row__go" href="/cv/#grants" aria-label="查看科研项目">→</a>
+    </li><li class="works-row works-row--grant" data-kind="grants" data-search="2024 主持 · 校级重点 PI · Key Grant 浙江工业大学“运河杯”重点项目：大语言模型驱动的自适应科学教育情境游戏设计与实践（2024–2025） ZJUT Yunhe Cup Key Project: Design and Practice of LLM-Driven Adaptive Contextual Science Games (2024–2025)">
+      <span class="works-row__year">2024</span>
+      <span class="works-row__badge works-row__badge--grant">课题</span>
+      <div class="works-row__main">
+        <a class="works-row__title" href="/cv/#grants">浙江工业大学“运河杯”重点项目：大语言模型驱动的自适应科学教育情境游戏设计与实践（2024–2025）</a>
+      </div>
+      <span class="works-row__cat">主持 · 校级重点</span>
+      <a class="works-row__go" href="/cv/#grants" aria-label="查看科研项目">→</a>
+    </li><li class="works-row works-row--grant" data-kind="grants" data-search="2024 产学研实践 Applied Practice 吉利汽车工业科创实践教育基地｜临海市豪情汽车工业学校（2024–2025） Geely Automotive Industrial STEM Practical Education Base (2024–2025)">
+      <span class="works-row__year">2024</span>
+      <span class="works-row__badge works-row__badge--grant">课题</span>
+      <div class="works-row__main">
+        <a class="works-row__title" href="/cv/#grants">吉利汽车工业科创实践教育基地｜临海市豪情汽车工业学校（2024–2025）</a>
+      </div>
+      <span class="works-row__cat">产学研实践</span>
+      <a class="works-row__go" href="/cv/#grants" aria-label="查看科研项目">→</a>
+    </li><li class="works-row works-row--grant" data-kind="grants" data-search="2024 产学研实践 Applied Practice 动作技能智能学习空间项目｜杭州市人民职业学校（2024–2025） Motor Skill Intelligent Learning Space Project (2024–2025)">
+      <span class="works-row__year">2024</span>
+      <span class="works-row__badge works-row__badge--grant">课题</span>
+      <div class="works-row__main">
+        <a class="works-row__title" href="/cv/#grants">动作技能智能学习空间项目｜杭州市人民职业学校（2024–2025）</a>
+      </div>
+      <span class="works-row__cat">产学研实践</span>
+      <a class="works-row__go" href="/cv/#grants" aria-label="查看科研项目">→</a>
+    </li><li class="works-row works-row--grant" data-kind="grants" data-search="2023 参与 · 省级课题 Participant · Provincial 浙江省教育技术中心课题：主题科学馆——数智时代下小学实践教育（2023–2024） Zhejiang EdTech Center Grant: Thematic Science Museums for Elementary Practical Education (2023–2024)">
+      <span class="works-row__year">2023</span>
+      <span class="works-row__badge works-row__badge--grant">课题</span>
+      <div class="works-row__main">
+        <a class="works-row__title" href="/cv/#grants">浙江省教育技术中心课题：主题科学馆——数智时代下小学实践教育（2023–2024）</a>
+      </div>
+      <span class="works-row__cat">参与 · 省级课题</span>
+      <a class="works-row__go" href="/cv/#grants" aria-label="查看科研项目">→</a>
+    </li><li class="works-row works-row--grant" data-kind="grants" data-search="2023 产学研实践 Applied Practice 数智园林耕读学习空间｜杭州市旅游职业学校（2023–2024） Smart Digital Landscape &amp; Farming-Reading Learning Space (2023–2024)">
+      <span class="works-row__year">2023</span>
+      <span class="works-row__badge works-row__badge--grant">课题</span>
+      <div class="works-row__main">
+        <a class="works-row__title" href="/cv/#grants">数智园林耕读学习空间｜杭州市旅游职业学校（2023–2024）</a>
+      </div>
+      <span class="works-row__cat">产学研实践</span>
+      <a class="works-row__go" href="/cv/#grants" aria-label="查看科研项目">→</a>
+    </li><li class="works-row works-row--grant" data-kind="grants" data-search="2022 参与 · 国家级 Participant · National 教育部国家级大创项目：“沉浸式红色游”数字化红色旅游应用深度开发（2022–2023） MOE National Innovation Project: Immersive Digital Red Tourism Game Development (2022–2023)">
+      <span class="works-row__year">2022</span>
+      <span class="works-row__badge works-row__badge--grant">课题</span>
+      <div class="works-row__main">
+        <a class="works-row__title" href="/cv/#grants">教育部国家级大创项目：“沉浸式红色游”数字化红色旅游应用深度开发（2022–2023）</a>
+      </div>
+      <span class="works-row__cat">参与 · 国家级</span>
+      <a class="works-row__go" href="/cv/#grants" aria-label="查看科研项目">→</a>
+    </li><li class="works-row works-row--grant" data-kind="grants" data-search="2022 产学研实践 Applied Practice “学科课程中的德育”课堂教学案例资源｜中央电教馆、杭州市上城区教育学院（2022–2024） Moral Education in Subject Curricula Case Resource Project (2022–2024)">
+      <span class="works-row__year">2022</span>
+      <span class="works-row__badge works-row__badge--grant">课题</span>
+      <div class="works-row__main">
+        <a class="works-row__title" href="/cv/#grants">“学科课程中的德育”课堂教学案例资源｜中央电教馆、杭州市上城区教育学院（2022–2024）</a>
+      </div>
+      <span class="works-row__cat">产学研实践</span>
+      <a class="works-row__go" href="/cv/#grants" aria-label="查看科研项目">→</a>
+    </li><li class="works-row works-row--grant" data-kind="grants" data-search="2022 产学研实践 Applied Practice 成长博物馆：虚实融合的四美育人空间研究（2022–2024） Growth Museum: Blended Virtual-Physical Four-Aesthetics Education Space Research (2022–2024)">
+      <span class="works-row__year">2022</span>
+      <span class="works-row__badge works-row__badge--grant">课题</span>
+      <div class="works-row__main">
+        <a class="works-row__title" href="/cv/#grants">成长博物馆：虚实融合的四美育人空间研究（2022–2024）</a>
+      </div>
+      <span class="works-row__cat">产学研实践</span>
+      <a class="works-row__go" href="/cv/#grants" aria-label="查看科研项目">→</a>
+    </li><li class="works-row works-row--grant" data-kind="grants" data-search="2021 主持 · 省级 PI · Provincial 浙江省大创项目：基于角色扮演的树大校园导览游戏研发（2021–2022） Zhejiang Provincial Innovation Project: Role-Playing Campus Navigation Game Development (2021–2022)">
+      <span class="works-row__year">2021</span>
+      <span class="works-row__badge works-row__badge--grant">课题</span>
+      <div class="works-row__main">
+        <a class="works-row__title" href="/cv/#grants">浙江省大创项目：基于角色扮演的树大校园导览游戏研发（2021–2022）</a>
+      </div>
+      <span class="works-row__cat">主持 · 省级</span>
+      <a class="works-row__go" href="/cv/#grants" aria-label="查看科研项目">→</a>
+    </li>
+  </ul>
+
+  <p class="works-empty" id="works-empty" hidden="">未找到匹配条目，可以换个关键词或切换分类查看。</p>
+</div>
+
+
+    </main>
+
+    <footer class="almanac-footer">
+      <div class="almanac-footer__inner">
+        
+
+
+
+
+
+
+<div class="research-footer">
+  <div class="research-footer__copy">
+    &copy; 2026 王珉锴 Minkai Wang
+  </div>
+  <ul class="research-footer__links">
+    <li><a href="/cv/"><i class="fas fa-id-card" aria-hidden="true"></i>完整简历</a></li>
+    <li><a href="/journey/"><i class="fas fa-route" aria-hidden="true"></i>年表</a></li>
+    <li><a href="/works/"><i class="fas fa-layer-group" aria-hidden="true"></i>作品与论文</a></li>
+    <li><a href="/collaborate/"><i class="fas fa-handshake" aria-hidden="true"></i>产品与合作</a></li>
+    
+      <li><a href="mailto:wmkhappy7@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i>邮箱</a></li>
+    
+    
+      <li><a href="https://scholar.google.com/citations?user=_X67FBoAAAAJ&hl" target="_blank" rel="noopener"><i class="fas fa-graduation-cap" aria-hidden="true"></i>Scholar</a></li>
+    
+    
+      <li><a href="https://github.com/minkaiwang" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a></li>
+    
+    <li><a href="/en/works/" hreflang="en" lang="en"><i class="fas fa-language" aria-hidden="true"></i>English</a></li>
+  </ul>
+</div>
+
+      </div>
+    </footer>
+
+    <script src="/assets/js/research-controls.js?v=20261106a" defer></script>
+    <script src="/assets/js/pasture-studio.js?v=20261222b" defer></script>
+    
+  </body>
+</html>
+

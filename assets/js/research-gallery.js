@@ -119,18 +119,20 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   const backgroundLink = document.querySelector('.scene-original-link');
-  backgroundLink.setAttribute('aria-haspopup', 'dialog');
-  backgroundLink.addEventListener('click', function (event) {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
-    event.preventDefault();
-    const isNight = root.dataset.theme === 'night';
-    const src = (isNight && backgroundLink.dataset.nightHref) ? backgroundLink.dataset.nightHref : backgroundLink.href;
-    const sourceImg = document.querySelector(isNight ? '.research-hero__landscape--night img' : '.research-hero__landscape--day img') || document.querySelector('.research-hero__landscape img');
-    const name = english
-      ? (isNight ? 'Waiting for an Egg — Starry Night Pasture' : 'Waiting for an Egg — Academic Pasture')
-      : (isNight ? '《等一个蛋》星空萤火牧场' : '《等一个蛋》学术牧场');
-    openPreview([{ src: src, source: sourceImg, alt: name, title: name }], 0, backgroundLink);
-  });
+  if (backgroundLink) {
+    backgroundLink.setAttribute('aria-haspopup', 'dialog');
+    backgroundLink.addEventListener('click', function (event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      const isNight = root.dataset.theme === 'night';
+      const src = (isNight && backgroundLink.dataset.nightHref) ? backgroundLink.dataset.nightHref : backgroundLink.href;
+      const sourceImg = document.querySelector(isNight ? '.research-hero__landscape--night img' : '.research-hero__landscape--day img') || document.querySelector('.research-hero__landscape img');
+      const name = english
+        ? (isNight ? 'Waiting for an Egg — Starry Night Pasture' : 'Waiting for an Egg — Academic Pasture')
+        : (isNight ? '《等一个蛋》星空萤火牧场' : '《等一个蛋》学术牧场');
+      openPreview([{ src: src, source: sourceImg, alt: name, title: name }], 0, backgroundLink);
+    });
+  }
   viewer.querySelector('.image-viewer__close').addEventListener('click', closePreview);
   previous.addEventListener('click', function () { step(-1); });
   next.addEventListener('click', function () { step(1); });

@@ -3,17 +3,32 @@
 <!-- start custom head snippets -->
 
 <link rel="icon" href="{{ base_path }}/images/egg-icon-v23.png">
-<meta name="theme-color" content="{% if page.layout == 'research' %}#fbf7ec{% else %}#fffaf1{% endif %}">
+<meta name="theme-color" content="#faf7ed">
 <link rel="stylesheet" href="{{ base_path }}/assets/css/academicons.css">
 
 {% if page.permalink == "/" or page.permalink == "/en/" %}
-  <link rel="preload" as="image" href="{{ base_path }}/images/egg-hero-desktop-v23.webp" media="(min-width: 641px)">
-  <link rel="preload" as="image" href="{{ base_path }}/images/egg-hero-mobile-v23.webp" media="(max-width: 640px)">
+  <link rel="preload" as="image" href="{{ base_path }}/images/egg-hero-desktop-v23.webp">
   <link rel="preload" as="font" href="{{ base_path }}/assets/fonts/egg-display-cn.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="{{ base_path }}/assets/fonts/egg-display-en.woff2" type="font/woff2" crossorigin>
   <link rel="alternate" hreflang="zh-CN" href="{{ site.url }}/">
   <link rel="alternate" hreflang="en" href="{{ site.url }}/en/">
   <link rel="alternate" hreflang="x-default" href="{{ site.url }}/">
+{% elsif page.permalink contains "/cv" %}
+  <link rel="alternate" hreflang="zh-CN" href="{{ site.url }}/cv/">
+  <link rel="alternate" hreflang="en" href="{{ site.url }}/en/cv/">
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}/cv/">
+{% elsif page.permalink contains "/journey" %}
+  <link rel="alternate" hreflang="zh-CN" href="{{ site.url }}/journey/">
+  <link rel="alternate" hreflang="en" href="{{ site.url }}/en/journey/">
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}/journey/">
+{% elsif page.permalink contains "/works" %}
+  <link rel="alternate" hreflang="zh-CN" href="{{ site.url }}/works/">
+  <link rel="alternate" hreflang="en" href="{{ site.url }}/en/works/">
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}/works/">
+{% elsif page.permalink contains "/collaborate" %}
+  <link rel="alternate" hreflang="zh-CN" href="{{ site.url }}/collaborate/">
+  <link rel="alternate" hreflang="en" href="{{ site.url }}/en/collaborate/">
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}/collaborate/">
 {% endif %}
 
 <!-- end custom head snippets -->
