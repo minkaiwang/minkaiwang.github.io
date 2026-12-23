@@ -1316,6 +1316,13 @@ html[data-theme="night"] .filter-pill.is-active { color: #121a21; }
   border-color: rgba(45, 106, 79, 0.34);
   color: var(--color-accent);
 }
+.venue-chip.is-general {
+  border-style: dashed;
+  border-color: var(--color-line-strong);
+  background: rgba(188, 162, 114, 0.08);
+  color: var(--color-muted);
+  font-weight: 600;
+}
 .paper-entry__year {
   color: var(--color-faint);
   font-size: 12px;
@@ -2455,6 +2462,7 @@ html[lang="en"] .story-heading { font-family: var(--display-en); font-weight: 50
   text-align: center;
 }
 .works-row__badge.is-lead { background: var(--color-pine-soft); border-color: rgba(45, 106, 79, 0.35); color: var(--color-accent); }
+.works-row__badge.is-general { border-style: dashed; border-color: var(--color-line-strong); background: rgba(188, 162, 114, 0.08); color: var(--color-muted); font-weight: 600; }
 .works-row__badge--grant { background: var(--color-gold-soft); border-color: rgba(184, 111, 16, 0.32); color: var(--color-terracotta); }
 .works-row__main { min-width: 0; }
 .works-row__title { display: block; color: var(--color-ink); font-size: 15px; font-weight: 600; line-height: 1.42; transition: color 140ms ease; }

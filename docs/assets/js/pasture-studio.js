@@ -624,7 +624,10 @@
         let shownIdx = 0;
         sorted.forEach((row) => {
           let show = true;
+          const tier = row.dataset.tier || "core";
           if (mode === "featured") show = row.dataset.featured === "true";
+          else if (mode === "core") show = tier === "core";
+          else if (mode === "general") show = tier === "general";
           else if (mode === "lead") show = row.dataset.lead === "true";
           else if (mode === "2026") show = row.dataset.year === "2026";
           row.hidden = !show;
@@ -1096,7 +1099,7 @@
 
       function computePoints() {
         const n = pulseData.length;
-        const maxVal = pulseMode === "cum" ? 30 : 10;
+        const maxVal = pulseMode === "cum" ? 36 : 12;
         const pinePts = [];
         const goldPts = [];
         for (let i = 0; i < n; i++) {
@@ -1182,7 +1185,7 @@
         }
 
         if (axesWrap) {
-          const yLabels = pulseMode === "cum" ? [30, 20, 10, 0] : [10, 7, 3, 0];
+          const yLabels = pulseMode === "cum" ? [36, 24, 12, 0] : [12, 8, 4, 0];
           const yPcts = [17.7, 36.9, 56.2, 75.4];
           let html = "";
           yLabels.forEach((lbl, i) => {

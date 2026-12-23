@@ -830,11 +830,30 @@ html[data-theme="night"] .pub-list-authors strong { color: #f2be54; }
   border-color: #e4c070;
   background: #fdf0c8;
 }
+.pub-list-badge--cn {
+  color: #5f5546;
+  border-color: rgba(132, 108, 72, 0.34);
+  border-style: dashed;
+  background: rgba(188, 162, 114, 0.10);
+}
+.pub-tier-group[hidden] { display: none; }
+.pub-tier-group--general {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1.5px dashed var(--line);
+}
+.pub-tier-kicker {
+  margin: 0 0 8px !important;
+  color: var(--muted);
+  font-size: 14.5px;
+  font-weight: 700;
+}
 .pub-list-metric { color: #8c5612; }
 html[data-theme="night"] .pub-list-badge { color: #9de0b7; border-color: #365c4b; background: #1d332a; }
 html[data-theme="night"] .pub-list-badge--pub { color: #8ff0be; border-color: #3a7558; background: #173327; }
 html[data-theme="night"] .pub-list-badge--acc { color: #9cd6f0; border-color: #396680; background: #172a38; }
 html[data-theme="night"] .pub-list-badge--esi { color: #f5ce73; border-color: #7b6332; background: #332a18; }
+html[data-theme="night"] .pub-list-badge--cn { color: #c4bcaa; border-color: rgba(224, 214, 180, 0.28); background: rgba(224, 214, 180, 0.08); }
 html[data-theme="night"] .pub-list-metric { color: #e2bd6f; }
 .pub-list-links a:hover { color: var(--ink); background: var(--signal-soft); }
 

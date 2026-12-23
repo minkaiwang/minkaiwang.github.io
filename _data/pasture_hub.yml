@@ -115,8 +115,8 @@ milestones:
         label_en: "View 15 Research Grants"
         url: "/cv/#grants"
         url_en: "/en/cv/#grants"
-      - label_zh: "查看全部 13 篇论文"
-        label_en: "Browse All 13 Papers"
+      - label_zh: "查看全部 17 篇论文"
+        label_en: "Browse All 17 Papers"
         url: "/works/?tab=papers"
         url_en: "/en/works/?tab=papers"
 
@@ -210,7 +210,7 @@ milestones:
         url_en: "/en/collaborate/"
 
 # Verified cumulative & annual output pulse (2020-2026)
-# Research = 13 papers + 15 grants (28 total); Creations = 18 projects + 31 peer-review journals milestone growth
+# Research = 17 papers (13 core + 4 CN journals) + 15 grants (32 total); Creations = 18 projects + 31 peer-review journals milestone growth
 pulse_series:
   - year: "2020"
     research_cum: 0
@@ -241,26 +241,26 @@ pulse_series:
     summary_zh: "2023 · 省级课题 + 智慧学习空间 · 开启硕士研究"
     summary_en: "2023 · Provincial grant · Started Master's in EdTech"
   - year: "2024"
-    research_cum: 12
+    research_cum: 13
     works_cum: 5
-    research_add: 6
+    research_add: 7
     works_add: 2
-    summary_zh: "2024 · 2 篇 SCI + 2 项校重点主持 + 2 项基地项目"
-    summary_en: "2024 · 2 SCI papers + 2 PI key grants + 2 applied projects"
+    summary_zh: "2024 · 2 篇 SCI + 1 篇中文期刊 + 2 项校重点主持 + 2 项基地"
+    summary_en: "2024 · 2 SCI + 1 CN paper + 2 PI key grants + 2 projects"
   - year: "2025"
-    research_cum: 20
+    research_cum: 24
     works_cum: 9
-    research_add: 8
+    research_add: 11
     works_add: 4
-    summary_zh: "2025 · 5 篇论文（ESI 高被引）+ 3 课题 · 4 项平台迭代"
-    summary_en: "2025 · 5 papers (ESI Cited) + 3 grants · 4 platforms"
+    summary_zh: "2025 · 5 篇核心（ESI 高被引）+ 3 篇中文期刊 + 3 课题 · 4 平台"
+    summary_en: "2025 · 5 core (ESI Cited) + 3 CN papers + 3 grants · 4 platforms"
   - year: "2026"
-    research_cum: 28
+    research_cum: 32
     works_cum: 18
     research_add: 8
     works_add: 9
-    summary_zh: "2026 · 6 篇论文（npj DM/EAIT/ILE）+ 省重大计划 · 9 项新作与孵化"
-    summary_en: "2026 · 6 papers (npj DM/EAIT/ILE) + Major Grant · 9 new works"
+    summary_zh: "2026 · 6 篇核心（npj DM/EAIT/ILE）+ 省重大计划 · 9 项新作"
+    summary_en: "2026 · 6 core papers (npj DM/EAIT/ILE) + Major Grant · 9 works"
 
 # 6 Flagship products shown on right rail (click opens paper-textured modal)
 featured_products:
@@ -415,12 +415,12 @@ featured_honors:
   - id: "honor-papers"
     title_zh: "<em>npj Digital Medicine</em> 共一 · ESI 高被引"
     title_en: "<em>npj Digital Medicine</em> Co-first · ESI Highly Cited"
-    meta_zh: "13 篇论文 · 5 篇第一 / 共同一作"
-    meta_en: "13 Papers · 5 First / Co-first Author"
-    desc_zh: "已在 <em>npj Digital Medicine</em>（IF=18.0，共同一作）、<em>Journal of Educational Computing Research</em>（ESI 高被引，IF=8.5）、<em>Journal of Computer Assisted Learning</em>（IF=4.6）、<em>Education and Information Technologies</em>（IF=7.2）、<em>Interactive Learning Environments</em>（IF=6.7）及《开放教育研究》（CSSCI）等期刊发表或录用论文 13 篇。"
-    desc_en: "13 published or accepted papers across <em>npj Digital Medicine</em> (IF=18.0, co-first), <em>Journal of Educational Computing Research</em> (ESI Highly Cited, IF=8.5), <em>Journal of Computer Assisted Learning</em> (IF=4.6), <em>Education and Information Technologies</em> (IF=7.2), <em>Interactive Learning Environments</em> (IF=6.7), and <em>Open Education Research</em> (CSSCI)."
-    link_label_zh: "浏览 13 篇完整论文"
-    link_label_en: "Browse All 13 Papers"
+    meta_zh: "17 篇论文（13 核心 + 4 普刊）· 5 篇第一 / 共一"
+    meta_en: "17 Papers (13 Core + 4 CN) · 5 First / Co-first"
+    desc_zh: "已在 <em>npj Digital Medicine</em>（IF=18.0，共同一作）、<em>Journal of Educational Computing Research</em>（ESI 高被引，IF=8.5）、<em>Journal of Computer Assisted Learning</em>（IF=4.6）、<em>Education and Information Technologies</em>（IF=7.2）、<em>Interactive Learning Environments</em>（IF=6.7）及《开放教育研究》（CSSCI）等核心期刊发表或录用论文 13 篇，另发表中文期刊论文 4 篇。"
+    desc_en: "13 published or accepted core papers across <em>npj Digital Medicine</em> (IF=18.0, co-first), <em>Journal of Educational Computing Research</em> (ESI Highly Cited, IF=8.5), <em>Journal of Computer Assisted Learning</em> (IF=4.6), <em>Education and Information Technologies</em> (IF=7.2), <em>Interactive Learning Environments</em> (IF=6.7), and <em>Open Education Research</em> (CSSCI), plus 4 peer-reviewed Chinese journal articles."
+    link_label_zh: "浏览全部 17 篇论文"
+    link_label_en: "Browse All 17 Papers"
     link_url_zh: "/works/?tab=papers"
     link_url_en: "/en/works/?tab=papers"
 
@@ -436,9 +436,10 @@ featured_honors:
     link_url_zh: "/cv/#grants"
     link_url_en: "/en/cv/#grants"
 
-# Full searchable archive (13 papers + 18 projects + 15 grants = 46 verified entries)
+# Full searchable archive (17 papers: 13 core + 4 CN journals; 18 projects; 15 grants = 50 verified entries)
 archive_papers:
   - year: "2026"
+    tier: "core"
     badge: "ILE"
     featured: true
     featured_rank: 6
@@ -452,18 +453,19 @@ archive_papers:
     lead: false
     url: ""
   - year: "2026"
+    tier: "core"
     badge: "EAIT"
     featured: true
     featured_rank: 5
-    tag_zh: "Accepted · JCR Q1 (IF 7.2)"
-    tag_en: "Accepted · JCR Q1 (IF 7.2)"
+    tag_zh: "Published · JCR Q1 (IF 7.2)"
+    tag_en: "Published · JCR Q1 (IF 7.2)"
     title: "Investigating the effectiveness and boundary conditions of generative AI scaffolding in science game-based learning"
     authors: "Gong, Y., Wang, M., Li, W., Gu, H., Peng, H., Chi, H., & Qian, Y."
-    venue: "Education and Information Technologies"
+    venue: "Education and Information Technologies, 32:3 (Online 2026)"
     focus_zh: "生成式 AI 支架 · 科学游戏化学习有效性及边界条件"
     focus_en: "GenAI Scaffolding · Effectiveness & boundary conditions in science GBL"
     lead: false
-    url: ""
+    url: "https://doi.org/10.1007/s10639-026-14188-6"
   - year: "2026"
     badge: "npj DM"
     featured: true
@@ -478,14 +480,18 @@ archive_papers:
     lead: true
     url: "https://doi.org/10.1038/s41746-026-03182-4"
   - year: "2026"
+    tier: "core"
     badge: "CSSCI"
     featured: true
     featured_rank: 4
     tag_zh: "CSSCI · 复合 IF 11.401"
     tag_en: "CSSCI · Composite IF 11.401"
     title: "智能时代，教育何为——2026 世界数字教育大会综述"
+    title_en: "What Should Education Be in the Intelligent Era? A Review of the 2026 World Digital Education Conference"
     authors: "翟雪松, 王珉锴, 程莉莉, 赵川"
+    authors_en: "Zhai, X., Wang, M., Cheng, L., & Zhao, C."
     venue: "开放教育研究, 32(3), 59-66"
+    venue_en: "Open Education Research, 32(3), 59–66 (CSSCI)"
     focus_zh: "2026 世界数字教育大会综述 · 智能时代教育转型议题"
     focus_en: "2026 World Digital Education Conference Synthesis · Open Education Research"
     lead: false
@@ -600,6 +606,74 @@ archive_papers:
     focus_en: "Digital Twin Learning System · Engineering education empirical case"
     lead: false
     url: "https://www.mdpi.com/2076-3417/14/15/6484"
+  - year: "2025"
+    tier: "general"
+    badge: "中文普刊"
+    badge_en: "CN Journal"
+    featured: false
+    tag_zh: "中文期刊 · 临床对照研究"
+    tag_en: "Chinese Journal · Clinical Study"
+    title: "听觉统合训练联合应用行为分析疗法在孤独症谱系障碍患儿中的治疗效果研究"
+    title_en: "The Effect of Auditory Integration Training Combined with Applied Behavior Analysis on Children with Autism Spectrum Disorder"
+    authors: "成莉, 李莉, 孙晓艳, 钱薇, 王珉锴"
+    authors_en: "Cheng, L., Li, L., Sun, X., Qian, W., & Wang, M."
+    venue: "护理与康复, 24(6), 12–15"
+    venue_en: "Journal of Nursing and Rehabilitation, 24(6), 12–15 (Chinese)"
+    focus_zh: "孤独症谱系障碍临床干预 · 听觉统合训练联合 ABA 行为疗法疗效研究"
+    focus_en: "Autism Spectrum Disorder · Clinical efficacy of combined AIT and ABA therapy"
+    lead: false
+    url: "https://doi.org/10.3969/j.issn.1671-9875.2025.06.003"
+  - year: "2025"
+    tier: "general"
+    badge: "中文普刊"
+    badge_en: "CN Journal"
+    featured: false
+    tag_zh: "中文期刊 · 项目式研学"
+    tag_en: "Chinese Journal · PBL Study Tour"
+    title: "挑战不可思议的任务项目式研学活动设计与实践探索"
+    title_en: "Design and Practice Exploration of Project-Based Study Tour Activities: Challenging the Impossible Task"
+    authors: "王铮, 朱敬东, 王珉锴, 俞玥"
+    authors_en: "Wang, Z., Zhu, J., Wang, M., & Yu, Y."
+    venue: "文渊, 2025(05), 487–489"
+    venue_en: "Wenyuan, 2025(05), 487–489 (Chinese)"
+    focus_zh: "中小学科学研学 · 汽车科创基地“造车梦工厂”游戏化 PBL 课程实践"
+    focus_en: "K-12 STEM Study Tour · Gamified PBL at an automotive innovation base"
+    lead: false
+    url: "https://doi.org/10.12252/j.issn.2096-6288.2025.05.163"
+  - year: "2025"
+    tier: "general"
+    badge: "中文普刊"
+    badge_en: "CN Journal"
+    featured: false
+    tag_zh: "中文期刊 · 项目化教学设计"
+    tag_en: "Chinese Journal · PBL Teaching Design"
+    title: "基于项目化学习的建筑设计基础教学设计研究"
+    title_en: "A Study on the Teaching Design of the Architectural Design Fundamentals Course Based on Project-Based Learning"
+    authors: "俞玥, 朱敬东, 王珉锴, 王铮"
+    authors_en: "Yu, Y., Zhu, J., Wang, M., & Wang, Z."
+    venue: "建筑与文化, 2025(04), 265–267"
+    venue_en: "Architecture & Culture, 2025(04), 265–267 (Chinese)"
+    focus_zh: "高校课程教学设计 · 建筑设计基础项目化学习原则与核心评价框架"
+    focus_en: "Higher Ed Curriculum · PBL principles & assessment in architectural design"
+    lead: false
+    url: "https://doi.org/10.19875/j.cnki.jzywh.2025.04.082"
+  - year: "2024"
+    tier: "general"
+    badge: "中文普刊"
+    badge_en: "CN Journal"
+    featured: false
+    tag_zh: "中文期刊 · 校园导览游戏"
+    tag_en: "Chinese Journal · Educational Game"
+    title: "面向新生入学教育的校园导览游戏设计"
+    title_en: "Design of a Campus Orientation Game for Freshman Enrollment Education"
+    authors: "顾汉杰, 孙瑜亮, 苏晓梅, 王珉锴"
+    authors_en: "Gu, H., Sun, Y., Su, X., & Wang, M."
+    venue: "中国教育技术装备, 2024(14), 44–46"
+    venue_en: "China Educational Technology & Equipment, 2024(14), 44–46 (Chinese)"
+    focus_zh: "高校新生入学教育 · 基于心流与归因理论的 RPG Maker 校园导览游戏"
+    focus_en: "Freshman Orientation · RPG Maker campus guidance game via flow theory"
+    lead: false
+    url: "https://doi.org/10.3969/j.issn.1671-489X.2024.14.044"
 
 archive_projects:
   - id: "waiting-for-an-egg"

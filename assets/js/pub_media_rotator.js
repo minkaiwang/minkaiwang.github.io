@@ -274,12 +274,16 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const pubFilterBar = document.querySelector('.pub-filter-bar');
-  const pubList = document.querySelector('.full-publication-list');
-  if (pubFilterBar && pubList) {
-    const pubItems = Array.from(pubList.querySelectorAll(':scope > li'));
+  const pubWrap = document.getElementById('full-publications');
+  if (pubFilterBar && pubWrap) {
+    const pubItems = Array.from(pubWrap.querySelectorAll('.full-publication-list > li'));
+    const pubGroups = Array.from(pubWrap.querySelectorAll('.pub-tier-group'));
     const filterButtons = Array.from(pubFilterBar.querySelectorAll('.pub-filter-btn'));
     const matchesFilter = (item, filter) => {
+      const tier = item.dataset.tier || 'core';
       if (filter === 'all') return true;
+      if (filter === 'core') return tier === 'core';
+      if (filter === 'general') return tier === 'general';
       if (filter === 'lead') return item.dataset.lead === 'true';
       return item.dataset.year === filter;
     };
@@ -296,6 +300,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         pubItems.forEach((item) => {
           item.hidden = !matchesFilter(item, filter);
+        });
+        pubGroups.forEach((grp) => {
+          const anyVis = Array.from(grp.querySelectorAll('.full-publication-list > li')).some((li) => !li.hidden);
+          grp.hidden = !anyVis;
         });
       });
     });

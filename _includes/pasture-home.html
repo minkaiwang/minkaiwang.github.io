@@ -25,7 +25,7 @@
 
       <div class="atelier-id-actions">
         <a class="editorial-pill editorial-pill--pine" href="{{ base_path }}{% if is_en %}/en/cv/{% else %}/cv/{% endif %}">{% if is_en %}Full CV{% else %}完整简历{% endif %}</a>
-        <a class="editorial-pill" href="{{ base_path }}/files/Minkai_Wang_Resume_CN.pdf?v=20261222b" download><i class="fas fa-download" aria-hidden="true"></i>{% if is_en %}2-Page PDF{% else %}2 页 PDF{% endif %}</a>
+        <a class="editorial-pill" href="{{ base_path }}/files/Minkai_Wang_Resume_CN.pdf?v=20261222c" download><i class="fas fa-download" aria-hidden="true"></i>{% if is_en %}2-Page PDF{% else %}2 页 PDF{% endif %}</a>
         <a class="editorial-pill editorial-pill--warm" href="{{ base_path }}{% if is_en %}/en/collaborate/{% else %}/collaborate/{% endif %}">{% if is_en %}Collab{% else %}产品与合作{% endif %}</a>
         <button type="button" class="editorial-icon-btn" data-open-dialog="share-modal" aria-label="{% if is_en %}Contact and share{% else %}联系与分享{% endif %}" title="{% if is_en %}Contact & Share{% else %}联系与分享{% endif %}"><i class="fas fa-envelope" aria-hidden="true"></i></button>
       </div>
@@ -108,7 +108,7 @@
 
       <nav class="ledger-hairline" aria-label="{% if is_en %}Key academic metrics{% else %}核心学术与创作指标{% endif %}">
         <a class="ledger-stat" href="#home-papers">
-          <strong>13</strong>
+          <strong>17</strong>
           <span>{% if is_en %}Papers{% else %}学术论文{% endif %}</span>
         </a>
         <a class="ledger-stat" href="#home-works">
@@ -136,15 +136,16 @@
         <span class="section-num">01</span>
         <div>
           <h2 class="section-heading" id="home-papers-heading">{% if is_en %}Publications{% else %}学术论文{% endif %}</h2>
-          <p class="section-note">{% if is_en %}13 published or accepted papers across <em>npj Digital Medicine</em>, <em>JECR</em>, <em>JCAL</em>, <em>EAIT</em>, <em>ILE</em>, CSSCI, and <em>Entertainment Computing</em>.{% else %}发表与录用 13 篇（含 ESI 高被引、<em>npj Digital Medicine</em> 共一与 5 篇一作/共一）。{% endif %}</p>
+          <p class="section-note">{% if is_en %}13 SCI/SSCI/CSSCI core papers (<em>npj Digital Medicine</em>, <em>JECR</em>, <em>JCAL</em>, <em>EAIT</em>, <em>ILE</em>) + 4 peer-reviewed Chinese journal articles.{% else %}发表与录用 17 篇（SCI/SSCI/CSSCI 核心 13 篇 + 中文普刊 4 篇，含 ESI 高被引与 <em>npj Digital Medicine</em> 共一）。{% endif %}</p>
         </div>
       </div>
       <div class="section-bar__right">
         <div class="filter-pills" role="tablist" aria-label="{% if is_en %}Filter publications{% else %}筛选学术论文{% endif %}">
           <button type="button" class="filter-pill is-active" role="tab" data-paper-filter="featured" aria-selected="true">{% if is_en %}Selected{% else %}精选代表{% endif %} <span>6</span></button>
+          <button type="button" class="filter-pill" role="tab" data-paper-filter="core" aria-selected="false">{% if is_en %}Core{% else %}核心期刊{% endif %} <span>13</span></button>
           <button type="button" class="filter-pill" role="tab" data-paper-filter="lead" aria-selected="false">{% if is_en %}First / Co-first{% else %}第一/共一{% endif %} <span>5</span></button>
-          <button type="button" class="filter-pill" role="tab" data-paper-filter="2026" aria-selected="false">2026 <span>6</span></button>
-          <button type="button" class="filter-pill" role="tab" data-paper-filter="all" aria-selected="false">{% if is_en %}All{% else %}全部{% endif %} <span>13</span></button>
+          <button type="button" class="filter-pill" role="tab" data-paper-filter="general" aria-selected="false">{% if is_en %}CN Journals{% else %}中文普刊{% endif %} <span>4</span></button>
+          <button type="button" class="filter-pill" role="tab" data-paper-filter="all" aria-selected="false">{% if is_en %}All{% else %}全部{% endif %} <span>17</span></button>
         </div>
         <a class="section-more" href="{{ base_path }}{% if is_en %}/en/cv/#publications{% else %}/cv/#publications{% endif %}">{% if is_en %}CV View →{% else %}完整简历视图 →{% endif %}</a>
       </div>
@@ -154,28 +155,38 @@
       {%- for rank in (1..6) %}
         {%- for paper in hub.archive_papers %}
           {%- if paper.featured_rank == rank %}
+      {%- assign p_tier = paper.tier | default: "core" %}
+      {%- assign p_badge = paper.badge %}
+      {%- if is_en and paper.badge_en %}{% assign p_badge = paper.badge_en %}{% endif %}
+      {%- assign p_title = paper.title %}
+      {%- if is_en and paper.title_en %}{% assign p_title = paper.title_en %}{% endif %}
+      {%- assign p_authors = paper.authors %}
+      {%- if is_en and paper.authors_en %}{% assign p_authors = paper.authors_en %}{% endif %}
+      {%- assign p_venue = paper.venue %}
+      {%- if is_en and paper.venue_en %}{% assign p_venue = paper.venue_en %}{% endif %}
       <li class="paper-entry"
           data-featured="true"
           data-featured-rank="{{ paper.featured_rank }}"
           data-chrono-idx="{{ forloop.index0 }}"
+          data-tier="{{ p_tier }}"
           data-lead="{{ paper.lead }}"
           data-year="{{ paper.year }}">
         <div class="paper-entry__badges">
-          <span class="venue-chip{% if paper.lead %} is-lead{% endif %}">{{ paper.badge }}</span>
+          <span class="venue-chip{% if paper.lead %} is-lead{% elsif p_tier == 'general' %} is-general{% endif %}">{{ p_badge }}</span>
           <span class="paper-entry__year">{{ paper.year }}</span>
         </div>
 
         <div class="paper-entry__body">
           <h3 class="paper-entry__title">
             {%- if paper.url != "" -%}
-            <a href="{{ paper.url }}" target="_blank" rel="noopener">{{ paper.title }}</a>
+            <a href="{{ paper.url }}" target="_blank" rel="noopener">{{ p_title }}</a>
             {%- else -%}
-            {{ paper.title }}
+            {{ p_title }}
             {%- endif -%}
           </h3>
           <p class="paper-entry__authors">
-            {{- paper.authors | replace: "Wang, M.†", "<strong>Wang, M.†</strong>" | replace: "Wang, M.", "<strong>Wang, M.</strong>" | replace: "王珉锴", "<strong>王珉锴</strong>" -}}
-            &nbsp;·&nbsp;<em>{{ paper.venue }}</em>
+            {{- p_authors | replace: "Wang, M.†", "<strong>Wang, M.†</strong>" | replace: "Wang, M.", "<strong>Wang, M.</strong>" | replace: "王珉锴", "<strong>王珉锴</strong>" -}}
+            &nbsp;·&nbsp;<em>{{ p_venue }}</em>
           </p>
           <div class="paper-entry__meta">
             <span class="impact-tag{% if paper.tag_zh contains 'ESI' or paper.tag_zh contains '18.0' %} is-highlight{% elsif paper.tag_zh contains 'Accepted' %} is-accepted{% endif %}">{% if is_en %}{{ paper.tag_en }}{% else %}{{ paper.tag_zh }}{% endif %}</span>
@@ -196,29 +207,39 @@
       {%- endfor %}
       {%- for paper in hub.archive_papers %}
         {%- unless paper.featured %}
+      {%- assign p_tier = paper.tier | default: "core" %}
+      {%- assign p_badge = paper.badge %}
+      {%- if is_en and paper.badge_en %}{% assign p_badge = paper.badge_en %}{% endif %}
+      {%- assign p_title = paper.title %}
+      {%- if is_en and paper.title_en %}{% assign p_title = paper.title_en %}{% endif %}
+      {%- assign p_authors = paper.authors %}
+      {%- if is_en and paper.authors_en %}{% assign p_authors = paper.authors_en %}{% endif %}
+      {%- assign p_venue = paper.venue %}
+      {%- if is_en and paper.venue_en %}{% assign p_venue = paper.venue_en %}{% endif %}
       <li class="paper-entry"
           data-featured="false"
           data-featured-rank="99"
           data-chrono-idx="{{ forloop.index0 }}"
+          data-tier="{{ p_tier }}"
           data-lead="{{ paper.lead }}"
           data-year="{{ paper.year }}"
           hidden>
         <div class="paper-entry__badges">
-          <span class="venue-chip{% if paper.lead %} is-lead{% endif %}">{{ paper.badge }}</span>
+          <span class="venue-chip{% if paper.lead %} is-lead{% elsif p_tier == 'general' %} is-general{% endif %}">{{ p_badge }}</span>
           <span class="paper-entry__year">{{ paper.year }}</span>
         </div>
 
         <div class="paper-entry__body">
           <h3 class="paper-entry__title">
             {%- if paper.url != "" -%}
-            <a href="{{ paper.url }}" target="_blank" rel="noopener">{{ paper.title }}</a>
+            <a href="{{ paper.url }}" target="_blank" rel="noopener">{{ p_title }}</a>
             {%- else -%}
-            {{ paper.title }}
+            {{ p_title }}
             {%- endif -%}
           </h3>
           <p class="paper-entry__authors">
-            {{- paper.authors | replace: "Wang, M.†", "<strong>Wang, M.†</strong>" | replace: "Wang, M.", "<strong>Wang, M.</strong>" | replace: "王珉锴", "<strong>王珉锴</strong>" -}}
-            &nbsp;·&nbsp;<em>{{ paper.venue }}</em>
+            {{- p_authors | replace: "Wang, M.†", "<strong>Wang, M.†</strong>" | replace: "Wang, M.", "<strong>Wang, M.</strong>" | replace: "王珉锴", "<strong>王珉锴</strong>" -}}
+            &nbsp;·&nbsp;<em>{{ p_venue }}</em>
           </p>
           <div class="paper-entry__meta">
             <span class="impact-tag{% if paper.tag_zh contains 'ESI' or paper.tag_zh contains '18.0' %} is-highlight{% elsif paper.tag_zh contains 'Accepted' %} is-accepted{% endif %}">{% if is_en %}{{ paper.tag_en }}{% else %}{{ paper.tag_zh }}{% endif %}</span>
@@ -338,7 +359,7 @@
             <div class="pulse-chart__meta">
               <strong class="pulse-chart__total">{% if is_en %}Output Pulse · 2020–2026{% else %}学术与创作产出脉冲 · 2020–2026{% endif %}</strong>
               <span class="pulse-chart__legend">
-                <span class="legend-item legend-item--pine"><i></i>{% if is_en %}Papers &amp; Grants (28){% else %}论文与课题 (28){% endif %}</span>
+                <span class="legend-item legend-item--pine"><i></i>{% if is_en %}Papers &amp; Grants (32){% else %}论文与课题 (32){% endif %}</span>
                 <span class="legend-item legend-item--gold"><i></i>{% if is_en %}Works (18){% else %}作品与平台 (18){% endif %}</span>
               </span>
             </div>
@@ -418,10 +439,10 @@
   </div>
   {% if is_en %}
   <p class="paper-modal__text">Focusing on game-based learning, adaptive games, AI in education, and player experience. Currently an R&amp;D Engineer at the ZJU Smart Oasis–NetDragon International Joint R&amp;D Center for Esports Education and an External Expert at the Zhejiang-Netherlands Joint Lab on Digital Oral Medicine.</p>
-  <p class="paper-modal__text">Published 13 papers in <em>npj Digital Medicine</em>, <em>JCAL</em>, <em>JECR</em>, <em>EAIT</em>, <em>ILE</em>, etc.; Editorial Board Member of <em>JGTI</em> and peer reviewer for 31 international journals. Indie creator of Steam's <em>Waiting for an Egg</em> and leader of the WeChat Official Account “Digital Game-Based Learning Research”.</p>
+  <p class="paper-modal__text">Published 17 papers (13 SCI/SSCI/CSSCI core papers in <em>npj Digital Medicine</em>, <em>JCAL</em>, <em>JECR</em>, <em>EAIT</em>, <em>ILE</em>, etc., plus 4 Chinese journal articles); Editorial Board Member of <em>JGTI</em> and peer reviewer for 31 international journals. Indie creator of Steam's <em>Waiting for an Egg</em> and leader of the WeChat Official Account “Digital Game-Based Learning Research”.</p>
   <div class="paper-modal__links">
     <a href="/en/cv/">Full Academic CV ↗</a>
-    <a href="/files/Minkai_Wang_Resume_CN.pdf?v=20261222b" download>2-Page PDF ↗</a>
+    <a href="/files/Minkai_Wang_Resume_CN.pdf?v=20261222c" download>2-Page PDF ↗</a>
     <a href="https://scholar.google.com/citations?user=_X67FBoAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>
     <a href="https://orcid.org/0009-0003-9591-1076" target="_blank" rel="noopener">ORCID ↗</a>
     <a href="https://github.com/minkaiwang" target="_blank" rel="noopener">GitHub ↗</a>
@@ -429,10 +450,10 @@
   </div>
   {% else %}
   <p class="paper-modal__text">聚焦游戏化学习、自适应游戏、人工智能教育应用与玩家体验研究。现任浙江大学长三角智慧绿洲—网龙电竞国际教育联合研发中心研发工程师，并受聘为浙江-荷兰口腔疾病数字化诊疗联合实验室外聘专家。</p>
-  <p class="paper-modal__text">已在 <em>npj Digital Medicine</em>、<em>JCAL</em>、<em>JECR</em>、<em>EAIT</em>、<em>ILE</em> 等期刊发表或录用论文 13 篇；担任 <em>JGTI</em> 编委，为 31 本国际期刊承担审稿；独立开发 Steam 桌面游戏《等一个蛋》并运营微信公众号“数字游戏学习研究”。</p>
+  <p class="paper-modal__text">已在 <em>npj Digital Medicine</em>、<em>JCAL</em>、<em>JECR</em>、<em>EAIT</em>、<em>ILE</em> 等核心期刊发表或录用论文 13 篇（另发表中文期刊论文 4 篇）；担任 <em>JGTI</em> 编委，为 31 本国际期刊承担审稿；独立开发 Steam 桌面游戏《等一个蛋》并运营微信公众号“数字游戏学习研究”。</p>
   <div class="paper-modal__links">
     <a href="/cv/">完整学术简历 ↗</a>
-    <a href="/files/Minkai_Wang_Resume_CN.pdf?v=20261222b" download>2 页 PDF 简历 ↗</a>
+    <a href="/files/Minkai_Wang_Resume_CN.pdf?v=20261222c" download>2 页 PDF 简历 ↗</a>
     <a href="https://scholar.google.com/citations?user=_X67FBoAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>
     <a href="https://orcid.org/0009-0003-9591-1076" target="_blank" rel="noopener">ORCID ↗</a>
     <a href="https://github.com/minkaiwang" target="_blank" rel="noopener">GitHub ↗</a>

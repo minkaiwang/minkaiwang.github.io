@@ -8,7 +8,7 @@
     <div class="works-header__left">
       <p class="flow-eyebrow">{% if is_en %}COMPLETE INDEX · {{ total_items }} ENTRIES{% else %}全量检索档案 · 共 {{ total_items }} 项{% endif %}</p>
       <h1 class="flow-title">{% if is_en %}Works &amp; Publications{% else %}作品与论文档案{% endif %}</h1>
-      <p class="flow-desc">{% if is_en %}All 13 academic papers, 18 software/game works, and 15 research grants—filter by category or search instantaneously.{% else %}汇集全部 13 篇学术论文、18 项软件与游戏作品、15 项科研项目，支持实时关键词检索与分类筛选。{% endif %}</p>
+      <p class="flow-desc">{% if is_en %}All 17 academic papers (13 core + 4 Chinese journals), 18 software/game works, and 15 research grants—filter by category or search instantaneously.{% else %}汇集全部 17 篇学术论文（13 篇核心 + 4 篇中文普刊）、18 项软件与游戏作品、15 项科研项目，支持实时关键词检索与分类筛选。{% endif %}</p>
     </div>
     <div class="works-search-box">
       <i class="fas fa-search" aria-hidden="true"></i>
@@ -44,6 +44,15 @@
     {%- endfor %}
 
     {%- for paper in hub.archive_papers %}
+    {%- assign p_tier = paper.tier | default: "core" %}
+    {%- assign p_badge = paper.badge %}
+    {%- if is_en and paper.badge_en %}{% assign p_badge = paper.badge_en %}{% endif %}
+    {%- assign p_title = paper.title %}
+    {%- if is_en and paper.title_en %}{% assign p_title = paper.title_en %}{% endif %}
+    {%- assign p_authors = paper.authors %}
+    {%- if is_en and paper.authors_en %}{% assign p_authors = paper.authors_en %}{% endif %}
+    {%- assign p_venue = paper.venue %}
+    {%- if is_en and paper.venue_en %}{% assign p_venue = paper.venue_en %}{% endif %}
     {%- if paper.url != "" -%}
       {%- assign p_href = paper.url -%}
       {%- assign p_ext = true -%}
@@ -52,12 +61,12 @@
       {%- if is_en %}{% assign p_href = base_path | append: "/en/cv/#publications" %}{% endif -%}
       {%- assign p_ext = false -%}
     {%- endif -%}
-    <li class="works-row works-row--paper" data-kind="papers" data-search="{{ paper.year }} {{ paper.badge }} {{ paper.title }} {{ paper.authors }} {{ paper.venue }} {{ paper.tag_zh }} {{ paper.tag_en }} {{ paper.focus_zh }} {{ paper.focus_en }}">
+    <li class="works-row works-row--paper" data-kind="papers" data-search="{{ paper.year }} {{ p_badge }} {{ paper.badge }} {{ paper.title }} {{ paper.title_en }} {{ paper.authors }} {{ paper.authors_en }} {{ paper.venue }} {{ paper.venue_en }} {{ paper.tag_zh }} {{ paper.tag_en }} {{ paper.focus_zh }} {{ paper.focus_en }}">
       <span class="works-row__year">{{ paper.year }}</span>
-      <span class="works-row__badge{% if paper.lead %} is-lead{% endif %}">{{ paper.badge }}</span>
+      <span class="works-row__badge{% if paper.lead %} is-lead{% elsif p_tier == 'general' %} is-general{% endif %}">{{ p_badge }}</span>
       <div class="works-row__main">
-        <a class="works-row__title" href="{{ p_href }}"{% if p_ext %} target="_blank" rel="noopener"{% endif %}>{{ paper.title }}</a>
-        <p class="works-row__sub">{{ paper.authors | replace: "Wang, M.†", "<strong>Wang, M.†</strong>" | replace: "Wang, M.", "<strong>Wang, M.</strong>" | replace: "王珉锴", "<strong>王珉锴</strong>" }} · <em>{{ paper.venue }}</em></p>
+        <a class="works-row__title" href="{{ p_href }}"{% if p_ext %} target="_blank" rel="noopener"{% endif %}>{{ p_title }}</a>
+        <p class="works-row__sub">{{ p_authors | replace: "Wang, M.†", "<strong>Wang, M.†</strong>" | replace: "Wang, M.", "<strong>Wang, M.</strong>" | replace: "王珉锴", "<strong>王珉锴</strong>" }} · <em>{{ p_venue }}</em></p>
       </div>
       <span class="works-row__cat">{% if is_en %}{{ paper.tag_en }}{% else %}{{ paper.tag_zh }}{% endif %}</span>
       <a class="works-row__go" href="{{ p_href }}"{% if p_ext %} target="_blank" rel="noopener"{% endif %} aria-label="{% if is_en %}Open paper{% else %}查看论文{% endif %}">{% if p_ext %}↗{% else %}→{% endif %}</a>
