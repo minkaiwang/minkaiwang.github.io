@@ -1,0 +1,34 @@
+@font-face{font-family:"Studio Icons Solid";font-style:normal;font-weight:900;font-display:swap;src:url("../fonts/studio-icons-solid.woff2") format("woff2");}
+@font-face{font-family:"Studio Icons Brands";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/studio-icons-brands.woff2") format("woff2");}
+.fas,.fab{-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing:antialiased;display:inline-block;font-style:normal;font-variant:normal;line-height:1;text-rendering:auto;}
+.fas{font-family:"Studio Icons Solid";font-weight:900;}
+.fab{font-family:"Studio Icons Brands";font-weight:400;}
+.fa-arrow-left::before{content:"\f060";}
+.fa-arrow-right::before{content:"\f061";}
+.fa-award::before{content:"\f559";}
+.fa-chevron-right::before{content:"\f054";}
+.fa-copy::before{content:"\f0c5";}
+.fa-download::before{content:"\f019";}
+.fa-envelope::before{content:"\f0e0";}
+.fa-graduation-cap::before{content:"\f19d";}
+.fa-handshake::before{content:"\f2b5";}
+.fa-id-card::before{content:"\f2c2";}
+.fa-language::before{content:"\f1ab";}
+.fa-layer-group::before{content:"\f5fd";}
+.fa-leaf::before{content:"\f06c";}
+.fa-link::before{content:"\f0c1";}
+.fa-moon::before{content:"\f186";}
+.fa-music::before{content:"\f001";}
+.fa-pause::before{content:"\f04c";}
+.fa-play::before{content:"\f04b";}
+.fa-rotate-right::before{content:"\f2f9";}
+.fa-route::before{content:"\f4d7";}
+.fa-search::before{content:"\f002";}
+.fa-shoe-prints::before{content:"\f54b";}
+.fa-sliders::before{content:"\f1de";}
+.fa-sun::before{content:"\f185";}
+.fa-volume-high::before{content:"\f028";}
+.fa-volume-low::before{content:"\f027";}
+.fa-volume-xmark::before{content:"\f6a9";}
+.fa-xmark::before{content:"\f00d";}
+.fa-github::before{content:"\f09b";}

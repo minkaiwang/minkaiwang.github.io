@@ -685,11 +685,33 @@
       const panoFxCanvas = document.getElementById("panorama-fx-canvas");
       let heroQuoteIdx = 0;
 
-      // Preload all 5 milestone plates
-      milestones.forEach((m) => {
+      // Resolve mobile-sized WebP (~45 KB) on narrow viewports & lazy-prefetch only 1 slide ahead after load!
+      const prefetchedUrls = new Set();
+      function resolveMsImg(ms, isNight) {
+        if (!ms) return "";
+        if (isNight && ms.image_night) return ms.image_night;
+        const src = ms.image || "";
+        if (window.innerWidth <= 720 && src.indexOf("/images/milestone-") === 0 && src.endsWith(".webp")) {
+          return src.replace(/\.webp$/, "-m.webp");
+        }
+        return src;
+      }
+      function prefetchSlide(idx) {
+        const total = milestones.length;
+        if (!total) return;
+        const m = milestones[((idx % total) + total) % total];
+        const url = resolveMsImg(m, document.documentElement.dataset.theme === "night");
+        if (!url || prefetchedUrls.has(url)) return;
+        prefetchedUrls.add(url);
         const pre = new Image();
-        pre.src = m.image;
-      });
+        pre.decoding = "async";
+        pre.src = url;
+      }
+      const scheduleNextPrefetch = () => {
+        window.setTimeout(() => prefetchSlide(activeMs + 1), 2800);
+      };
+      if (document.readyState === "complete") scheduleNextPrefetch();
+      else window.addEventListener("load", scheduleNextPrefetch, { once: true });
 
       function spawnHeroChickBurst() {
         if (!heroChickFx || !isMotionActive()) return;
@@ -715,7 +737,7 @@
           window.setTimeout(() => heroChickBtn.classList.remove("is-hopping"), 540);
           const ms = milestones[activeMs];
           if (ms && heroChickTip) {
-            const qs = isEn ? ms.quotes_en : ms.quotes_zh;
+            const qs = ms.quotes || (isEn ? ms.quotes_en : ms.quotes_zh);
             if (qs && qs.length) {
               heroQuoteIdx = (heroQuoteIdx + 1) % qs.length;
               heroChickTip.textContent = qs[heroQuoteIdx];
@@ -865,7 +887,7 @@
           heroChickSprite.style.backgroundImage = `url('${ms.chick_sprite}')`;
         }
         if (heroChickTip) {
-          heroChickTip.textContent = isEn ? ms.chick_name_en : ms.chick_name_zh;
+          heroChickTip.textContent = ms.chick_name || (isEn ? ms.chick_name_en : ms.chick_name_zh);
         }
 
         stampTabs.forEach((btn) => {
@@ -875,13 +897,15 @@
         });
 
         const chapterHref = (isEn ? "/en/journey/#chapter-" : "/journey/#chapter-") + ms.year;
+        const msTitle = ms.title || (isEn ? ms.title_en : ms.title_zh);
+        const msPlace = ms.place || (isEn ? ms.place_en : ms.place_zh);
         if (yearEl) {
           yearEl.textContent = ms.year;
           if (yearEl.tagName === "A") yearEl.setAttribute("href", chapterHref);
         }
         if (journeyLinkEl) journeyLinkEl.setAttribute("href", chapterHref);
-        if (titleEl) titleEl.textContent = isEn ? ms.title_en : ms.title_zh;
-        if (placeEl) placeEl.textContent = isEn ? ms.place_en : ms.place_zh;
+        if (titleEl) titleEl.textContent = msTitle;
+        if (placeEl) placeEl.textContent = msPlace;
 
         if (plateName && animate && changed) {
           plateName.classList.remove("is-entering");
@@ -890,7 +914,7 @@
         }
 
         const isNight = document.documentElement.dataset.theme === "night";
-        const displayImg = (isNight && ms.image_night) ? ms.image_night : ms.image;
+        const displayImg = resolveMsImg(ms, isNight);
 
         if (imgA && imgB && layers) {
           if (unfoldTimer) {
@@ -901,7 +925,7 @@
             const cur = frontSlot === "a" ? imgA : imgB;
             const other = frontSlot === "a" ? imgB : imgA;
             cur.src = displayImg;
-            cur.alt = ms.year + " " + (isEn ? ms.title_en : ms.title_zh);
+            cur.alt = ms.year + " " + msTitle;
             cur.className = "yearbook__img is-current";
             other.className = "yearbook__img is-standby";
           } else {
@@ -909,7 +933,7 @@
             const incoming = frontSlot === "a" ? imgB : imgA;
             const outgoing = frontSlot === "a" ? imgA : imgB;
             incoming.src = displayImg;
-            incoming.alt = ms.year + " " + (isEn ? ms.title_en : ms.title_zh);
+            incoming.alt = ms.year + " " + msTitle;
 
             incoming.className = "yearbook__img is-standby";
             void incoming.offsetWidth;
@@ -924,6 +948,8 @@
             }, 630);
           }
         }
+        // Softly prefetch only the single upcoming slide in background
+        window.setTimeout(() => prefetchSlide(activeMs + 1), 900);
 
         if (typeof syncPanoramaAtmosphere === "function") {
           syncPanoramaAtmosphere();
@@ -1075,7 +1101,7 @@
           dotGold.setAttribute("cy", ptG[1].toFixed(1));
         }
         if (readoutEl) {
-          readoutEl.textContent = isEn ? row.summary_en : row.summary_zh;
+          readoutEl.textContent = row.summary || (isEn ? row.summary_en : row.summary_zh);
         }
         if (pulseRange) pulseRange.value = String(pulseIdx);
       }
@@ -1217,16 +1243,16 @@
         btn.addEventListener("click", () => {
           const p = prodMap.get(btn.dataset.productId);
           if (!p || !detailModal || !detailContent) return;
-          const name = isEn ? p.name_en : p.name_zh;
-          const cat = isEn ? (p.cat_en || p.tier_en) : (p.cat_zh || p.tier_zh);
-          const status = isEn ? (p.status_en || p.tier_en) : (p.status_zh || p.tier_zh);
-          const desc = isEn ? (p.full_desc_en || p.desc_en) : (p.full_desc_zh || p.desc_zh);
+          const name = p.name || (isEn ? p.name_en : p.name_zh);
+          const cat = p.cat || (isEn ? (p.cat_en || p.tier_en) : (p.cat_zh || p.tier_zh));
+          const status = p.status || (isEn ? (p.status_en || p.tier_en) : (p.status_zh || p.tier_zh));
+          const desc = p.desc || (isEn ? (p.full_desc_en || p.desc_en) : (p.full_desc_zh || p.desc_zh));
           const imgSrc = p.image || p.thumb;
-          let pUrl = (isEn && (p.primary_url_en || p.url_en)) ? (p.primary_url_en || p.url_en) : (p.primary_url || p.url);
+          let pUrl = p.url || ((isEn && (p.primary_url_en || p.url_en)) ? (p.primary_url_en || p.url_en) : (p.primary_url || p.url));
           if (isEn && pUrl && pUrl.startsWith("/cv/")) pUrl = pUrl.replace("/cv/", "/en/cv/");
-          const pLbl = isEn ? (p.primary_label_en || "Open") : (p.primary_label_zh || "前往查看");
-          const sUrl = isEn ? p.secondary_url_en : p.secondary_url_zh;
-          const sLbl = isEn ? p.secondary_label_en : p.secondary_label_zh;
+          const pLbl = p.primary_label || (isEn ? (p.primary_label_en || "Open") : (p.primary_label_zh || "前往查看"));
+          const sUrl = p.secondary_url || (isEn ? p.secondary_url_en : p.secondary_url_zh);
+          const sLbl = p.secondary_label || (isEn ? p.secondary_label_en : p.secondary_label_zh);
           const isExtP = pUrl && pUrl.startsWith("http");
           const isExtS = sUrl && sUrl.startsWith("http");
           const allUrl = isEn ? "/en/works/?tab=projects" : "/works/?tab=projects";
@@ -1251,11 +1277,11 @@
         btn.addEventListener("click", () => {
           const h = honorMap.get(btn.dataset.honorId);
           if (!h || !detailModal || !detailContent) return;
-          const title = isEn ? h.title_en : h.title_zh;
-          const meta = isEn ? h.meta_en : h.meta_zh;
-          const desc = isEn ? h.desc_en : h.desc_zh;
-          const lUrl = isEn ? h.link_url_en : h.link_url_zh;
-          const lLbl = isEn ? h.link_label_en : h.link_label_zh;
+          const title = h.title || (isEn ? h.title_en : h.title_zh);
+          const meta = h.meta || (isEn ? h.meta_en : h.meta_zh);
+          const desc = h.desc || (isEn ? h.desc_en : h.desc_zh);
+          const lUrl = h.link_url || (isEn ? h.link_url_en : h.link_url_zh);
+          const lLbl = h.link_label || (isEn ? h.link_label_en : h.link_label_zh);
           detailContent.innerHTML =
             `<p class="paper-modal__kicker">${escHtml(meta)}</p>` +
             `<h2 id="detail-modal-title">${safeRichHtml(title)}</h2>` +

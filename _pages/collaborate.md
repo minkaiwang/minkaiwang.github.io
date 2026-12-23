@@ -187,7 +187,7 @@ stylesheets:
   </div>
 </section>
 
-<script src="/assets/js/research-controls.js?v=20261222g" defer></script>
+<script src="/assets/js/research-controls.js?v=20261222i" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   var nav = document.querySelector(".research-nav");

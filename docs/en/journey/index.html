@@ -116,7 +116,7 @@
 </script>
 
 <!-- For all browsers -->
-<link rel="stylesheet" href="/assets/css/main.css">
+
 
 
 <meta http-equiv="cleartype" content="on">
@@ -128,7 +128,7 @@
 
 <link rel="icon" href="/images/egg-icon-v23.png">
 <meta name="theme-color" content="#faf7ed">
-<link rel="stylesheet" href="/assets/css/academicons.css">
+
 
 
   <link rel="alternate" hreflang="zh-CN" href="https://minkaiwang.github.io/journey/">
@@ -138,7 +138,8 @@
 
 <!-- end custom head snippets -->
 
-    <link rel="stylesheet" href="/assets/css/pasture-studio.css?v=20261222h">
+    <link rel="stylesheet" href="/assets/css/studio-icons.css?v=20261222i">
+    <link rel="stylesheet" href="/assets/css/pasture-studio.css?v=20261222i">
   </head>
   <body class="studio-body">
     <canvas class="margin-ambient-canvas" id="margin-ambient-canvas" aria-hidden="true"></canvas>
@@ -203,7 +204,7 @@
         </div>
       </div>
     </details>
-    <audio id="background-music" src="/assets/audio/pasture-morning.mp3" loop preload="metadata"></audio>
+    <audio id="background-music" src="/assets/audio/pasture-morning.mp3" loop preload="none"></audio>
   </div>
 </div>
 
@@ -251,7 +252,7 @@
 
         <figure class="story-art">
           <div class="story-art__mask">
-            <img src="/images/egg-hero-desktop-v23.webp" data-day-src="/images/egg-hero-desktop-v23.webp" data-night-src="/images/egg-hero-night-v23.webp" alt="2026 Zhejiang University &amp; Academic Pasture" width="1440" height="810" loading="eager" decoding="async" />
+            <img src="/images/egg-hero-desktop-v23.webp" data-day-src="/images/egg-hero-desktop-v23.webp" data-night-src="/images/egg-hero-night-v23.webp" alt="2026 Zhejiang University &amp; Academic Pasture" width="1440" height="810" loading="eager" fetchpriority="high" decoding="async" />
             <canvas class="plate-fx-canvas" data-season="meadow" aria-hidden="true"></canvas>
           </div>
         </figure>
@@ -274,7 +275,7 @@
 
         <figure class="story-art">
           <div class="story-art__mask">
-            <img src="/images/milestone-2025-canal.webp" alt="2025 Grand Canal Dusk &amp; Research Breakthrough" width="1440" height="810" loading="eager" decoding="async" />
+            <img src="/images/milestone-2025-canal.webp" srcset="/images/milestone-2025-canal-m.webp 800w, /images/milestone-2025-canal.webp 1440w" sizes="(max-width: 860px) 94vw, 48vw" alt="2025 Grand Canal Dusk &amp; Research Breakthrough" width="1440" height="810" loading="lazy" decoding="async" />
             <canvas class="plate-fx-canvas" data-season="canal" aria-hidden="true"></canvas>
           </div>
         </figure>
@@ -297,7 +298,7 @@
 
         <figure class="story-art">
           <div class="story-art__mask">
-            <img src="/images/milestone-2023-lab.webp" alt="2023 Bamboo Hills &amp; AI Game Research" width="1440" height="810" loading="eager" decoding="async" />
+            <img src="/images/milestone-2023-lab.webp" srcset="/images/milestone-2023-lab-m.webp 800w, /images/milestone-2023-lab.webp 1440w" sizes="(max-width: 860px) 94vw, 48vw" alt="2023 Bamboo Hills &amp; AI Game Research" width="1440" height="810" loading="lazy" decoding="async" />
             <canvas class="plate-fx-canvas" data-season="bamboo" aria-hidden="true"></canvas>
           </div>
         </figure>
@@ -319,7 +320,7 @@
 
         <figure class="story-art">
           <div class="story-art__mask">
-            <img src="/images/milestone-2021-campus.webp" alt="2021 Spring Campus &amp; First Indie Games" width="1440" height="810" loading="eager" decoding="async" />
+            <img src="/images/milestone-2021-campus.webp" srcset="/images/milestone-2021-campus-m.webp 800w, /images/milestone-2021-campus.webp 1440w" sizes="(max-width: 860px) 94vw, 48vw" alt="2021 Spring Campus &amp; First Indie Games" width="1440" height="810" loading="lazy" decoding="async" />
             <canvas class="plate-fx-canvas" data-season="sakura" aria-hidden="true"></canvas>
           </div>
         </figure>
@@ -341,7 +342,7 @@
 
         <figure class="story-art">
           <div class="story-art__mask">
-            <img src="/images/milestone-2018-stars.webp" alt="2018 Starry Outpost &amp; Youthful Discipline" width="1440" height="810" loading="eager" decoding="async" />
+            <img src="/images/milestone-2018-stars.webp" srcset="/images/milestone-2018-stars-m.webp 800w, /images/milestone-2018-stars.webp 1440w" sizes="(max-width: 860px) 94vw, 48vw" alt="2018 Starry Outpost &amp; Youthful Discipline" width="1440" height="810" loading="lazy" decoding="async" />
             <canvas class="plate-fx-canvas" data-season="stars" aria-hidden="true"></canvas>
           </div>
         </figure>
@@ -409,8 +410,8 @@
       </div>
     </footer>
 
-    <script src="/assets/js/research-controls.js?v=20261222g" defer></script>
-    <script src="/assets/js/pasture-studio.js?v=20261222h" defer></script>
+    <script src="/assets/js/research-controls.js?v=20261222i" defer></script>
+    <script src="/assets/js/pasture-studio.js?v=20261222i" defer></script>
     
   </body>
 </html>

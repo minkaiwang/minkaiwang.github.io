@@ -4,7 +4,9 @@
 
 <link rel="icon" href="{{ base_path }}/images/egg-icon-v23.png">
 <meta name="theme-color" content="#faf7ed">
+{% unless page.layout == 'studio' %}
 <link rel="stylesheet" href="{{ base_path }}/assets/css/academicons.css">
+{% endunless %}
 
 {% if page.permalink == "/" or page.permalink == "/en/" %}
   <link rel="preload" as="image" href="{{ base_path }}/images/egg-hero-desktop-v23.webp">

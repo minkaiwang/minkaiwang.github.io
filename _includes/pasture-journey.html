@@ -48,7 +48,9 @@
 
         <figure class="story-art">
           <div class="story-art__mask">
-            <img src="{{ base_path }}{{ ms.image }}"{% if ms.image_night %} data-day-src="{{ base_path }}{{ ms.image }}" data-night-src="{{ base_path }}{{ ms.image_night }}"{% endif %} alt="{% if is_en %}{{ ms.year }} {{ ms.title_en }}{% else %}{{ ms.year }} {{ ms.title_zh }}{% endif %}" width="1440" height="810" loading="eager" decoding="async">
+            {%- assign mobile_img = "" %}
+            {%- if ms.image contains '/images/milestone-' %}{% assign mobile_img = ms.image | replace: '.webp', '-m.webp' %}{% endif %}
+            <img src="{{ base_path }}{{ ms.image }}"{% if mobile_img != "" %} srcset="{{ base_path }}{{ mobile_img }} 800w, {{ base_path }}{{ ms.image }} 1440w" sizes="(max-width: 860px) 94vw, 48vw"{% endif %}{% if ms.image_night %} data-day-src="{{ base_path }}{{ ms.image }}" data-night-src="{{ base_path }}{{ ms.image_night }}"{% endif %} alt="{% if is_en %}{{ ms.year }} {{ ms.title_en }}{% else %}{{ ms.year }} {{ ms.title_zh }}{% endif %}" width="1440" height="810" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"{% if forloop.first %} fetchpriority="high"{% endif %} decoding="async">
             <canvas class="plate-fx-canvas" data-season="{{ ms.season }}" aria-hidden="true"></canvas>
           </div>
         </figure>

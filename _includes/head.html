@@ -16,7 +16,9 @@
 </script>
 
 <!-- For all browsers -->
+{% unless page.layout == 'studio' %}
 <link rel="stylesheet" href="{{ base_path }}/assets/css/main.css">
+{% endunless %}
 {% if page.stylesheets %}
   {%- for stylesheet in page.stylesheets %}
     <link rel="stylesheet" href="{{ stylesheet | prepend: base_path }}">

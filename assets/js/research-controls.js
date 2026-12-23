@@ -470,5 +470,19 @@ document.addEventListener('DOMContentLoaded', function () {
   state('paused');
   syncVolume();
   syncProgress();
-  if (wanted) startMusic();
+  const isTouchMobile = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || window.innerWidth <= 860;
+  if (wanted) {
+    if (isTouchMobile) {
+      // Mobile browsers block unmuted autoplay; skip eager MP3 range fetch on initial load
+      activationNeeded = false;
+    } else {
+      // On desktop, defer autoplay probe until after load so BGM never competes with critical paint
+      const kickDesktopMusic = function () {
+        if (!wanted || !audio.paused) return;
+        window.setTimeout(function () { if (wanted && audio.paused) startMusic(); }, 800);
+      };
+      if (document.readyState === 'complete') kickDesktopMusic();
+      else window.addEventListener('load', kickDesktopMusic, { once: true });
+    }
+  }
 });

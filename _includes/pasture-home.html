@@ -14,7 +14,7 @@
     <div class="atelier-id-bar">
       <div class="atelier-id-left">
         <button type="button" class="hero-avatar" data-open-dialog="about-modal" aria-label="{% if is_en %}Open bio{% else %}打开个人简介{% endif %}">
-          <img src="{{ base_path }}/images/fig.png" alt="{% if is_en %}Minkai Wang{% else %}王珉锴{% endif %}" width="66" height="66">
+          <img src="{{ base_path }}/images/fig-avatar.webp" alt="{% if is_en %}Minkai Wang{% else %}王珉锴{% endif %}" width="66" height="66" decoding="async">
           <span class="hero-avatar__badge" aria-hidden="true"><img src="{{ base_path }}/images/egg-icon-v23.png" alt="" width="22" height="22"></span>
         </button>
         <div class="atelier-id-copy">
@@ -41,8 +41,8 @@
 
       <div class="panorama-stage" id="yearbook-canvas">
         <div class="yearbook__layers" id="yearbook-layers" data-back="false">
-          <img class="yearbook__img is-current" id="yearbook-img-a" src="{{ base_path }}{{ default_ms.image }}" alt="{% if is_en %}{{ default_ms.year }} {{ default_ms.title_en }}{% else %}{{ default_ms.year }} {{ default_ms.title_zh }}{% endif %}" width="1440" height="810">
-          <img class="yearbook__img is-standby" id="yearbook-img-b" src="{{ base_path }}{{ default_ms.image }}" alt="" aria-hidden="true" width="1440" height="810">
+          <img class="yearbook__img is-current" id="yearbook-img-a" src="{{ base_path }}{{ default_ms.image }}" alt="{% if is_en %}{{ default_ms.year }} {{ default_ms.title_en }}{% else %}{{ default_ms.year }} {{ default_ms.title_zh }}{% endif %}" width="1440" height="810" fetchpriority="high" decoding="sync">
+          <img class="yearbook__img is-standby" id="yearbook-img-b" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" aria-hidden="true" width="1440" height="810">
         </div>
         <canvas class="panorama-fx-canvas" id="panorama-fx-canvas" aria-hidden="true"></canvas>
 
@@ -408,7 +408,7 @@
 <dialog id="about-modal" class="paper-modal" aria-labelledby="about-modal-title">
   <button type="button" class="paper-modal__close" data-close-dialog aria-label="{% if is_en %}Close{% else %}关闭{% endif %}"><i class="fas fa-xmark" aria-hidden="true"></i></button>
   <div class="about-modal__head">
-    <img src="{{ base_path }}/images/fig.png" alt="{% if is_en %}Minkai Wang{% else %}王珉锴{% endif %}" width="68" height="68">
+    <img src="{{ base_path }}/images/fig-avatar.webp" alt="{% if is_en %}Minkai Wang{% else %}王珉锴{% endif %}" width="68" height="68" loading="lazy" decoding="async">
     <div>
       <h2 id="about-modal-title">{% if is_en %}Minkai Wang{% else %}王珉锴{% endif %}</h2>
       <p class="about-modal__role">{% if is_en %}Ph.D. Student in Educational Technology · Zhejiang University{% else %}浙江大学教育技术学博士研究生 · 浙江嘉善人{% endif %}</p>
@@ -457,9 +457,9 @@
 
 <script type="application/json" id="pasture-hub-data">
 {
-  "milestones": {{ home_ms | jsonify }},
-  "pulse": {{ hub.pulse_series | jsonify }},
-  "products": {{ hub.archive_projects | jsonify }},
-  "honors": {{ hub.featured_honors | jsonify }}
+  "milestones": [{%- for ms in home_ms %}{"year":{{ ms.year | jsonify }},"season":{{ ms.season | jsonify }},"image":{{ ms.image | jsonify }},"image_night":{{ ms.image_night | default: "" | jsonify }},"chick_sprite":{{ ms.chick_sprite | jsonify }},"title":{% if is_en %}{{ ms.title_en | jsonify }}{% else %}{{ ms.title_zh | jsonify }}{% endif %},"place":{% if is_en %}{{ ms.place_en | jsonify }}{% else %}{{ ms.place_zh | jsonify }}{% endif %},"chick_name":{% if is_en %}{{ ms.chick_name_en | jsonify }}{% else %}{{ ms.chick_name_zh | jsonify }}{% endif %},"quotes":{% if is_en %}{{ ms.quotes_en | jsonify }}{% else %}{{ ms.quotes_zh | jsonify }}{% endif %}}{% unless forloop.last %},{% endunless %}{%- endfor %}],
+  "pulse": [{%- for r in hub.pulse_series %}{"year":{{ r.year | jsonify }},"research_cum":{{ r.research_cum }},"works_cum":{{ r.works_cum }},"research_add":{{ r.research_add }},"works_add":{{ r.works_add }},"summary":{% if is_en %}{{ r.summary_en | jsonify }}{% else %}{{ r.summary_zh | jsonify }}{% endif %}}{% unless forloop.last %},{% endunless %}{%- endfor %}],
+  "products": [{%- for p in hub.archive_projects %}{"id":{{ p.id | jsonify }},"date":{{ p.date | default: p.year | jsonify }},"status_kind":{{ p.status_kind | jsonify }},"thumb":{{ p.thumb | jsonify }},"name":{% if is_en %}{{ p.name_en | jsonify }}{% else %}{{ p.name_zh | jsonify }}{% endif %},"cat":{% if is_en %}{{ p.cat_en | default: p.tier_en | jsonify }}{% else %}{{ p.cat_zh | default: p.tier_zh | jsonify }}{% endif %},"status":{% if is_en %}{{ p.status_en | default: p.tier_en | jsonify }}{% else %}{{ p.status_zh | default: p.tier_zh | jsonify }}{% endif %},"desc":{% if is_en %}{{ p.full_desc_en | default: p.desc_en | jsonify }}{% else %}{{ p.full_desc_zh | default: p.desc_zh | jsonify }}{% endif %},"url":{% if is_en %}{{ p.url_en | default: p.url | jsonify }}{% else %}{{ p.url | jsonify }}{% endif %},"primary_label":{% if is_en %}{{ p.primary_label_en | default: "Open" | jsonify }}{% else %}{{ p.primary_label_zh | default: "前往查看" | jsonify }}{% endif %},"secondary_url":{% if is_en %}{{ p.secondary_url_en | default: "" | jsonify }}{% else %}{{ p.secondary_url_zh | default: "" | jsonify }}{% endif %},"secondary_label":{% if is_en %}{{ p.secondary_label_en | default: "" | jsonify }}{% else %}{{ p.secondary_label_zh | default: "" | jsonify }}{% endif %}}{% unless forloop.last %},{% endunless %}{%- endfor %}],
+  "honors": [{%- for h in hub.featured_honors %}{"id":{{ h.id | jsonify }},"title":{% if is_en %}{{ h.title_en | jsonify }}{% else %}{{ h.title_zh | jsonify }}{% endif %},"meta":{% if is_en %}{{ h.meta_en | jsonify }}{% else %}{{ h.meta_zh | jsonify }}{% endif %},"desc":{% if is_en %}{{ h.desc_en | jsonify }}{% else %}{{ h.desc_zh | jsonify }}{% endif %},"link_url":{% if is_en %}{{ h.link_url_en | jsonify }}{% else %}{{ h.link_url_zh | jsonify }}{% endif %},"link_label":{% if is_en %}{{ h.link_label_en | jsonify }}{% else %}{{ h.link_label_zh | jsonify }}{% endif %}}{% unless forloop.last %},{% endunless %}{%- endfor %}]
 }
 </script>

@@ -757,5 +757,5 @@ stylesheets:
 </section>
 {% include cv-pager.html %}
 <script src="/assets/js/research-home.js?v=20261208a" defer></script>
-<script src="/assets/js/research-controls.js?v=20261222g" defer></script>
+<script src="/assets/js/research-controls.js?v=20261222i" defer></script>
 <script src="/assets/js/research-gallery.js?v=20261222a" defer></script>

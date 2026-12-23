@@ -19,26 +19,22 @@
   font-weight: 400 800;
   font-display: swap;
 }
-@font-face {
-  font-family: "Egg Body";
-  src: url("../fonts/egg-body-regular.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Egg Body";
-  src: url("../fonts/egg-body-medium.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 500 600;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Egg Body";
-  src: url("../fonts/egg-body-bold.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 700 800;
-  font-display: swap;
+/* Desktop loads self-hosted HarmonyOS Sans SC; mobile (<=860px) uses native PingFang SC / HarmonyOS Sans for 0ms paint (-428 KB) */
+@media (min-width: 861px) {
+  @font-face {
+    font-family: "Egg Body";
+    src: url("../fonts/egg-body-regular.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400 500;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Egg Body";
+    src: url("../fonts/egg-body-bold.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 600 800;
+    font-display: swap;
+  }
 }
 
 :root,
@@ -102,6 +98,8 @@ html[data-theme="night"] {
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+img { max-width: 100%; }
+button, input { font-family: inherit; }
 
 html.studio-html {
   position: relative;
@@ -116,21 +114,23 @@ html.studio-html {
   background: var(--color-paper);
 }
 
-/* Soft Watercolor ZJU Campus (Day) & Starry Pasture (Night) Ambient Desk Wings */
-html.studio-html::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: url("../../images/bg-zju-campus-margin.webp") center top / cover no-repeat;
-  opacity: 0.78;
-  filter: saturate(0.94) brightness(1.03);
-}
-html.studio-html[data-theme="night"]::before {
-  background: url("../../images/egg-hero-night-v23.webp") center top / cover no-repeat;
-  opacity: 0.58;
-  filter: brightness(0.76);
+/* Soft Watercolor ZJU Campus (Day) & Starry Pasture (Night) Ambient Desk Wings (Desktop >=1281px only so mobile downloads 0 KB) */
+@media (min-width: 1281px) {
+  html.studio-html::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url("../../images/bg-zju-campus-margin.webp") center top / cover no-repeat;
+    opacity: 0.78;
+    filter: saturate(0.94) brightness(1.03);
+  }
+  html.studio-html[data-theme="night"]::before {
+    background: url("../../images/egg-hero-night-v23.webp") center top / cover no-repeat;
+    opacity: 0.58;
+    filter: brightness(0.76);
+  }
 }
 
 /* Centered Tactile Handmade Cotton-Paper Folio (Full-Height Archival Monograph) */
