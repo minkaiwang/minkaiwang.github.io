@@ -538,6 +538,36 @@
       .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   })();
 
+  // =========================================================================
+  // 0D. Whisper-Thin Reading Progress Hairline along Masthead Bottom Edge
+  // =========================================================================
+  (function initReadingProgress() {
+    const bar = document.getElementById("almanac-progress");
+    if (!bar) return;
+    let queued = false;
+    function syncProgress() {
+      queued = false;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (maxScroll <= 120 || window.scrollY < 24) {
+        bar.classList.remove("is-visible");
+        bar.style.setProperty("--read-pct", "0");
+        return;
+      }
+      const pct = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+      bar.style.setProperty("--read-pct", pct.toFixed(4));
+      bar.classList.add("is-visible");
+    }
+    function queueSync() {
+      if (!queued) {
+        queued = true;
+        window.requestAnimationFrame(syncProgress);
+      }
+    }
+    syncProgress();
+    window.addEventListener("scroll", queueSync, { passive: true });
+    window.addEventListener("resize", queueSync, { passive: true });
+  })();
+
   // 0. Legacy bookmark compatibility: /#publications etc. -> /cv/#publications
   const legacyHashes = new Set([
     "#experience", "#publications", "#projects", "#projects-live", "#projects-indie",
@@ -1033,6 +1063,7 @@
       const cursorLine = document.getElementById("pulse-cursor-line");
       const dotPine = document.getElementById("pulse-dot-pine");
       const dotGold = document.getElementById("pulse-dot-gold");
+      const tooltipEl = document.getElementById("pulse-tooltip");
       const readoutEl = document.getElementById("pulse-readout");
       const pulseRange = document.getElementById("pulse-range");
       const modeBtns = Array.from(document.querySelectorAll("[data-pulse-mode]"));
@@ -1099,6 +1130,24 @@
         if (dotGold) {
           dotGold.setAttribute("cx", ptG[0].toFixed(1));
           dotGold.setAttribute("cy", ptG[1].toFixed(1));
+        }
+        if (tooltipEl) {
+          const vPine = pulseMode === "cum" ? row.research_cum : row.research_add;
+          const vGold = pulseMode === "cum" ? row.works_cum : row.works_add;
+          const pref = pulseMode === "cum" ? "" : "+";
+          const lblPine = isEn ? "Research" : "科研";
+          const lblGold = isEn ? "Works" : "作品";
+          tooltipEl.innerHTML =
+            `<strong>${row.year}</strong>` +
+            `<span class="pt-sep">·</span>` +
+            `<span class="pt-pine">${lblPine} ${pref}${vPine}</span>` +
+            `<span class="pt-sep">·</span>` +
+            `<span class="pt-gold">${lblGold} ${pref}${vGold}</span>`;
+          const xPct = Math.max(20, Math.min(80, (ptP[0] / 1000) * 100));
+          const highY = Math.min(ptP[1], ptG[1]);
+          const yPct = Math.max(3, Math.min(54, (highY / 260) * 100 - 17));
+          tooltipEl.style.left = xPct.toFixed(1) + "%";
+          tooltipEl.style.top = yPct.toFixed(1) + "%";
         }
         if (readoutEl) {
           readoutEl.textContent = row.summary || (isEn ? row.summary_en : row.summary_zh);
@@ -1302,7 +1351,7 @@
     }
   }
 
-  // Clipboard copy buttons inside modals
+  // Clipboard copy buttons inside modals & collaborate chips
   document.querySelectorAll("[data-copy-text]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const val = btn.getAttribute("data-copy-text");
@@ -1311,7 +1360,11 @@
       const orig = btn.innerHTML;
       const flash = () => {
         btn.textContent = copied;
-        window.setTimeout(() => { btn.innerHTML = orig; }, 1700);
+        btn.classList.add("is-copied");
+        window.setTimeout(() => {
+          btn.innerHTML = orig;
+          btn.classList.remove("is-copied");
+        }, 1700);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(val).then(flash).catch(flash);
@@ -1320,6 +1373,168 @@
       }
     });
   });
+
+  // =========================================================================
+  // 1D. /collaborate/ Interactive Editorial Capability & Scope Word Cloud
+  // =========================================================================
+  const collabCloud = document.getElementById("collab-cloud");
+  if (collabCloud) {
+    const field = document.getElementById("collab-cloud-field");
+    const tags = Array.from(collabCloud.querySelectorAll(".collab-cloud__tag"));
+    const filterBtns = Array.from(collabCloud.querySelectorAll("[data-cloud-filter]"));
+    const scopeEl = document.getElementById("collab-cloud-scope");
+    const proofEl = document.getElementById("collab-cloud-proof");
+    const mailEl = document.getElementById("collab-cloud-mail");
+    const mailTextEl = document.getElementById("collab-cloud-mail-text");
+
+    const defaultState = {
+      cat: "research",
+      scope: scopeEl ? scopeEl.textContent.trim() : "",
+      proof: proofEl ? proofEl.textContent.trim() : "",
+      kw: ""
+    };
+    const catDefaults = isEn ? {
+      all: defaultState,
+      indie: {
+        cat: "indie",
+        scope: "Indie Products (Solo)",
+        proof: "Buy-to-play & free indie titles maintained independently: Waiting for an Egg (Steam), Word Egg (Demo ready), and Three Kingdoms Sandtable.",
+        kw: "Indie Products"
+      },
+      research: {
+        cat: "research",
+        scope: "Research & Workshops",
+        proof: "Co-designing serious games & LLM adaptive learning prototypes, AI literacy workshops, PBL courses, and invited academic talks.",
+        kw: "Research & Workshops"
+      },
+      team: {
+        cat: "team",
+        scope: "Team & Lab Joint Liaison",
+        proof: "Esports education assessment and FutureEd platforms are conducted jointly through affiliated ZJU labs & centers—never solo freelance.",
+        kw: "Team & Lab Partnership"
+      }
+    } : {
+      all: defaultState,
+      indie: {
+        cat: "indie",
+        scope: "独立作品（个人维护）",
+        proof: "本人独立开发与维护的数字作品：《等一个蛋》（Steam ¥18 买断）、《词蛋工坊》（Demo 就绪）及《三国推演志》（免费网页直玩）。",
+        kw: "独立数字作品"
+      },
+      research: {
+        cat: "research",
+        scope: "科研原型与课程分享",
+        proof: "面向高校课题组、中小学与学术社群，提供严肃游戏与 AI 互动原型协作、AI 素养工作坊、PBL 课程支持与学术写作分享。",
+        kw: "科研与课程协作"
+      },
+      team: {
+        cat: "team",
+        scope: "依托团队联合对接",
+        proof: "电竞教育测评系统与未来教育枢纽/棱镜均依托所属实验室及课题组团队联合开展，不以个人名义单独承接，欢迎来信协助对接。",
+        kw: "团队与平台联合对接"
+      }
+    };
+
+    let activeCat = "all";
+    let selectedTag = null;
+
+    function buildMailto(kw) {
+      if (!kw) {
+        return isEn
+          ? "mailto:wmkhappy7@gmail.com?subject=%5BCollaboration%20Inquiry%5D"
+          : "mailto:wmkhappy7@gmail.com?subject=%E3%80%90%E5%90%88%E4%BD%9C%E5%92%A8%E8%AF%A2%E3%80%91";
+      }
+      const subj = isEn ? `[Collaboration · ${kw}]` : `【合作咨询 · ${kw}】`;
+      const body = isEn
+        ? `Hi Minkai,\n1. Name & Affiliation:\n2. Interest (${kw}):\n3. Brief Details & Timeline:`
+        : `您好王老师：\n1. 称呼与所在单位：\n2. 意向主题（${kw}）：\n3. 简要需求与预期时间：`;
+      return `mailto:wmkhappy7@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+    }
+
+    function renderDock(info) {
+      if (scopeEl) {
+        scopeEl.textContent = info.scope || defaultState.scope;
+        scopeEl.className = "collab-cloud__scope is-tone-" + (info.cat || "research");
+      }
+      if (proofEl) proofEl.textContent = info.proof || defaultState.proof;
+      if (mailEl) mailEl.setAttribute("href", buildMailto(info.kw));
+      if (mailTextEl) {
+        if (!info.kw) {
+          mailTextEl.textContent = isEn ? "Inquire via Email →" : "发邮件咨询 →";
+        } else {
+          const maxLen = isEn ? 22 : 12;
+          const shortKw = info.kw.length > maxLen ? info.kw.slice(0, maxLen - 1) + "…" : info.kw;
+          mailTextEl.textContent = isEn ? `Email about "${shortKw}" →` : `就「${shortKw}」发邮件 →`;
+        }
+      }
+    }
+
+    function tagInfo(btn) {
+      return {
+        cat: btn.dataset.cat || "research",
+        scope: btn.dataset.scope || "",
+        proof: btn.dataset.proof || "",
+        kw: btn.dataset.kw || btn.textContent.trim()
+      };
+    }
+
+    function applyCloudCategory(cat) {
+      activeCat = cat;
+      filterBtns.forEach((b) => {
+        const act = b.dataset.cloudFilter === cat;
+        b.classList.toggle("is-active", act);
+        b.setAttribute("aria-selected", String(act));
+      });
+      tags.forEach((t) => {
+        const match = cat === "all" || t.dataset.cat === cat;
+        t.classList.toggle("is-dimmed", !match);
+        if (!match && t === selectedTag) {
+          t.classList.remove("is-selected");
+          selectedTag = null;
+        }
+      });
+      if (!selectedTag) renderDock(catDefaults[cat] || defaultState);
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => applyCloudCategory(btn.dataset.cloudFilter || "all"));
+    });
+
+    tags.forEach((tag) => {
+      const preview = () => {
+        if (field) field.classList.add("is-spotlighting");
+        renderDock(tagInfo(tag));
+      };
+      const restore = () => {
+        if (field) field.classList.remove("is-spotlighting");
+        if (selectedTag) renderDock(tagInfo(selectedTag));
+        else renderDock(catDefaults[activeCat] || defaultState);
+      };
+      tag.addEventListener("mouseenter", preview);
+      tag.addEventListener("focus", preview);
+      tag.addEventListener("mouseleave", restore);
+      tag.addEventListener("blur", restore);
+
+      tag.addEventListener("click", () => {
+        if (activeCat !== "all" && tag.dataset.cat !== activeCat) {
+          applyCloudCategory("all");
+        }
+        tags.forEach((t) => t.classList.toggle("is-selected", t === tag));
+        selectedTag = tag;
+        renderDock(tagInfo(tag));
+
+        const targetSel = tag.dataset.target;
+        const targetEl = targetSel ? document.querySelector(targetSel) : null;
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: isMotionActive() ? "smooth" : "auto", block: "center" });
+          targetEl.classList.remove("is-cloud-flash");
+          void targetEl.offsetWidth;
+          targetEl.classList.add("is-cloud-flash");
+          window.setTimeout(() => targetEl.classList.remove("is-cloud-flash"), 1250);
+        }
+      });
+    });
+  }
 
   // =========================================================================
   // 2. /journey/ Living 16-bit Pixel Storybook Trail + Animated Chick Canvas
@@ -1405,6 +1620,21 @@
     const pawprints = [];
     const bursts = [];
     let lastPawY = -999;
+
+    // Interactive Clickable Signposts + Idle Curious Chick Peek State
+    const chapterPrimaryLinks = cards.map((card) => {
+      const a = card.querySelector(".story-links a");
+      if (!a) return null;
+      return {
+        href: a.getAttribute("href") || "",
+        external: a.getAttribute("target") === "_blank",
+        label: a.textContent.replace(/[↗→]/g, "").trim()
+      };
+    });
+    let signpostBoxes = [];
+    let hoveredSignpostIdx = -1;
+    let lastUserActiveAt = performance.now();
+    let lastIdlePeekAt = performance.now();
 
     function pathX(y) {
       return TRAIL_W * 0.5 + Math.sin(y * 0.0066 + 0.55) * 44 + Math.cos(y * 0.0028) * 14;
@@ -1521,6 +1751,7 @@
     if (chickActor) {
       chickActor.addEventListener("click", () => {
         hasClickedChick = true;
+        lastUserActiveAt = performance.now();
         hopVel = -8.4;
         spawnCanvasBurst(pathX(chickY), chickY, true);
         spawnDomSparkles(true);
@@ -1594,6 +1825,7 @@
       activateChapter(bestIdx, isScrollingEvent);
 
       if (isScrollingEvent) {
+        lastUserActiveAt = performance.now();
         isScrollingNow = true;
         if (chickSprite && !reduceMotion) chickSprite.dataset.state = "walk";
         if (scrollCalmTimer) window.clearTimeout(scrollCalmTimer);
@@ -1605,7 +1837,7 @@
     }
 
     // Crisp 16-bit Pixel Scenery Helpers for the Center Trail Canvas
-    function drawSignpost(ctx, x, y, dir, isNight) {
+    function drawSignpost(ctx, x, y, dir, isNight, hovered, tipLabel) {
       const rx = Math.round(x);
       const ry = Math.round(y);
       // Wood post shadow
@@ -1621,7 +1853,13 @@
       const bh = 11;
       const bx = dir < 0 ? rx - bw + 6 : rx - 6;
       const by = ry - 8;
-      ctx.fillStyle = isNight ? "#9d4630" : "#b84a31";
+      if (hovered) {
+        ctx.fillStyle = isNight ? "rgba(245, 205, 115, 0.34)" : "rgba(217, 138, 31, 0.32)";
+        ctx.fillRect(bx - (dir < 0 ? 7 : 3), by - 3, bw + 10, bh + 6);
+      }
+      ctx.fillStyle = hovered
+        ? (isNight ? "#c8623d" : "#cf5534")
+        : (isNight ? "#9d4630" : "#b84a31");
       ctx.fillRect(bx, by, bw, bh);
       // Arrowhead tip
       if (dir < 0) {
@@ -1640,6 +1878,25 @@
       } else {
         ctx.fillRect(bx + 16, by + 4, 2, 4);
         ctx.fillRect(bx + 14, by + 3, 2, 6);
+      }
+      if (hovered && tipLabel) {
+        const text = (isEn ? "Open: " : "直达：") + (tipLabel.length > 14 ? tipLabel.slice(0, 13) + "…" : tipLabel);
+        ctx.save();
+        ctx.font = "600 11px 'HarmonyOS Sans SC', 'PingFang SC', sans-serif";
+        const tw = Math.ceil(ctx.measureText(text).width);
+        const pw = tw + 14;
+        const ph = 20;
+        const px = Math.max(8, Math.min(TRAIL_W - pw - 8, Math.round(rx - pw * 0.5)));
+        const py = Math.round(by - ph - 7);
+        ctx.fillStyle = isNight ? "rgba(24, 30, 41, 0.94)" : "rgba(255, 253, 246, 0.96)";
+        ctx.fillRect(px, py, pw, ph);
+        ctx.strokeStyle = isNight ? "rgba(242, 190, 84, 0.65)" : "rgba(163, 84, 36, 0.48)";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(px + 0.5, py + 0.5, pw - 1, ph - 1);
+        ctx.fillStyle = isNight ? "#f5cd73" : "#241c13";
+        ctx.textBaseline = "middle";
+        ctx.fillText(text, px + 7, py + ph * 0.5 + 0.5);
+        ctx.restore();
       }
     }
 
@@ -1742,6 +1999,10 @@
       const slopeDx = pathX(chickY + 12) - pathX(chickY - 12);
       if (walking && Math.abs(slopeDx) > 0.4) {
         chickFacing = slopeDx >= 0 ? 1 : -1;
+      } else if (!walking && !reduceMotion && isMotionActive() && ts - lastUserActiveAt > 4200 && ts - lastIdlePeekAt > 3400) {
+        // Gentle idle desktop-companion curious glance left/right
+        chickFacing = -chickFacing;
+        lastIdlePeekAt = ts;
       }
 
       // Drop subtle fading pawprints while walking
@@ -1867,14 +2128,21 @@
       drawSpriteProp(ctx, props.bush, tx0 - 26, 62, 28, 28);
       drawSpriteProp(ctx, props.grass, tx0 + 26, 48, 20, 20);
 
+      signpostBoxes = [];
       chapterYs.forEach((cy, idx) => {
         const bx = pathX(cy);
         const artOnLeft = idx % 2 === 0;
         const signDir = artOnLeft ? -1 : 1;
         const opp = -signDir;
+        const sx = bx + signDir * 24;
+        const sy = cy - 4;
+        const linkInfo = chapterPrimaryLinks[idx];
+        if (linkInfo && linkInfo.href) {
+          signpostBoxes.push({ idx, x: sx - 28, y: sy - 16, w: 56, h: 36, sx, sy });
+        }
 
-        // Crisp terracotta wooden arrow signpost planted right beside the curve pointing at the artwork
-        drawSignpost(ctx, bx + signDir * 24, cy - 4, signDir, isNight);
+        // Crisp clickable terracotta wooden arrow signpost planted right beside the curve pointing at the artwork
+        drawSignpost(ctx, sx, sy, signDir, isNight, hoveredSignpostIdx === idx, linkInfo ? linkInfo.label : "");
 
         if (idx === 0) {
           // 2026: Dense Golden Meadow Grove + Cozy Cottage + Bushes
@@ -2017,6 +2285,44 @@
 
     measureStage();
     updateJourneyOnScroll(false);
+
+    // Interactive Clickable Trail Signposts (Hover highlight + click to open chapter deliverable)
+    if (stage && trailCanvas) {
+      function hitSignpost(ev) {
+        if (window.innerWidth <= 860 || !signpostBoxes.length) return -1;
+        if (ev.target && ev.target.closest && ev.target.closest("a, button")) return -1;
+        const tr = trailCanvas.getBoundingClientRect();
+        const lx = ev.clientX - tr.left;
+        const ly = ev.clientY - tr.top;
+        if (lx < 0 || lx > tr.width || ly < 0 || ly > tr.height) return -1;
+        for (let i = 0; i < signpostBoxes.length; i++) {
+          const b = signpostBoxes[i];
+          if (lx >= b.x && lx <= b.x + b.w && ly >= b.y && ly <= b.y + b.h) return b.idx;
+        }
+        return -1;
+      }
+      stage.addEventListener("mousemove", (ev) => {
+        const hit = hitSignpost(ev);
+        if (hit !== hoveredSignpostIdx) {
+          hoveredSignpostIdx = hit;
+          stage.style.cursor = hit >= 0 ? "pointer" : "";
+        }
+      }, { passive: true });
+      stage.addEventListener("mouseleave", () => {
+        hoveredSignpostIdx = -1;
+        stage.style.cursor = "";
+      });
+      stage.addEventListener("click", (ev) => {
+        const hit = hitSignpost(ev);
+        if (hit < 0) return;
+        const info = chapterPrimaryLinks[hit];
+        if (!info || !info.href) return;
+        const box = signpostBoxes.find((b) => b.idx === hit);
+        if (box) spawnCanvasBurst(box.sx, box.sy + 10, false);
+        if (info.external) window.open(info.href, "_blank", "noopener");
+        else window.location.href = info.href;
+      });
+    }
 
     if (typeof ResizeObserver !== "undefined" && stage) {
       new ResizeObserver(() => {
@@ -2253,7 +2559,7 @@
   (function initEditorialReveals() {
     if (!isMotionActive() || typeof IntersectionObserver === "undefined") return;
     const targets = Array.from(document.querySelectorAll(
-      ".almanac-section .section-bar, .almanac-section .paper-entry:not([hidden]), .almanac-section .work-card:not([hidden]), .almanac-section .grant-row, .almanac-section .pulse-notebook, .almanac-section .honors-notebook"
+      ".almanac-section .section-bar, .almanac-section .paper-entry:not([hidden]), .almanac-section .work-card:not([hidden]), .almanac-section .grant-row, .almanac-section .pulse-notebook, .almanac-section .honors-notebook, .almanac-collab .collab-product-card, .almanac-collab .collab-dir-card, .almanac-collab .collab-contact-card"
     ));
     if (!targets.length) return;
 

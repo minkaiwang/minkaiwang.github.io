@@ -273,6 +273,7 @@
                {% unless prod.featured %}hidden{% endunless %}>
         <button type="button" class="work-card__media" data-product-id="{{ prod.id }}" aria-label="{% if is_en %}Inspect {{ prod.name_en }}{% else %}查看 {{ prod.name_zh }} 详情{% endif %}">
           <img src="{{ base_path }}{{ prod.thumb }}" alt="{% if is_en %}{{ prod.name_en }}{% else %}{{ prod.name_zh }}{% endif %}" width="1440" height="810" loading="lazy" decoding="async">
+          <span class="work-card__hover-cue" aria-hidden="true">{% if is_en %}Details ↗{% else %}图文详情{% endif %}</span>
         </button>
 
         <div class="work-card__body">
@@ -372,6 +373,7 @@
               <circle class="pulse-cursor-dot pulse-cursor-dot--gold" id="pulse-dot-gold" cx="942" cy="116" r="4.5"/>
             </svg>
             <div class="pulse-axes" id="pulse-axes" aria-hidden="true"></div>
+            <div class="pulse-tooltip" id="pulse-tooltip" aria-hidden="true"></div>
             <input type="range" class="pulse-range" id="pulse-range" min="0" max="6" step="1" value="6" aria-label="{% if is_en %}Inspect yearly academic and creation output{% else %}滑动查看各年度学术与创作产出{% endif %}">
           </div>
           <output class="pulse-caption-bar" id="pulse-readout" for="pulse-range"></output>
