@@ -1451,24 +1451,31 @@ html[data-theme="night"] .project-group__num {
 .wip-subgames {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 12px;
+  gap: 5px;
+  margin-top: 9px;
 }
 .wip-subgames span {
   display: inline-flex;
   align-items: center;
-  padding: 2px 9px;
+  padding: 1.5px 8px;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--surface-soft);
   color: var(--ink);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
 }
 html[data-theme="night"] .wip-subgames span {
   background: #232b3e;
   border-color: #36435e;
   color: #dce6f5;
+}
+.activity-role--talk {
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+html[data-theme="night"] .activity-role--talk {
+  color: #8ee5b6;
 }
 
 .project-card {
@@ -1527,7 +1534,8 @@ html[data-theme="night"] .project-card { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.
   line-height: 1.35;
 }
 .project-card--featured .project-title-row > strong { font-size: 22px; }
-.project-card--wip .project-title-row > strong { font-size: 16.5px; }
+.project-card--wip .project-title-row { gap: 6px; }
+.project-card--wip .project-title-row > strong { font-size: 15.5px; }
 
 .project-status {
   display: inline-flex;

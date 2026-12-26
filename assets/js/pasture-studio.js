@@ -572,7 +572,8 @@
   const legacyHashes = new Set([
     "#experience", "#publications", "#projects", "#projects-live", "#projects-indie",
     "#projects-wip", "#grants", "#services", "#awards", "#teaching",
-    "#waiting-for-an-egg", "#word-egg-workshop", "#sanguo-sandtable", "#egg-review"
+    "#waiting-for-an-egg", "#word-egg-workshop", "#sanguo-sandtable", "#gamelearn-prism",
+    "#egg-review", "#wip-cameragame", "#wip-ailab", "#wip-lifequest", "#wip-esporter", "#wip-ag-sim"
   ]);
   const pathClean = window.location.pathname.replace(/index\.html$/, "");
   if ((pathClean === "/" || pathClean === "/en/") && window.location.hash && legacyHashes.has(window.location.hash)) {
@@ -1099,7 +1100,7 @@
 
       function computePoints() {
         const n = pulseData.length;
-        const maxVal = pulseMode === "cum" ? 36 : 12;
+        const maxVal = pulseMode === "cum" ? 36 : 15;
         const pinePts = [];
         const goldPts = [];
         for (let i = 0; i < n; i++) {
@@ -1185,7 +1186,7 @@
         }
 
         if (axesWrap) {
-          const yLabels = pulseMode === "cum" ? [36, 24, 12, 0] : [12, 8, 4, 0];
+          const yLabels = pulseMode === "cum" ? [36, 24, 12, 0] : [15, 10, 5, 0];
           const yPcts = [17.7, 36.9, 56.2, 75.4];
           let html = "";
           yLabels.forEach((lbl, i) => {
@@ -1308,7 +1309,7 @@
           const isExtP = pUrl && pUrl.startsWith("http");
           const isExtS = sUrl && sUrl.startsWith("http");
           const allUrl = isEn ? "/en/works/?tab=projects" : "/works/?tab=projects";
-          const allLbl = isEn ? "Browse all 18 projects →" : "查看全部 18 项作品 →";
+          const allLbl = isEn ? "Browse all 21 projects →" : "查看全部 21 项作品 →";
 
           detailContent.innerHTML =
             `<p class="paper-modal__kicker">${escHtml(p.date || p.year)} / ${escHtml(cat)}</p>` +

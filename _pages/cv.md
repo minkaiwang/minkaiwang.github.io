@@ -3,10 +3,10 @@ permalink: /cv/
 layout: research
 author_profile: true
 seo_title: "完整学术简历 CV · 王珉锴 Minkai Wang"
-description: "王珉锴的完整学术简历（CV），包含教育研究经历、17 篇论文成果（13 篇核心期刊与 4 篇中文普刊）、18 项软件与游戏作品、15 项科研项目、31 本国际期刊审稿与教学公益经历。"
+description: "王珉锴的完整学术简历（CV），包含教育研究经历、17 篇论文成果（13 篇核心期刊与 4 篇中文普刊）、21 项软件与游戏作品、15 项科研项目、31 本国际期刊审稿与教学公益经历。"
 stylesheets:
   - /assets/css/home.css?v=20261125c
-  - /assets/css/egg-pasture.css?v=20261222k
+  - /assets/css/egg-pasture.css?v=20261226a
   - /assets/css/research-motion.css?v=20261222c
 ---
 
@@ -19,7 +19,7 @@ stylesheets:
       <p class="cv-page-banner__sub">浙江大学教育技术学博士研究生 · 游戏化学习、自适应游戏与电竞教育</p>
     </div>
     <div class="cv-page-banner__actions">
-      <a class="collab-btn collab-btn--primary" href="/files/Minkai_Wang_Resume_CN.pdf?v=20261222c" download><i class="fas fa-download" aria-hidden="true"></i>导出 2 页 A4 PDF</a>
+      <a class="collab-btn collab-btn--primary" href="/files/Minkai_Wang_Resume_CN.pdf?v=20261226a" download><i class="fas fa-download" aria-hidden="true"></i>导出 2 页 A4 PDF</a>
       <a class="collab-btn collab-btn--gold" href="/collaborate/"><i class="fas fa-handshake" aria-hidden="true"></i>产品与合作</a>
       <a class="collab-btn collab-btn--soft" href="/"><i class="fas fa-home" aria-hidden="true"></i>返回首页</a>
     </div>
@@ -164,10 +164,10 @@ stylesheets:
 <div class="project-shelf-header">
   <h2 id="projects">项目与作品</h2>
   <div class="project-filter-bar" role="group" aria-label="按类型筛选项目与作品">
-    <button type="button" class="project-filter-btn is-active" data-filter="all" aria-pressed="true">全部 <span class="pub-filter-count">18</span></button>
-    <button type="button" class="project-filter-btn" data-filter="live" aria-pressed="false">已上线平台与游戏 <span class="pub-filter-count">7</span></button>
+    <button type="button" class="project-filter-btn is-active" data-filter="all" aria-pressed="true">全部 <span class="pub-filter-count">21</span></button>
+    <button type="button" class="project-filter-btn" data-filter="live" aria-pressed="false">已上线平台与游戏 <span class="pub-filter-count">8</span></button>
     <button type="button" class="project-filter-btn" data-filter="indie" aria-pressed="false">独立游戏与开源工具 <span class="pub-filter-count">4</span></button>
-    <button type="button" class="project-filter-btn" data-filter="wip" aria-pressed="false">在研孵化 <span class="pub-filter-count">7</span></button>
+    <button type="button" class="project-filter-btn" data-filter="wip" aria-pressed="false">在研孵化 <span class="pub-filter-count">9</span></button>
   </div>
 </div>
 
@@ -235,6 +235,25 @@ stylesheets:
           <p class="project-tagline">基于 Godot 打造的免费三国案头兵图沙盘（已上线 HTML5 网页直玩与 itch.io，闭源免费）。</p>
           内置 693 位历史人物与正史小传、89 处古今地名、72 个历史开局、7 卷典藏战史（35 幕运镜）与 14 路史实改写题；支持白昼绢本、夜帐烛火、素墨兵图三套纸面桌案、案卷柜管理与同镜双案对照长图导出。<br>
           <b><i>Web &amp; Indie Game</i></b> <a href="https://sanguo.349050532.xyz" target="_blank" rel="noopener">[网页直玩]</a> <a href="https://charmpoint.itch.io/sanguo-sandtable" target="_blank" rel="noopener">[itch.io]</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card project-card--featured" id="gamelearn-prism">
+      <div class="publication-row">
+        <div class="pub-media-rotator" data-interval="4500">
+          <img src="/images/project-gameprism-home-20261226.webp" alt="游戏学习棱镜主工作台：收录 10,990+ 篇 DGBL 实证论文、555 篇公众号精读、60 款教育游戏与 6 大研究工坊" width="1440" height="810" loading="lazy" decoding="async">
+          <img src="/images/project-gameprism-lineage-20261226.webp" alt="游戏学习棱镜交互式引文谱系与时间轴星图，支持 SVG 与综述提纲导出" width="1440" height="810" loading="lazy" decoding="async">
+          <img src="/images/project-gameprism-login-20261226.webp" alt="游戏学习棱镜公网入口与微信公众号数字游戏学习研究免费解锁页面" width="1440" height="810" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <div class="project-title-row">
+            <strong>游戏学习棱镜</strong>
+            <span class="project-status project-status--live">已上线 · 持续迭代</span>
+          </div>
+          <p class="project-tagline">面向数字游戏化学习（DGBL）方向的垂直科研文献与情报平台（配合“数字游戏学习研究”公众号维护）。</p>
+          整合 10,990+ 篇近十年国际核心期刊与顶会实证论文、27,452 条引文边、26,062 位研究学者、555 篇授权结构化精读、60 款研究游戏案例与 70 个开源仓；提供六轴证据空白矩阵、交互式引文谱系与时间轴星图、元分析实证基准、理论与量表工具箱及靶向选刊工具。
+          <div class="project-actions"><b><i>Web Platform · DGBL</i></b> <a href="https://game.science-hub.cn/" target="_blank" rel="noopener">[Website]</a></div>
         </div>
       </div>
     </div>
@@ -397,28 +416,89 @@ stylesheets:
 <div class="project-group" data-group="wip" id="projects-wip">
   <div class="project-group__head">
     <h3><span class="project-group__num">03</span>在研孵化 · Preview</h3>
-    <span class="project-group__desc">制作中的实验性应用与教育游戏原型，仅展示阶段性预览</span>
+    <span class="project-group__desc">持续打磨中的实验性应用、课程平台与教育游戏原型，仅展示阶段性预览</span>
   </div>
   <div class="project-grid project-grid--wip">
 
-    <div class="project-card project-card--wip project-card--wip-lead" id="wip-cameragame">
+    <div class="project-card project-card--wip" id="wip-cameragame">
       <div class="publication-row">
         <div class="pub-media-rotator" data-compact="true">
-          <img src="/images/project-wip-cameragame-20261222.webp" alt="《光影体感游乐场》5 款浏览器离线视觉体感互动游戏合集大厅" width="1440" height="810" loading="lazy" decoding="async">
+          <img src="/images/project-wip-cameragame-20261226.webp" alt="《光影体感游乐场》6 款浏览器离线视觉体感互动游戏合集大厅（含全新物理光学新作追光棱镜）" width="1440" height="810" loading="lazy" decoding="async">
         </div>
         <div>
           <div class="project-title-row">
             <strong>《光影体感游乐场》</strong>
-            <span class="project-status project-status--wip">在研孵化 · 5 作合集</span>
+            <span class="project-status project-status--wip">6 作合集</span>
           </div>
-          <p class="wip-desc">纯浏览器端本地离线视觉识别驱动的教育体感互动游戏合集（视频零上传，默认开启公共展厅隐私模式），支持摄像头手势/全身剪影与键鼠双模态体验。</p>
+          <p class="wip-desc">纯浏览器离线视觉识别驱动的 6 款教育体感互动游戏合集（新增物理光学新作《追光棱镜》），视频零上传并支持展厅隐私与键鼠双模态。</p>
           <div class="wip-subgames" aria-label="合集收录作品">
             <span>心念魔法庭院</span>
-            <span>身体造字·奇幻墙来了</span>
+            <span>身体造字</span>
             <span>光影手影戏</span>
             <span>入画蹴鞠</span>
             <span>凌空编钟</span>
+            <span>追光棱镜</span>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card project-card--wip" id="wip-ailab">
+      <div class="publication-row">
+        <div class="pub-media-rotator" data-compact="true">
+          <img src="/images/project-wip-ailab-20261226.webp" alt="《等一个蛋 · AI 学习实验馆》暖白学术纸课程广场、3 秒人眼机眼微体验与四章探究路线" width="1440" height="810" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <div class="project-title-row">
+            <strong>《等一个蛋 · AI 学习实验馆》</strong>
+            <span class="project-status project-status--wip">v5.2</span>
+          </div>
+          <p class="wip-desc">面向 K-12 与跨学段教学的 AI 游戏与数字竞技科学通识平台，融合 12 讲多态互动课堂、9 款原创可玩 AI 科学沙盒、低龄绘本与 A4 纸单。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card project-card--wip" id="wip-lifequest">
+      <div class="publication-row">
+        <div class="pub-media-rotator" data-compact="true">
+          <img src="/images/project-wip-lifequest-20261226.webp" alt="《人生探索局》1x 真像素复古掌机离线 PWA 的 14 天探索岛成长地图与荣誉徽章界面" width="1440" height="810" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <div class="project-title-row">
+            <strong>《人生探索局》</strong>
+            <span class="project-status project-status--wip">v4.0</span>
+          </div>
+          <p class="wip-desc">面向小学中高年级的游戏化自我调节与人生管理纸电协同系统（产品与 DBR 科研双轨），含 1× 真像素离线 PWA 与 14 天实体实战册。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card project-card--wip" id="wip-esporter">
+      <div class="publication-row">
+        <div class="pub-media-rotator" data-compact="true">
+          <img src="/images/project-wip-esporter-20261226.webp" alt="《Esporter · 电竞选手模拟器》v4.6 夜训基地全屏开屏舞台与底部功能坞" width="1440" height="810" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <div class="project-title-row">
+            <strong>《Esporter · 电竞选手模拟器》</strong>
+            <span class="project-status project-status--wip">v4.6</span>
+          </div>
+          <p class="wip-desc">中英双语 MOBA/FPS 双项目电竞职业生涯叙事与战术沙盘模拟游戏，涵盖试训与职业季、BO3 选禁、球探侦察、30 秒复盘与 35mm 生涯微电影。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card project-card--wip" id="wip-ag-sim">
+      <div class="publication-row">
+        <div class="pub-media-rotator" data-compact="true">
+          <img src="/images/project-wip-ag-20261226.webp" alt="《AG 训练生活模拟器》v38.0 实景训练室、六维状态雷达与七门课程连携预览界面" width="1440" height="810" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <div class="project-title-row">
+            <strong>《AG 训练生活模拟器》</strong>
+            <span class="project-status project-status--wip">场馆版</span>
+          </div>
+          <p class="wip-desc">面向电竞俱乐部展馆与青训场景的 Web / 安卓平板双端模拟体验，涵盖一周职业训练排班、连携火花、队内模拟演练与濮院水乡周末风物手账。</p>
         </div>
       </div>
     </div>
@@ -453,7 +533,7 @@ stylesheets:
       </div>
     </div>
 
-    <div class="project-card project-card--wip">
+    <div class="project-card project-card--wip" id="wip-songyixia">
       <div class="publication-row">
         <div class="pub-media-rotator" data-compact="true">
           <img src="/images/project-wip-songyixia-20261208.webp" alt="《松一下》纸灯放海 3D 场景预览图" width="1440" height="900" loading="lazy" decoding="async">
@@ -468,37 +548,7 @@ stylesheets:
       </div>
     </div>
 
-    <div class="project-card project-card--wip">
-      <div class="publication-row">
-        <div class="pub-media-rotator" data-compact="true">
-          <img src="/images/project-wip-esporter-20261208.webp" alt="《Esporter · 电竞选手模拟器》首页预览图" width="1280" height="800" loading="lazy" decoding="async">
-        </div>
-        <div>
-          <div class="project-title-row">
-            <strong>《Esporter · 电竞选手模拟器》</strong>
-            <span class="project-status project-status--wip">在研孵化</span>
-          </div>
-          <p class="wip-desc">中英文电竞职业生涯叙事与竞技决策模拟游戏。</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="project-card project-card--wip">
-      <div class="publication-row">
-        <div class="pub-media-rotator" data-compact="true">
-          <img src="/images/project-wip-ag-20261208.webp" alt="《AG 训练生活模拟器》纪念手账界面预览图" width="1440" height="900" loading="lazy" decoding="async">
-        </div>
-        <div>
-          <div class="project-title-row">
-            <strong>《AG 训练生活模拟器》</strong>
-            <span class="project-status project-status--wip">在研孵化</span>
-          </div>
-          <p class="wip-desc">面向电竞俱乐部与青训场景的训练生活模拟互动体验。</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="project-card project-card--wip">
+    <div class="project-card project-card--wip" id="wip-pharmacy">
       <div class="publication-row">
         <div class="pub-media-rotator" data-compact="true">
           <img src="/images/project-wip-pharmacy-20261208.webp" alt="《本草与处方》温馨药铺场景预览图" width="1376" height="768" loading="lazy" decoding="async">
@@ -728,6 +778,7 @@ stylesheets:
     <li>全球南方国家AI素养提升共创营（2026，杭州）<span class="activity-role">｜培训保障</span></li>
     <li>AG电竞集团华东总部启用仪式（2026，嘉兴）<span class="activity-role">｜参加</span></li>
     <li>联合国大学澳门人工智能大会（2026，澳门）<span class="activity-role">｜参会</span></li>
+    <li>第六届全国教育学博士后论坛（2026，杭州）<span class="activity-role activity-role--talk">｜汇报</span></li>
   </ul>
 </div>
 
